@@ -3,3 +3,4 @@
 Recovered research sources and associated verification programs. Each entry links to its working notes or original package.
 
 - [Research handoff: sharpened Kontorovich amalgamation and the 8/9 homogenization problem](pivotal-tilt/) — replayed `verify_poisson_binomial_research.py`.
+- [Complementary OR and AND merges](merge-dichotomy/RESEARCH_NOTE.md). The [exact checker](merge-dichotomy/check_merges.py) computes all 12 merges and the count-tail certificate.
