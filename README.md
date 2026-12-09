@@ -115,3 +115,5 @@ parameter and then increases the entire block. These alternatives preserve the
 stated conclusions and allow deterministic background parameters.
 
 [November Kontorovich investigations, singleton pooling proofs and finite pivotality checks](research/kontorovich/). The unrestricted 8/9 conjecture remains open in this work.
+
+[November product experiments, binary reductions and tied-cylinder calculations](research/product-experiments/). These are working extensions of the benchmark.
