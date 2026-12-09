@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\Om}{\Omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathcal R}
+\title{Paired Beta Supporting Lines in the Unit-Index Aligned Stratum\\\large Contact Elimination and an Analytic Pilot Case}
+\author{Research working note}
+\date{10 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate a contact-reduced beta supporting-line inequality for the unit-index aligned stratum of sharp binomial-overlap pooling. Four necessary endpoint contacts collapse to a two-sided beta-tail quadrature equation and two height identities. A proposed one-contact Mills comparison would remove the remaining finite-arithmetic Hessian certificate. We prove that comparison, with an explicit uniform positive margin, when the first tied profile is $(1,1)$ and the companion profile is $(2,1)$. The general one-contact comparison remains conjectural. An exact rational obstruction demonstrates that its lower-contact hypothesis cannot simply be omitted.
+\end{abstract}
+
+\section{The unit-index contact equations}
+For integers $N\ge1$ and $0\le h<N$, set
+\[
+\ph_{N,h}(w)=\binom{N-1}{h}\left(\frac wN\right)^h\left(1-\frac wN\right)^{N-1-h},\qquad 0\le w\le N.
+\]
+This density integrates to one over $[0,N]$. Let $m=r+g$, $\ell=s+j$, $n=m+\ell$, $t=r+s$, $k=t-1$, where $\min(r,g)=1$, $s\ge2$, $j\ge1$. Write an actual source tie in count coordinates as
+\[
+A=r-x,\quad B=r+y,\qquad
+A^r(m-A)^g=B^r(m-B)^g,
+\]
+and let $C=s-e$, $D=s+z$, $U=A+C$, $V=B+D$, $x+e\le1$. Write
+\[
+O=\Om_m(A/m,B/m),\quad W=\Om_\ell(C/\ell,D/\ell),
+\quad \gamma=\ph_{\ell,s-1},\quad \chi=\ph_{n,k}.
+\]
+Set $\xi=\log O$, $\alpha=dA/d\xi>0$, $\beta=-dB/d\xi>0$, and $f_\theta=\theta\ph_{m,r-1}+(1-\theta)\ph_{m,r}$. The tie identity gives
+\begin{equation}\label{eq:tieve}
+\alpha f_\theta(A)+\beta f_\theta(B)=O\qquad (0\le\theta\le1).
+\end{equation}
+The exact numerical formula, useful when testing these identities, is
+\[
+y'(x)=\frac{x(r+y)(g-y)}{y(r-x)(g+x)},\qquad
+\alpha=\frac{O}{\ph_{m,r-1}(A)+y'\ph_{m,r-1}(B)},\quad\beta=y'\alpha.
+\]
+At a hypothetical positive interior maximum of the pooling defect, the common-mixture endpoint contacts are
+\begin{equation}\label{eq:contacts}
+\chi(U)=W f_\theta(A)=O\gamma(C),\qquad
+\chi(V)=W f_\theta(B)=O\gamma(D).
+\end{equation}
+
+\begin{proposition}[Beta-tail quadrature contact]\label{prop:quadrature}
+At the contacts \eqref{eq:contacts},
+\begin{equation}\label{eq:quad}
+W=\alpha\gamma(C)+\beta\gamma(D),\qquad
+\int_0^C\gamma(v)\,dv+\int_D^\ell\gamma(v)\,dv
+=\alpha\gamma(C)+\beta\gamma(D).
+\end{equation}
+For fixed first tied pair and fixed $C$, the equation in $D$ in \eqref{eq:quad} has at most two solutions.
+\end{proposition}
+\begin{proof}
+Multiply \eqref{eq:tieve} by $W$ and substitute \eqref{eq:contacts}. Since $W=1-\int_C^D\gamma$, this proves both identities. Put $T(D)=W-\alpha\gamma(C)-\beta\gamma(D)$ and $q(D)=(\log\gamma)'(D)$. Then
+\[
+T'(D)=-\gamma(D)(1+\beta q(D)),\qquad
+q'(D)=-\frac{s-1}{D^2}-\frac{j}{(\ell-D)^2}<0.
+\]
+The derivative changes from negative to positive at most once, so $T$ has at most one interior minimum and at most two zeros.\end{proof}
+The equations \eqref{eq:quad} and $\chi(U)=O\gamma(C)$, $\chi(V)=O\gamma(D)$ involve only $(x,e,z)$; the first-block mixture $\theta$ can be checked afterwards.
+
+\section{A contact-reduced positive Hessian direction}
+Put $p_U=(\log\chi)'(U)$, $p_V=(\log\chi)'(V)$, $q_C=(\log\gamma)'(C)$, $q_D=(\log\gamma)'(D)$, and
+$J_\theta=\alpha^2 f_\theta'(A)-\beta^2 f_\theta'(B)$.
+The supported defect is $OW-e_{n,k}(U,V)$, where $e_{n,k}=1-\int_U^V\chi$. The actual-tie Hessian formula in the pooling manuscript, restricted to the direction $(\dot\xi,\dot C,\dot D)=(1,\alpha,-\beta)$, simplifies at the contacts to
+\begin{align}\label{eq:pairedH}
+\frac{Q_{\rm dir}}{OW}
+=2+\frac{J_\theta}{O}+
+\frac{\alpha^2\gamma(C)(q_C-4p_U)
+      +\beta^2\gamma(D)(4p_V-q_D)}
+     {\alpha\gamma(C)+\beta\gamma(D)}.
+\end{align}
+This exact formula removes $\theta$ from the two beta-score terms. For the unit-index source profiles, the source manuscript's pure-kernel reciprocal-gap formulas show $J_0,J_1\ge0$, with equality for the balanced $(1,1)$ profile. The $J_\theta$ term cannot be discarded indiscriminately: the remaining beta-score expression need not be nonnegative over the weakly active region.
+
+\section{The one-contact paired Mills proposal}
+Define the pooled paired-Mills surplus
+\begin{equation}\label{eq:mills}
+M(U,V)=\int_0^U\chi(v)\,dv+\int_V^n\chi(v)\,dv
+-\alpha\chi(U)-\beta\chi(V).
+\end{equation}
+At \eqref{eq:contacts}, one has $\alpha\chi(U)+\beta\chi(V)=OW$. Thus $M(U,V)=\Om_n(U/n,V/n)-OW$ when the pooled cut is active.
+\begin{conjecture}[One-contact paired beta supporting line]\label{conj:oc}
+In the unit-index aligned region above, with the companion and pooled cuts weakly active, the single lower-contact inequality
+\[
+\chi(U)\ge O\gamma(C)
+\]
+implies $M(U,V)\ge0$.
+\end{conjecture}
+This is stronger than needed at an actual maximum and remains open for general indices. Its usefulness is structural: if it holds, the lower contact and the two first-block contacts already give the contradiction, with no Hessian certificate. For fixed source tie and $U$,
+\[
+\frac{dM}{dD}=-\chi(V)(1+\beta p_V),
+\]
+and $p_V$ is strictly decreasing. Hence there is at most one interior minimum in the upper endpoint. Similarly, at fixed $V,\alpha,\beta$, $\partial_U M=\chi(U)(1-\alpha p_U)$.
+
+\section{A complete analytic case}
+\begin{theorem}[Balanced first tie and $(2,1)$ companion]\label{thm:pilot}
+Put
+\[
+\gamma(c)=\frac{2c(3-c)}9,\qquad
+\chi(u)=\frac{6u^2(5-u)^2}{625},\qquad
+E(U,V)=1-\int_U^V\chi(v)\,dv.
+\]
+Suppose $2\le U\le3$, $U\le V\le5$, $0\le a\le1$, and $1\le U-a\le2$. If $\chi(U)\ge a\gamma(U-a)$, then
+\begin{equation}\label{eq:margin}
+E(U,V)-a[\chi(U)+\chi(V)]\ge
+\delta:=\frac{9123-1564\sqrt{34}}{25000}>0.
+\end{equation}
+In particular, Conjecture \ref{conj:oc} holds when $(r,g)=(1,1)$ and $(s,j)=(2,1)$, without assuming weak cut activity.
+\end{theorem}
+\begin{proof}
+Set $c(U)=(U+1)/4$. For fixed $U$, let
+\[
+h_U(a)=a\gamma(U-a)=\frac29 a(U-a)(3-U+a).
+\]
+Its derivative is a concave quadratic on $U-2\le a\le1$, and is positive at both endpoints:
+\[
+h_U'(U-2)=\frac{2U}{9}>0,\qquad
+h_U'(1)=-\frac{2(U^2-7U+9)}9>0\quad(2\le U\le3).
+\]
+Consequently $h_U$ increases strictly. With $w=U-2\in[0,1]$, direct factorization gives
+\[
+c(U)\gamma(U-c(U))-\chi(U)
+=-\frac{(3w+1)(576w^3+531w^2-2138w-3417)}{180000}>0,
+\]
+since $576w^3+531w^2\le1107<3417+2138w$. The lower-contact condition thus forces $a<c(U)$.
+
+Write $H(U,V)=E(U,V)-c(U)[\chi(U)+\chi(V)]$. Since $c'(U)=1/4$,
+\[
+\partial_U H=\chi(U)\left(1-c(U)\frac{\chi'(U)}{\chi(U)}\right)-\frac14[\chi(U)+\chi(V)].
+\]
+For $U\in[2,3]$, $\chi'(U)/\chi(U)=2/U-2/(5-U)\le1/3$ and $c(U)\le1$. Furthermore $\chi(U)\ge216/625$ and $\chi(V)\le3/8$. It follows that
+\[
+\partial_U H\ge\frac5{12}\frac{216}{625}-\frac14\frac38
+=\frac{201}{4000}>0.
+\]
+Therefore $H(U,V)\ge H(2,V)$ for all permitted $U,V$. The function
+\[
+H(2,V)=1-\int_2^V\chi(v)\,dv-\frac34[\chi(2)+\chi(V)]
+\]
+has derivative $-\chi(V)(1+\tfrac34[2/V-2/(5-V)])$; the bracket decreases strictly and vanishes precisely at
+\[
+V_*=1+\frac{\sqrt{34}}2\in(2,5).
+\]
+Thus $H(2,V)$ has its unique minimum at $V_*$. Direct polynomial integration yields
+\[
+H(2,V_*)=\frac{9123-1564\sqrt{34}}{25000}=\delta>0.
+\]
+Indeed $9123^2-1564^2\cdot34=61865>0$. Finally $a<c(U)$ implies
+$E-a(\chi(U)+\chi(V))\ge H(U,V)\ge\delta$.\end{proof}
+
+For the $(1,1)$ first tie $A=1-x,B=1+x$, one has $O=\alpha=\beta=1-x$. When the companion profile is $(2,1)$, the lower contact is $\chi(U)=O\gamma(C)$ with $C=U-O$, so Theorem \ref{thm:pilot} gives $e_{5,2}(U,V)>O[\chi(U)+\chi(V)]=OW$. This excludes the entire aligned subcase analytically.
+
+\section{Why the contact condition is essential}
+The unconditional inequality $M\ge0$ is false even in the smallest balanced case. Take $x=1/20$, $e=13/15$, $z=13/20$; then
+\[
+A=19/20,\ B=21/20,\ C=17/15,\ D=53/20,\ U=25/12,\ V=37/10,
+\]
+and the companion and pooled upper-activity inequalities hold strictly. Here $O=\alpha=\beta=19/20$ and exact rational integration gives
+\[
+E(U,V)-\tfrac{19}{20}[\chi(U)+\chi(V)]
+=-\frac{17571455171}{202500000000}<0.
+\]
+The lower-contact hypothesis fails:
+\[
+\chi(U)-\tfrac{19}{20}\gamma(C)=-\frac{119441}{1296000}<0.
+\]
+Theorem \ref{thm:pilot} demonstrates that this missing lower contact is precisely what can restore a global supporting-line estimate.
+
+\section*{Next step}
+For balanced first profile $(r,g)=(1,1)$ and general companion $(s,j)$, seek a simple envelope $c_{s,j}(U)$ for $a$ from the lower contact $\chi(U)\ge a\gamma(U-a)$, and then prove
+\[
+1-\int_U^V\chi\ge c_{s,j}(U)[\chi(U)+\chi(V)]
+\quad(s\le U\le s+1,\ V\ge U).
+\]
+Theorem \ref{thm:pilot} exhibits $c_{2,1}(U)=(U+1)/4$. Higher beta shapes have broader tails and may admit the simpler envelope $c_{s,j}\equiv1$ outside a finite set of small indices; this last possibility is not proved.
+\end{document}

@@ -1,0 +1,11 @@
+Symbolic audit: both smooth-cell formulas, Claim J derivative, integral decomposition passed
+Exact rational logarithmic-mean budget: 10000 configurations passed (real d>0)
+Exact rational cone + quantitative remainder + anchor: 6000 configurations passed
+Exact singleton and equality classification: 8000 configurations passed; 27 equalities plus endpoint families
+90-digit ties: 1500 harmonic/quadratic/log-mean checks; 1453 two-sided support checks, including 66 inactive one-sided ranks
+Minimum sampled normalized XS-right slack: 1.18784957396e-14
+Exact reset-reserve checks: 3000; unordered singleton/equality checks: 4000; all passed
+Independent direct-tail curvature and quantitative curvature budget: 100 cases passed
+Maximum relative derivative-ratio error: 2.54268e-88
+All consolidation checks passed. Diagnostics only.
+Elapsed seconds: 5.84

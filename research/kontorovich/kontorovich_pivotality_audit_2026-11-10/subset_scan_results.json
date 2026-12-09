@@ -1,0 +1,72 @@
+{
+  "2": {
+    "tests": 100,
+    "min_W_over_H": 0.888891335610583,
+    "max_additive_defect": 0.12499690337637959
+  },
+  "3": {
+    "tests": 100,
+    "min_W_over_H": 0.9257161954920435,
+    "max_additive_defect": 0.09027510131769177
+  },
+  "4": {
+    "tests": 100,
+    "min_W_over_H": 0.9423715113932647,
+    "max_additive_defect": 0.07077814345097427
+  },
+  "5": {
+    "tests": 100,
+    "min_W_over_H": 0.9529974263687179,
+    "max_additive_defect": 0.0578216691761168
+  },
+  "6": {
+    "tests": 100,
+    "min_W_over_H": 0.9603564231470483,
+    "max_additive_defect": 0.04875077414394072
+  },
+  "7": {
+    "tests": 100,
+    "min_W_over_H": 0.9657414315396381,
+    "max_additive_defect": 0.04209256634861625
+  },
+  "8": {
+    "tests": 100,
+    "min_W_over_H": 0.9698470847357102,
+    "max_additive_defect": 0.037013624587797306
+  },
+  "9": {
+    "tests": 100,
+    "min_W_over_H": 0.9731095123666367,
+    "max_additive_defect": 0.03297635075780919
+  },
+  "10": {
+    "tests": 100,
+    "min_W_over_H": 0.9756912016395284,
+    "max_additive_defect": 0.029789444805058046
+  },
+  "11": {
+    "tests": 100,
+    "min_W_over_H": 0.9778371430705053,
+    "max_additive_defect": 0.027140771189573122
+  },
+  "12": {
+    "tests": 100,
+    "min_W_over_H": 0.9796374412851193,
+    "max_additive_defect": 0.024920533463239292
+  },
+  "13": {
+    "tests": 100,
+    "min_W_over_H": 0.9811680496957322,
+    "max_additive_defect": 0.023034507186561998
+  },
+  "14": {
+    "tests": 100,
+    "min_W_over_H": 0.9824848752078984,
+    "max_additive_defect": 0.021413234148194245
+  },
+  "16": {
+    "tests": 50,
+    "min_W_over_H": 0.9846366665310798,
+    "max_additive_defect": 0.018766660491805198
+  }
+}
