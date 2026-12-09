@@ -1,0 +1,1013 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Binomial block amalgamation: the 3+1 case and quantitative overlap tools},pdfauthor={Christopher D. Long},pdfsubject={Analytic research update; unrestricted amalgamation and the 8/9 conjecture remain open in this work}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Binomial block amalgamation}
+\fancyhead[R]{\small Research update, 7 October 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Bern}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\op}{\mathbin{\oplus}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\title{Binomial block amalgamation:\\the $3+1$ case and quantitative overlap tools}
+\author{Christopher D. Long}
+\date{Research working note --- 7 October 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove unrestricted sharpened binomial amalgamation for a block of size
+three and a singleton. The missing interior target ranks follow from a
+concave interval-mass envelope and a tangent identity at the source's
+fixed-gap minimum. A previously obtained extreme-rank lemma is reproduced
+with proof, making the $3+1$ result self-contained. Together with the
+existing $2+2$ and smaller cases, this completes every block split of total
+dimension at most four. We also derive a sharp bounded-moment certificate
+for the variation lost when coordinate labels are forgotten, including an
+exact polynomial-time formula for a singleton plus a homogeneous block.
+For homogeneous common masses with unequal prior weights, we establish
+Lorentzian and covariance bounds with their precise normalization scope.
+An exact example shows why the unrefined moment certificate does not
+settle the $8/9$ question. Unrestricted amalgamation and the sharp $8/9$
+homogenization inequality are not proved here. These are analytic working
+proofs, not a new Lean formalization or a claim of literature priority.
+\end{abstract}
+
+\section{The comparison and the result obtained}
+
+Write
+\[
+ b_{n,j}(x)=\binom njx^j(1-x)^{n-j},\qquad
+ T_{n,r}(x)=\Prob\{\Bin(n,x)\ge r\}.
+\]
+Also write $d_n(p,q)=\TV(\Bin(n,p),\Bin(n,q))$.
+For $p\ge q$, monotonicity of the binomial likelihood ratio gives
+\begin{equation}\label{eq:tailmax}
+ d_n(p,q)=\max_{1\le r\le n}\{T_{n,r}(p)-T_{n,r}(q)\},
+ \qquad T'_{n,r}(x)=n b_{n-1,r-1}(x).
+\end{equation}
+Let $A\op B=A+B-AB$. The sharpened block-amalgamation assertion is
+\begin{equation}\label{eq:BA}
+ d_{m+k}\!\left(\frac{mp+ka}{m+k},\frac{mq+kb}{m+k}\right)
+ \le d_m(p,q)\op d_k(a,b).
+\end{equation}
+Equivalently, the binomial overlap at the averaged parameters is at least
+the product of the two source overlaps. Kontorovich states this
+strengthening, separately from the sharp $8/9$ product-to-homogeneous
+comparison, among the open problems in \cite{kontorovich}.
+
+\begin{theorem}[$3+1$ amalgamation]\label{thm:31}
+For every $p,q,a,b\in[0,1]$,
+\begin{equation}\label{eq:31}
+ \boxed{\displaystyle
+ d_4\!\left(\frac{3p+a}{4},\frac{3q+b}{4}\right)
+ \le d_3(p,q)+|a-b|-d_3(p,q)|a-b|.}
+\end{equation}
+\end{theorem}
+
+\noindent
+The new part is the proof for both middle target ranks, in
+Section~\ref{sec:31}. Appendix~\ref{sec:extreme} proves the extreme-rank
+input for every source size. The earlier $2+2$ result and results in total
+dimension at most three are retained as prior results \cite{prior22}.
+Consequently \eqref{eq:BA} now holds for every split with $m+k\le4$.
+Successive merging also gives the corresponding product-of-overlaps bound
+for every partition of a total of at most four coordinates into
+homogeneous blocks. This conclusion concerns \eqref{eq:BA}; it does not
+assert the sharp product-to-homogeneous comparison.
+
+\paragraph{Alignment.}
+It is enough to prove \eqref{eq:BA} when $p\ge q$ and $a\ge b$.
+Independently ordering the two source pairs leaves their distances and
+their midpoints unchanged. The target midpoint is therefore unchanged,
+while its gap increases from $|m(p-q)+k(a-b)|/(m+k)$ to
+$(m|p-q|+k|a-b|)/(m+k)$. Each tail difference in
+\eqref{eq:tailmax} increases when its interval is enlarged. This also
+justifies alignment for \eqref{eq:31}.
+
+\section{The analytic proof for the two middle ranks}\label{sec:31}
+
+Assume $p\ge q$, $a\ge b$, and put
+\[
+ \delta=p-q,\quad \eta=a-b,\quad A=d_3(p,q),\quad
+ P=\frac{3p+a}{4},\quad Q=\frac{3q+b}{4},\quad
+ t=P-Q=\frac{3\delta+\eta}{4}.
+\]
+
+\begin{lemma}[Exact source minimum]\label{lem:source}
+For $0\le\delta\le1$,
+\begin{equation}\label{eq:m}
+ m(\delta):=\min_{p-q=\delta}d_3(p,q)
+ =\frac{\delta}{3}\left(2+\sqrt{4-3\delta^2}\right).
+\end{equation}
+Writing $s=\sqrt{4-3\delta^2}$, a minimizing pair is
+\begin{equation}\label{eq:nodes}
+ q_\delta=\frac{4-3\delta-s}{6},\qquad
+ p_\delta=\frac{4+3\delta-s}{6}.
+\end{equation}
+It satisfies $b_{3,1}(p_\delta)=b_{3,1}(q_\delta)$.
+The reflected pair is a minimizer at the rank-two atom tie.
+\end{lemma}
+\begin{proof}
+The case $\delta=0$ is immediate. By reflection, it suffices to consider
+the midpoint $c=(p+q)/2\in[\delta/2,1/2]$. The three tail differences are
+\begin{align*}
+ G_1(c)&=\delta\left(3(1-c)^2+\frac{\delta^2}{4}\right),\\
+ G_2(c)&=\delta\left(6c(1-c)-\frac{\delta^2}{2}\right),\\
+ G_3(c)&=\delta\left(3c^2+\frac{\delta^2}{4}\right).
+\end{align*}
+Here $G_3\le G_1$, $G_1$ decreases, and $G_2$ increases. At the left
+endpoint $G_1-G_2=3\delta(1-\delta)^2\ge0$, whereas at $c=1/2$
+the difference is $-3\delta(1-\delta^2)/4\le0$. Thus the minimum of
+$\max(G_1,G_2)$ is their crossing, at $c=(4-s)/6$. Substitution gives
+\eqref{eq:m} and \eqref{eq:nodes}. Finally,
+$G_1-G_2=b_{3,1}(p)-b_{3,1}(q)$, so the crossing is exactly the stated
+atom tie.
+\end{proof}
+
+\begin{lemma}[Concave middle-rank envelope]\label{lem:H}
+For $r=2$ or $3$ and $0\le t\le1$,
+\begin{equation}\label{eq:H}
+ \max_{0\le v\le1-t}\{T_{4,r}(v+t)-T_{4,r}(v)\}
+ =H(t):=\frac{t}{9}\left[8+(4-3t^2)^{3/2}\right].
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:Hpp}
+ H''(t)=-\frac{12t(1-t^2)}{\sqrt{4-3t^2}}\le0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $r=2$,
+$F(x):=T_{4,2}(x)=6x^2-8x^3+3x^4$ and
+$F'(x)=12x(1-x)^2=4b_{3,1}(x)$. This density is unimodal and positive
+on $(0,1)$. For $0<t<1$, the interval of length $t$ with largest
+integral has equal endpoint densities; moving any other interval toward
+that one increases its integral. Its endpoints are precisely
+$q_t,p_t$ in \eqref{eq:nodes}, as follows either by substitution or by
+solving $b_{3,1}(v+t)=b_{3,1}(v)$. Evaluating
+$F(p_t)-F(q_t)$ gives \eqref{eq:H}. The cases $t=0,1$ follow by
+continuity. Reflection gives the same envelope for rank three.
+Differentiation gives \eqref{eq:Hpp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:31}]
+Define the common atom
+\begin{equation}\label{eq:C}
+ C(\delta)=\frac{H'(\delta)}4
+ =\frac{2+(1-3\delta^2)\sqrt{4-3\delta^2}}9.
+\end{equation}
+By \eqref{eq:nodes}, this equals
+$b_{3,1}(p_\delta)=b_{3,1}(q_\delta)$. Since the full common mass of
+these binomial laws is $1-m(\delta)$,
+\begin{equation}\label{eq:Cbound}
+ 0\le C(\delta)\le1-m(\delta).
+\end{equation}
+The envelope and source minimum satisfy the identity
+\begin{equation}\label{eq:tangentidentity}
+ H(\delta)-\delta C(\delta)=m(\delta).
+\end{equation}
+For either middle rank, concavity gives
+\begin{align}
+ T_{4,r}(P)-T_{4,r}(Q)
+ &\le H\!\left(\frac{3\delta+\eta}{4}\right)\notag\\
+ &\le H(\delta)+\frac{\eta-\delta}{4}H'(\delta)\notag\\
+ &=m(\delta)+\eta C(\delta)\notag\\
+ &\le m(\delta)+\eta[1-m(\delta)]\notag\\
+ &\le A+\eta(1-A).\label{eq:tangentproof}
+\end{align}
+The final step uses $m(\delta)\le A$ and $1-\eta\ge0$.
+Theorem~\ref{thm:extreme} handles ranks one and four with the same bound.
+Taking the maximum of all four tail differences proves the result.
+Alignment handles the original unordered pairs, and continuity covers
+all endpoint cases.
+\end{proof}
+
+\paragraph{What made this work.}
+The envelope $H$ is an envelope for the two middle tests, not for the
+entire function $d_4$. Evaluating its tangent at
+$t=(3\delta+\eta)/4$ gives the affine bound
+$m(\delta)+\eta C(\delta)$ in the singleton gap. The shared source
+atom pays for the singleton increment, and $C\le1-m$ converts that payment into
+the required overlap expression. No polynomial sign certificate or
+numerical centrality assumption is used.
+
+\section{The general interval-envelope principle}\label{sec:central}
+
+For $0<j<n$, define
+\[
+ H_j(t)=\max_{0\le v\le1-t}
+ (n+1)\int_v^{v+t}b_{n,j}(x)\,dx,\qquad
+ m_n(\delta)=\min_{p-q=\delta}d_n(p,q).
+\]
+Let $q_\delta,p_\delta$ be the equal-height interval of length
+$\delta$, and put $C=b_{n,j}(q_\delta)=b_{n,j}(p_\delta)$.
+
+\begin{proposition}[Transfer from a globally minimizing tie]\label{prop:central}
+Suppose $d_n(p_\delta,q_\delta)=m_n(\delta)$. Then, for every source
+pair $p\ge q$ of gap $\delta$ and every singleton $a\ge b$ of gap
+$\eta$, the target rank $j+1$ satisfies
+\[
+ T_{n+1,j+1}\!\left(\frac{np+a}{n+1}\right)
+ -T_{n+1,j+1}\!\left(\frac{nq+b}{n+1}\right)
+ \le d_n(p,q)\op\eta.
+\]
+\end{proposition}
+\begin{proof}
+Put $g=(n+1)b_{n,j}$, and let $\ell(h)$ be the length of its
+superlevel interval at height $h$. The maximizing interval of length
+$t$ is a superlevel interval. Layer cake therefore gives
+\[
+ H_j(t)=\int_0^\infty\min\{t,\ell(h)\}\,dh,
+\]
+so $H_j$ is concave. At $0<\delta<1$,
+$H_j'(\delta)=(n+1)C$ by differentiating the integral at its
+equal-height endpoints.
+
+The tied atom makes both source tail ranks $j$ and $j+1$ optimal.
+Pascal's tail identity
+\[
+ T_{n+1,j+1}(x)=T_{n,j+1}(x)+x b_{n,j}(x)
+\]
+then gives
+\[
+ H_j(\delta)=m_n(\delta)+\delta C,
+ \qquad C\le1-m_n(\delta).
+\]
+The tangent at $\delta$, evaluated at
+$(n\delta+\eta)/(n+1)$, is $m_n(\delta)+\eta C$.
+The rest is exactly \eqref{eq:tangentproof}. If $\delta=1$, the source
+distance is one and the claim is immediate. If $\delta=0$, the target
+interval has length $\eta/(n+1)$ and
+$T'_{n+1,j+1}=(n+1)b_{n,j}\le n+1$, so its tail difference is at most
+$\eta=d_n(p,q)\op\eta$.
+\end{proof}
+
+The previously established central-switch benchmark identifies the
+globally minimizing tied rank as $j=n/2$ for even $n$, and the reflected
+pair $j=(n-1)/2,(n+1)/2$ for odd $n$ \cite{priorcore}. Under that input,
+Proposition~\ref{prop:central} supplies the corresponding central target
+rank or ranks for an arbitrary source interval. The proposition itself
+states precisely the hypothesis it needs. For $n=3$, Lemma~\ref{lem:source}
+verifies that hypothesis directly and the central ranks exhaust the
+interior ranks. For $n\ge4$, other interior ranks remain.
+
+\subsection{The central test in \texorpdfstring{$4+1$}{4+1}, without an external benchmark}
+The next singleton case is $4+1$. Its central rank can also be handled
+with a short direct source-minimum calculation:
+\begin{equation}\label{eq:m4}
+ m_4(\delta)=\frac{\delta(3-\delta^2)}2.
+\end{equation}
+To verify this, reflect a source interval so that its midpoint is
+$c=1/2+u$, with $u\ge0$. Let $M=T_{4,3}(p)-T_{4,3}(q)$,
+$E=p^4-q^4$, and $\alpha=1-\delta^2-2u-4u^2$. Expansion gives
+\[
+ \frac{M-m_4(\delta)}\delta=3u\alpha,\qquad
+ \frac{E-m_4(\delta)}\delta=2u-(1+u)\alpha.
+\]
+If $\alpha\ge0$, use $M$; if $\alpha<0$, use $E$.
+The symmetric interval attains \eqref{eq:m4} at a count-two atom tie.
+The gap-zero case follows by continuity. For $f=b_{4,2}$,
+\[
+ C_2(\delta)=\frac38(1-\delta^2)^2,\qquad
+ H_2(t)=\frac{15t-10t^3+3t^5}{8}.
+\]
+Here $H_2'=5C_2$ and $H_2(\delta)-\delta C_2(\delta)=m_4(\delta)$.
+Proposition~\ref{prop:central} proves target rank three. Together with
+the extreme-rank theorem, this leaves exactly ranks two and four, which
+are reflections of each other.
+
+\subsection{A precise remaining positional inequality}
+The following exact formulation retains the target's position.
+
+For a prospective target rank $R$, let $f=b_{n,R-1}$ and let $S_\delta$
+be its superlevel interval of length $\delta$, with endpoint height $C$.
+Write $\tau=d_n(\sup S_\delta,\inf S_\delta)$ and $I=[Q,P]$ for
+the actual target interval. Define
+\[
+ \Lambda_C(I)=\int_{S_\delta\setminus I}(f-C)\,dx
+             +\int_{I\setminus S_\delta}(C-f)\,dx\ge0.
+\]
+Since $(n+1)|I|=n\delta+\eta$, exact subtraction of the two
+integrals gives
+\begin{equation}\label{eq:positional}
+ T_{n+1,R}(P)-T_{n+1,R}(Q)
+ =\tau+C\eta-(n+1)\Lambda_C(I).
+\end{equation}
+Thus the desired rank inequality is equivalent to
+\begin{equation}\label{eq:nexttarget}
+ \boxed{\displaystyle
+ (n+1)\Lambda_C(I)\ge
+ \tau-A+\eta\{C-(1-A)\},\qquad A=d_n(p,q).}
+\end{equation}
+When $\tau\le A$, the right side is at most zero: indeed
+$C\le1-\tau$ makes it at most $(1-\eta)(\tau-A)$.
+For outward interior ranks, $\tau$ may exceed $A$. Establishing the
+necessary positional compensation in \eqref{eq:nexttarget}, rather than
+dropping $\Lambda_C$, is the next concrete singleton problem.
+
+For the remaining rank two in $4+1$, let $R_0=1-\tau-C\ge0$.
+Then \eqref{eq:nexttarget} is equivalently
+\begin{equation}\label{eq:41target}
+ \boxed{\displaystyle
+ 5\Lambda_C(I)\ge(1-\eta)(\tau-A)-\eta R_0.}
+\end{equation}
+Only $A<\tau$ and
+$\eta<(\tau-A)/(\tau-A+R_0)$ require a further estimate.
+There is an exact rational parameterization of every outer tied interval:
+\[
+ D=1+z+z^2+z^3,\quad B=1+z+z^2,\quad
+ p_\delta=\frac1D,\quad q_\delta=\frac{z^3}D,
+ \quad \delta=\frac{1-z^3}D,\quad 0\le z\le1.
+\]
+It gives
+\[
+ C=\frac{4z^3B^3}{D^4},\qquad
+ \tau=\frac{(1-z)B^4}{D^3},\qquad
+ R_0=\frac{z^4B^4+6z^6B^2+4z^9B+z^{12}}{D^4}.
+\]
+Since $T_{5,2}(x)=10x^2-20x^3+15x^4-4x^5$, the remaining comparison
+is rational on each source likelihood cell after this substitution.
+This is a concrete interface for a supporting-inequality argument or a
+polynomial certificate; it is not such a certificate itself.
+
+The need to retain position can be proved, rather than inferred from
+numerics. For the outer envelope $H_1(t)=5\max_{|I|=t}\int_I b_{4,1}$,
+\[
+ H_1'(0)=5\max b_{4,1}=\frac{135}{64},\qquad
+ \lim_{\delta\downarrow0}\frac{H_1(4\delta/5)}\delta
+ =\frac{27}{16}>\frac32
+ =\lim_{\delta\downarrow0}\frac{m_4(\delta)}\delta.
+\]
+Thus even at singleton gap $\eta=0$, maximizing over all positions
+cannot yield the source-minimum bound. A target coming from a central
+source cannot freely move to the outer envelope's maximizing interval;
+\eqref{eq:41target} measures precisely this restriction.
+
+\section{What the new repository supplies}\label{sec:repository}
+
+The source audit used the \texttt{openai/math} snapshot
+\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a} \cite{repo}.
+Relevant definitions and proofs were inspected; no transitive Lean build
+was run. The following distinctions determine which tools can be used.
+
+\begin{itemize}
+\item \path{HoneycombChords/BetaKernel.lean} concerns the analytic kernel
+\[
+ K(b,x)=\sum_{r\ge0}\frac{(bx)^r}{(2r)!}=\cosh\sqrt{bx}
+ \quad(b,x\ge0).
+\]
+Its determinant positivity is not a theorem about beta densities or
+the binomial kernels $b_{n,j}$.
+\item \path{HoneycombChords/NewtonKernel.lean} provides finite total
+nonnegativity tools for bidiagonal matrices, products, adjacent row
+operations, and Newton interpolation. An additional representation
+would be needed to convert them into arithmetic-mean amalgamation.
+\item Family 231, under \path{Probability/StrongRayleigh}, supplies
+external-field covariance and response results under its stability
+hypothesis. Common parts of two Bernoulli product laws need not satisfy that
+hypothesis.
+\item The quadratic-signature tools in Families 114--115, under
+\path{ContingencyTables/Transport} and related modules, suggest the
+valid Lorentzian replacement proved in Section~\ref{sec:lorentzian}.
+\item Family 119, \emph{Sharp binary information contraction on the
+discrete cube}, retains a mean-dependent reserve and proves a global
+supporting inequality. This is useful proof architecture for
+\eqref{eq:nexttarget}; its channel inequality is not being imported as
+a binomial theorem.
+\end{itemize}
+
+There is also a structural obstruction to a universal data-processing
+proof. A parameter-independent stochastic kernel from
+$\Bin(m,p)\otimes\Bin(k,a)$ to
+$\Bin(m+k,(mp+ka)/(m+k))$ would make the output all-success probability
+a polynomial of degree at most $m$ in $p$. Its proposed value has degree
+$m+k>m$. Hence such a kernel cannot exist for all parameters. This is
+the block version of the homogenization obstruction in
+\cite{kontorovich}; any useful transport must have additional
+parameter-dependent structure.
+
+\section{A valid covariance theorem for a homogeneous common mass}
+\label{sec:lorentzian}
+
+Fix $h\ge1$, $0<b,c<1$, and amplitudes $\alpha,\beta>0$. Set
+\begin{equation}\label{eq:ak}
+ a_j=\min\{\alpha b^j(1-b)^{h-j},\,
+                 \beta c^j(1-c)^{h-j}\},\qquad 0\le j\le h.
+\end{equation}
+Here $a_j$ is the mass of one configuration of weight $j$; it does
+\emph{not} include a binomial coefficient. Its logarithm is the minimum
+of two affine functions, so $(a_j)$ is log-concave. Define
+\[
+ Z(z)=\sum_{S\subseteq[h]}a_{|S|}z^S,\qquad
+ \mathcal H(t,z)=\sum_{S\subseteq[h]}a_{|S|}t^{h-|S|}z^S,
+ \qquad z^S=\prod_{i\in S}z_i.
+\]
+
+\begin{theorem}[Lorentzian common mass and covariance]\label{thm:lorentz}
+The homogeneous polynomial $\mathcal H$ is Lorentzian. For $z_i>0$,
+let $\nu_z(S)=a_{|S|}z^S/Z(z)$ and $\mu_i=\E_{\nu_z}X_i$. Then
+\begin{align}
+ \Cov_{\nu_z}(X)&\preceq\diag(\mu)-\frac{\mu\mu^{\mathsf T}}h,
+ \label{eq:matrix1}\\
+ \Cov_{\nu_z}(X)&\preceq\diag(\one-\mu)
+             -\frac{(\one-\mu)(\one-\mu)^{\mathsf T}}h.
+ \label{eq:matrix2}
+\end{align}
+In addition, its off-diagonal covariances are nonpositive, and
+\begin{equation}\label{eq:row}
+ \sum_j|\Cov_{\nu_z}(X_i,X_j)|
+ \le2\mu_i(1-\mu_i)\le\frac12.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $h=1$ the Lorentzian assertion is immediate. In general its support
+consists of degree-$h$ monomials with each $z_i$ exponent at most one;
+this support is M-convex. Differentiate in $s$ distinct $z$ variables
+and $r-2$ times in $t$, where $r=h-s\ge2$. Up to the positive factor
+$(r-2)!$, the remaining quadratic is
+\[
+ Q=\frac{r(r-1)}2a_st^2+(r-1)a_{s+1}t\sum_{i=1}^r z_i
+                    +a_{s+2}\sum_{i<j}z_iz_j.
+\]
+Its Hessian has eigenvalue $-a_{s+2}$ on the subspace of $z$ vectors
+orthogonal to $\one$. On the span of $t$ and the normalized all-ones
+vector its matrix is
+\[
+ \begin{pmatrix}
+ r(r-1)a_s&\sqrt r(r-1)a_{s+1}\\
+ \sqrt r(r-1)a_{s+1}&(r-1)a_{s+2}
+ \end{pmatrix},
+\]
+whose determinant is
+$r(r-1)^2(a_sa_{s+2}-a_{s+1}^2)\le0$. Thus every such derivative has
+at most one positive eigenvalue; derivatives repeating a $z$ variable
+vanish. The Lorentzian characterization applies. By the degree-root
+concavity theorem \cite[Theorems 2.25, 2.30 and Proposition 2.33]{BH},
+$\mathcal H^{1/h}$ is concave on the positive orthant. Restricting to
+$t=1$ yields
+\[
+ \nabla_z^2\log Z\preceq
+ -\frac1h(\nabla_z\log Z)(\nabla_z\log Z)^{\mathsf T}.
+\]
+Conjugation by $\diag(z)$, using
+\[
+ \diag(z)\nabla_z^2\log Z\diag(z)
+ =\Cov_{\nu_z}(X)-\diag(\mu),
+\]
+proves \eqref{eq:matrix1}. Reverse the sequence $a_j$ and replace the
+fields by $1/z_i$ to obtain \eqref{eq:matrix2} by complementation.
+
+For the entrywise assertion, the transform
+$(T_y a)_j=a_j+ya_{j+1}$ preserves log-concavity. Its defect expands as
+\begin{align*}
+ (T_y a)_j^2-(T_y a)_{j-1}(T_y a)_{j+1}
+ ={}&a_j^2-a_{j-1}a_{j+1}\\
+ &+y(a_ja_{j+1}-a_{j-1}a_{j+2})\\
+ &+y^2(a_{j+1}^2-a_ja_{j+2})\ge0.
+\end{align*}
+Summing out all coordinates except $i,j$ is a succession of these
+transforms. The final coefficients $C_0,C_1,C_2$ therefore satisfy
+$C_1^2\ge C_0C_2$, giving $\Cov(X_i,X_j)\le0$.
+
+Finally, condition on $X_i=0$ or $1$. The laws $K_0,K_1$ of the
+remaining count have weights $a_j e_j(z_{-i})$ and
+$a_{j+1}e_j(z_{-i})$. The ratio $a_{j+1}/a_j$ decreases, giving
+$K_1\le_{\rm st}K_0$. Comparing $K_0$ with $K_1+1$, their common
+factor $a_j$ cancels and the ratio $e_j/e_{j-1}$ decreases by Newton
+log-concavity; hence $K_0\le_{\rm st}K_1+1$, including the endpoint
+supports. Consequently
+\[
+ \Cov(X_i,\textstyle\sum_jX_j)
+ =\mu_i(1-\mu_i)\{1+\E K_1-\E K_0\}\ge0.
+\]
+The off-diagonal signs now imply \eqref{eq:row}.
+\end{proof}
+
+Putting $z_i=e^{\theta_i}$ gives the response identity
+$\partial\mu_i/\partial\theta_j=\Cov(X_i,X_j)$. Integration of
+\eqref{eq:row} along a line segment proves
+\[
+ \|\mu(\theta)-\mu(\theta')\|_\infty
+ \le\tfrac12\|\theta-\theta'\|_\infty.
+\]
+Thus a useful response conclusion survives here without strong
+Rayleigh stability.
+
+\subsection{The normalization restriction}
+The theorem keeps the coefficients \eqref{eq:ak} fixed. Define
+\[
+ b_i(z)=\frac{bz_i}{1-b+bz_i},\quad
+ c_i(z)=\frac{cz_i}{1-c+cz_i},\quad
+ Z_b(z)=\prod_i(1-b+bz_i),\quad Z_c(z)=\prod_i(1-c+cz_i).
+\]
+Then, for product Bernoulli laws $P_{b(z)},P_{c(z)}$,
+\[
+ Z(z)=\sum_x\min\{\alpha Z_b(z)P_{b(z)}(x),
+                         \beta Z_c(z)P_{c(z)}(x)\}.
+\]
+The admissible tilt therefore co-updates the two amplitudes to
+$\alpha Z_b(z),\beta Z_c(z)$. Renormalizing the product laws while
+keeping the amplitudes fixed moves the coefficients at the likelihood
+switch. Arithmetic-mean homogenization generally does this, so the
+theorem alone does not establish its desired Hessian sign. It does
+apply to the homogeneous active block in the unequal-prior common-core
+expression
+\[
+ \sum_{j=0}^h\min\{a^k b_{h,j}(b),(1-d)^\ell b_{h,j}(c)\}.
+\]
+
+\subsection{Why stronger closure claims fail}
+The common mass of $\Ber(2/3)^{\otimes4}$ and
+$\Ber(1/3)^{\otimes4}$ has diagonal generating polynomial proportional
+to $1+8z+24z^2+8z^3+z^4$. Dividing by $z^2$ and setting
+$y=z+z^{-1}$ gives $y^2+8y+22$, whose discriminant is $-24$.
+The polynomial has no real roots and is not the diagonal of a real
+stable generating polynomial. This homogeneous common mass is not
+strongly Rayleigh.
+
+Even pairwise negative covariance fails for a general inhomogeneous
+common mass. Take
+\[
+ p=(9/10,3/5,3/5),\qquad q=(1/10,2/5,2/5).
+\]
+The common mass is $P_p$ on $X_1=0$ and $P_q$ on $X_1=1$, with total
+mass $1/5$. After normalization it is an equal mixture of
+$\Ber(3/5)^{\otimes2}$ and $\Ber(2/5)^{\otimes2}$ on the last two
+coordinates. Thus $\Cov(X_2,X_3)=1/100>0$. The homogeneous structure
+in Theorem~\ref{thm:lorentz} is substantive.
+
+\section{A sharp certificate for the variation lost on taking the count}
+\label{sec:certificate}
+
+For $p,q\in(0,1)^n$, let $P=P_p$ and $Q=P_q$ be the product
+Bernoulli laws on $\{0,1\}^n$, and let $S(x)=\sum_i x_i$. Write
+\[
+ T=\TV(P,Q),\qquad T_{\rm count}=\TV(P_S,Q_S).
+\]
+No coordinatewise ordering is required in this section.
+
+\begin{lemma}[Sharp bounded-moment reserve]\label{lem:moment}
+Suppose $W\in[\ell,u]$, where $\ell<u$, with
+$m=\E W$ and $K=\E W^2$. Set
+$b(m)=u$ if $m\ge0$, and $b(m)=\ell$ otherwise. Then
+\begin{equation}\label{eq:moment}
+ \E|W|-|m|\ge\frac{2}{u-\ell}\pos{K-b(m)m}.
+\end{equation}
+This is the best bound determined by the support interval and the first
+two moments. If its right side is positive, an extremizer is supported
+on $\{\ell,0,u\}$.
+\end{lemma}
+\begin{proof}
+Pointwise,
+$W^2\le uW+(u-\ell)W_-$ and
+$W^2\le\ell W+(u-\ell)W_+$.
+For $m\ge0$, use $\E|W|-m=2\E W_-$; for $m<0$, use
+$\E|W|+m=2\E W_+$. Nonnegativity supplies the positive part.
+
+For $\ell<0<u$ and a positive right side, put
+\[
+ \Prob(W=\ell)=\frac{K-um}{\ell(\ell-u)},\qquad
+ \Prob(W=u)=\frac{K-\ell m}{u(u-\ell)}
+\]
+and put the remaining mass at zero. Feasibility gives
+$K\le(\ell+u)m-\ell u$, so the probabilities are nonnegative and
+sum to at most one. These masses have the specified moments and attain
+equality. If the right side is zero, the moments can be realized on the
+side of zero containing $m$; for example, for $m\ge0$ the conditions
+are $m^2\le K\le um$. A one-sided interval always has zero reserve.
+\end{proof}
+
+For each count $t$, define
+\[
+ p_t=P(S=t),\quad q_t=Q(S=t),\quad
+ C_t=\sum_{S(x)=t}\frac{P(x)^2}{Q(x)},\quad
+ l_t=\min_{S(x)=t}\frac{P(x)}{Q(x)},\quad
+ u_t=\max_{S(x)=t}\frac{P(x)}{Q(x)}.
+\]
+When $l_t<1<u_t$, set
+\begin{equation}\label{eq:D}
+ e_t=\begin{cases}u_t,&p_t\ge q_t,\\l_t,&p_t<q_t,\end{cases}
+ \qquad
+ D_t=\frac{\pos{C_t-(1+e_t)p_t+e_tq_t}}{u_t-l_t}.
+\end{equation}
+On all other layers set $D_t=0$.
+
+\begin{theorem}[Rational likelihood certificate]\label{thm:certificate}
+For every pair of interior product Bernoulli laws,
+\begin{equation}\label{eq:certificate}
+ \boxed{\displaystyle T\ge T_{\rm count}+\sum_{t=0}^nD_t.}
+\end{equation}
+Equality holds if the likelihood ratio takes at most two distinct
+values on every count layer. In particular, the formula is exact for
+a singleton plus a homogeneous block, with arbitrary parameter pairs.
+\end{theorem}
+\begin{proof}
+Under $Q(\,\cdot\mid S=t)$ put $W=P/Q-1$. Then
+\[
+ \E W=\frac{p_t-q_t}{q_t},\quad
+ \E W^2=\frac{C_t-2p_t+q_t}{q_t},\quad
+ W\in[l_t-1,u_t-1].
+\]
+The contribution of this layer to $T-T_{\rm count}$ is
+$q_t(\E|W|-|\E W|)/2$. Lemma~\ref{lem:moment} gives exactly
+\eqref{eq:D}. A layer whose likelihood ratio does not straddle one has
+zero loss. On a straddling layer with at most two likelihood values,
+$W$ lies at its support endpoints, where the pointwise inequalities in
+the lemma are equalities.
+With a singleton and a homogeneous block, fixing the total count leaves
+only the singleton's two possible values, and hence at most two
+likelihood values.
+\end{proof}
+
+\paragraph{Computation without enumerating the cube.}
+The three coefficient sequences come from
+\begin{align*}
+ \sum_t p_tz^t&=\prod_i(1-p_i+p_iz),\qquad
+ \sum_t q_tz^t=\prod_i(1-q_i+q_iz),\\
+ \sum_t C_tz^t&=\prod_i\left(\frac{(1-p_i)^2}{1-q_i}
+                          +\frac{p_i^2}{q_i}z\right).
+\end{align*}
+Set $R_0=\prod_i(1-p_i)/(1-q_i)$ and
+$r_i=p_i(1-q_i)/(q_i(1-p_i))$. Then $l_t$ and $u_t$ are $R_0$
+times the product of the $t$ smallest and largest $r_i$, respectively.
+Thus the formula uses $O(n^2)$ arithmetic operations and a sort;
+rational inputs give rational outputs. This is an arithmetic-operation
+count, not a bound on bit complexity. Exchanging $P,Q$ gives another
+valid certificate; their maximum can be used.
+
+\begin{proposition}[Monotone coordinate refinement]\label{prop:refine}
+The certificate applies to any finite partition in place of count
+layers. With exact second moments, refining the partition cannot
+decrease the lower bound on $T$.
+\end{proposition}
+\begin{proof}
+On each cell, the bound on its absolute first moment is the optimum
+moment problem of Lemma~\ref{lem:moment}. Mix the extremizing
+distributions from the child cells using their $Q$ masses. The mixture
+has the parent cell's first two moments and lies in its support interval.
+It is therefore feasible for the parent problem, whose minimum cannot
+exceed this mixture's objective. Sum over parent cells.
+\end{proof}
+
+A useful hierarchy records $(S,X_i:i\in J)$ for a chosen set $J$.
+Every cell is an unequal-prior product comparison on the remaining
+coordinates at a fixed remaining count. Revealing an extreme-likelihood
+coordinate narrows the unresolved likelihood interval. The hierarchy
+is exact once each cell has at most two likelihood values; for $n=3$,
+revealing any one coordinate suffices. This is a finite mechanism for
+retaining hidden information, but no dimension-uniform comparison
+constant follows from refinement alone.
+
+\section{Connecting the certificate to covariance and Newton defects}
+\label{sec:bridge}
+
+There is a symmetric form that identifies which coordinate contrasts
+produce the lost variation. Define the geometric bridge
+\[
+ B=\sum_x\sqrt{P(x)Q(x)}
+ =\prod_i\{\sqrt{p_iq_i}+\sqrt{(1-p_i)(1-q_i)}\},
+ \qquad \mu(x)=\frac{\sqrt{P(x)Q(x)}}B.
+\]
+The law $\mu$ is product Bernoulli with parameters
+$r_i=\sqrt{p_iq_i}/(\sqrt{p_iq_i}+\sqrt{(1-p_i)(1-q_i)})$.
+Put
+\[
+ Y=\tfrac12\log(P/Q)=c+\sum_i a_iX_i,\quad
+ c=\tfrac12\sum_i\log\frac{1-p_i}{1-q_i},\quad
+ a_i=\tfrac12\log\frac{p_i(1-q_i)}{q_i(1-p_i)}.
+\]
+Then $P-Q=2B\mu\sinh Y$ and $T=B\E_\mu|\sinh Y|$.
+Given $S=t$, write
+\[
+ \rho_t=\mu(S=t),\quad \mu_t=\mu(\,\cdot\mid S=t),\quad
+ m_t=\E_{\mu_t}\sinh Y=\frac{p_t-q_t}{2B\rho_t},\quad
+ V_t=\Var_{\mu_t}Y.
+\]
+Let $L_t,U_t$ be the smallest and largest values of $Y$ on the layer:
+they are $c$ plus the sum of the $t$ smallest or largest $a_i$.
+Set $\ell_t=\sinh L_t$, $u_t=\sinh U_t$, and let
+$b_t(m)=u_t$ for $m\ge0$, $b_t(m)=\ell_t$ otherwise.
+When $u_t>\ell_t$, put
+\[
+ R_t=\frac{\pos{V_t+m_t^2-b_t(m_t)m_t}}{u_t-\ell_t},
+\]
+and otherwise put $R_t=0$. The exact loss identity and
+Lemma~\ref{lem:moment} give
+\begin{equation}\label{eq:bridge}
+ T\ge T_{\rm count}+2B\sum_t\rho_tR_t.
+\end{equation}
+Indeed, $|\sinh y-\sinh y'|\ge|y-y'|$, so
+$\Var_{\mu_t}(\sinh Y)\ge V_t$. The bound is sharpened by using
+the exact variance of $\sinh Y$ instead of $V_t$.
+
+Now put $w_i=r_i/(1-r_i)$ and
+$E_v^{(ij)}=e_v(w_k:k\ne i,j)$, with $e_v=0$ outside the valid degree
+range. Expanding the two-coordinate marginal of the weighted
+fixed-count law gives
+\begin{equation}\label{eq:newton}
+ -\Cov_{\mu_t}(X_i,X_j)
+ =\frac{w_iw_j\{(E_{t-1}^{(ij)})^2-E_{t-2}^{(ij)}E_t^{(ij)}\}}
+        {e_t(w)^2}\ge0.
+\end{equation}
+The sign is Newton log-concavity. Because the count is fixed, covariance
+row sums vanish, and hence
+\begin{equation}\label{eq:laplacian}
+ \boxed{\displaystyle
+ V_t=\sum_{i<j}(a_i-a_j)^2[-\Cov_{\mu_t}(X_i,X_j)].}
+\end{equation}
+This is an explicit quantitative use of negative dependence: differences
+between coordinate likelihood slopes create information inside a count
+layer.
+
+At a tied count atom, $p_t=q_t$, so $m_t=0$. When $U_t>L_t$, its
+contribution to the certified loss is at least
+\[
+ \frac{2B\rho_t}{\sinh U_t-\sinh L_t}
+ \sum_{i<j}(a_i-a_j)^2[-\Cov_{\mu_t}(X_i,X_j)].
+\]
+For $0<t<n$ and interior parameters this is strictly positive whenever
+the slopes are not all equal. In two homogeneous blocks, the conditional
+first-block count $J$ has weights
+\[
+ \Prob(J=j\mid S=t)\ \propto\
+ \binom mj\binom k{t-j}(w_1/w_2)^j,
+ \quad \max(0,t-k)\le j\le\min(m,t),
+\]
+and $V_t=(a_1-a_2)^2\Var(J\mid S=t)$. Thus the relevant reserve
+reduces to one-dimensional finite sums.
+
+\section{A verified obstruction and the remaining program}\label{sec:limits}
+
+The sharp product-to-homogeneous target is
+\begin{equation}\label{eq:eightninths}
+ \TV(P_p,P_q)\ge\frac89\,d_n(\bar p,\bar q).
+\end{equation}
+The moment certificate measures information lost under summation. It
+does not itself compare the resulting count laws with the homogeneous
+binomials. In fact, the unrefined certificate is insufficient even
+infinitesimally in dimension three.
+
+Take
+\[
+ p=(2/5,1/10,1/400),\qquad v=(0,9/10,1/10)
+\]
+and compare $P_{p+\varepsilon v}$ with $P_p$ as
+$\varepsilon\downarrow0$. Its score is
+\[
+ Z=\sum_i\frac{v_i(X_i-p_i)}{p_i(1-p_i)}
+ =10X_2+\frac{16000}{399}X_3-\frac{439}{399}.
+\]
+The derivative of the count generating polynomial is
+\[
+ \frac{-11853+3804z+7951z^2+98z^3}{20000}.
+\]
+Only count zero has negative derivative, so its magnitude is the count
+TV slope. The product score is negative exactly when the last two bits
+are zero; the first coordinate is unchanged. Finally, the averaged
+baseline is $67/400$ and the total direction is one, giving homogeneous
+slope $(1-67/400)^2$. Thus the three exact derivatives are
+\begin{equation}\label{eq:example}
+ T'_{\rm product}=\frac{3951}{4000},\qquad
+ T'_{\rm count}=\frac{11853}{20000},\qquad
+ T'_{\rm homogeneous}=\frac{110889}{160000}.
+\end{equation}
+Every unrefined first-two-moment reserve vanishes. At count one the
+conditional score mean is $634/1401$, its support endpoints are
+$-439/399$ and $39$, and
+\[
+ \E(Z^2\mid S=1)-39\E(Z\mid S=1)
+ =-\frac{35965}{79857}<0.
+\]
+At count two all scores are positive; the other layers are singletons.
+The resulting certified ratio is only
+\[
+ \frac{T'_{\rm count}}{T'_{\rm homogeneous}}
+ =\frac{3512}{4107}<\frac89,
+\]
+while the true product ratio is greater than one. This is a failure of
+the proposed certificate as a complete proof device, not a counterexample
+to \eqref{eq:eightninths}. A rare coordinate widens the support interval
+enough to erase the moment reserve. Coordinate refinement retains the
+discarded information; a uniform peeling argument or an induction with
+unequal priors would still have to quantify its cost.
+
+\paragraph{Status after this investigation.}
+The concrete gain for amalgamation is the complete $3+1$ theorem,
+together with the general transfer principle from a globally minimizing
+tie. The next singleton obligation is the positional inequality
+\eqref{eq:nexttarget} for $n=4$, $R=2$ and its reflection. General
+two-block ties, including the first unrestricted $3+2$ split, remain
+outside the proof. For the $8/9$ question, the rational reserve and its
+monotone refinement hierarchy provide explicit quantities to retain in
+an unequal-prior argument. The Lorentzian theorem supplies valid control
+of each homogeneous common block, with the amplitude normalization
+accounted for. None of these statements asserts the missing uniform
+comparison.
+
+\paragraph{Verification and reproducibility.}
+The analytic $3+1$ proof, including the earlier extreme-rank input, was
+independently checked in a separate derivation. The accompanying
+standard-library Python program uses exact rational arithmetic for the
+likelihood certificate and for \eqref{eq:example}. Its finite validation
+set contains 1,536 singleton-plus-homogeneous pairs in dimensions two
+through seven, 729 arbitrary three-coordinate pairs, their 2,187
+one-coordinate refinements, and four further dimension-four refinement
+chains. These checks
+validate the displayed formulas and implementation; the proofs above
+do not infer universal assertions from finite tests. No Lean
+formalization of the new results is claimed.
+
+\appendix
+\section{The extreme-rank singleton input, with proof}\label{sec:extreme}
+
+This section reproduces and audits the analytic argument from the
+24 September extreme-rank note \cite{priorextreme}. It applies to every
+source size and completes the two ranks omitted by the middle envelope.
+For $p\ge q$, let
+\[
+ H_n^-(p,q)=\max_{1\le j\le n}\{(1-q)^j-(1-p)^j\},\qquad
+ H_n^+(p,q)=\max_{1\le j\le n}\{p^j-q^j\}.
+\]
+Each is at most $d_n(p,q)$: deleting observations from the homogeneous
+product experiment cannot increase total variation, and its sufficient
+count statistic preserves total variation.
+
+\begin{lemma}[Random sample-size supporting bound]\label{lem:random}
+Put $D_j=(1-q)^j-(1-p)^j$ and $D_0=0$. If $J$ is a nonnegative
+integer-valued random variable with $\E J=n$, then
+$\E D_J\le H_n^-(p,q)$.
+\end{lemma}
+\begin{proof}
+Set $x=1-p$, $y=1-q$. The increments
+$a_j=D_{j+1}-D_j=px^j-qy^j$ change sign at most once, from positive
+to negative. While $a_j>0$, they decrease, since
+$a_{j+1}-a_j=q^2y^j-p^2x^j<0$ for a nondegenerate pair.
+If $a_n\le0$, all $D_j$ are at most $H_n^-$. If $a_n>0$, then
+$a_j\ge a_n$ for $j<n$ and $a_j\le a_n$ for $j\ge n$, yielding
+$D_j\le D_n+(j-n)a_n$ for every $j\ge0$. Taking expectations gives
+the result. Degenerate cases follow directly or by continuity.
+\end{proof}
+
+\begin{corollary}[Extreme-test dilution]\label{cor:dilution}
+If $N\ge n$ and
+$P=(np+(N-n)c)/N$, $Q=(nq+(N-n)c)/N$, with $0\le c\le1$, then
+\[
+ (1-Q)^N-(1-P)^N\le H_n^-(p,q),\qquad
+ P^N-Q^N\le H_n^+(p,q).
+\]
+\end{corollary}
+\begin{proof}
+The first difference decreases in $c$, so take $c=0$.
+For $J\sim\Bin(N,n/N)$ it then equals $\E D_J$.
+Apply Lemma~\ref{lem:random}. Complementation gives the other bound.
+\end{proof}
+
+\begin{lemma}[Power reserve]\label{lem:power}
+For $0\le v\le1$ put
+\[
+ G_n(v)=1-\left(\frac{1+n(1-v)^{1/n}}{n+1}\right)^{n+1}.
+\]
+If $0\le x\le z\le1$, $h=z-x$, and $z+nh\le1$, then
+\begin{equation}\label{eq:power}
+ G_n(z^n-x^n)\ge nhz^n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v=z^n-x^n$. We prove
+$G_n(v)\ge v-v^2/n\ge nhz^n$.
+First $v\le nhz^{n-1}\le(1-z)z^{n-1}\le1/2$ for $n\ge2$;
+for $n=1$, $v=h\le\min(z,1-z)\le1/2$.
+For $0\le w\le1/2$, put $y=(1-w)^{1/n}$ and
+$s=(1+ny)/(n+1)$. Since $s\ge y$,
+\[
+ G_n'(w)=s^n/y^{n-1}\ge s,\qquad
+ 1-y=\frac{w}{1+y+\cdots+y^{n-1}}
+      \le\frac{w}{n(1-w)}.
+\]
+Therefore $G_n'(w)\ge1-w/((n+1)(1-w))\ge1-2w/n$.
+Integration proves the first bound.
+
+For the second, $n=1$ gives $h-h^2\ge hz$ from $h+z\le1$.
+Suppose $n\ge2$ and $h>0$. Set
+\[
+ \theta=h/z,\quad
+ a=\frac{v}{nhz^{n-1}}
+   =\frac{1-(1-\theta)^n}{n\theta},\qquad
+ a_0=\frac1{1+(n-1)\theta}.
+\]
+Bernoulli's inequality gives $a_0\le a\le1$: indeed
+$(1-\theta)^{n-1}\le[1+(n-1)\theta]^{-1}$, and multiplying by
+$1-\theta$ and subtracting from one proves the lower bound.
+Moreover
+\[
+ a_0-z=\frac{1-z-(n-1)h}{1+(n-1)h/z}\ge ha_0\ge0.
+\]
+Consequently
+$a-z\ge ha_0\ge hz\ge hz^{n-1}a^2$.
+Multiply by $nhz^{n-1}$ to get $v-nhz^n\ge v^2/n$.
+The case $h=0$ is immediate.
+\end{proof}
+
+\begin{theorem}[Extreme-rank singleton absorption]\label{thm:extreme}
+Let $p\ge q$, $a\ge b$, $\eta=a-b$, and
+$P=(np+a)/(n+1)$, $Q=(nq+b)/(n+1)$. Then
+\begin{align*}
+ (1-Q)^{n+1}-(1-P)^{n+1}&\le H_n^-(p,q)\op\eta,\\
+ P^{n+1}-Q^{n+1}&\le H_n^+(p,q)\op\eta.
+\end{align*}
+In particular, both are at most $d_n(p,q)\op\eta$.
+\end{theorem}
+\begin{proof}
+For the first difference, increasing the common singleton offset $b$
+decreases the left side, so take $(a,b)=(\eta,0)$. Write
+\[
+ x=1-p,\quad H=H_n^-(p,q),\quad \rho=1-H,\quad u=1-\eta,
+ \qquad W=1-\left(1-\frac{nq}{n+1}\right)^{n+1}.
+\]
+The desired slack is
+\[
+ F(u)=W+\left(\frac{nx+u}{n+1}\right)^{n+1}-u\rho,
+ \qquad 0\le u\le1.
+\]
+This is convex. At $u=0$ it is nonnegative; at $u=1$ this follows
+from Corollary~\ref{cor:dilution}. At an interior minimum, put
+$z=(nx+u)/(n+1)$; the critical equation is $z^n=\rho$.
+Since $H\le1-x^n$, we have $z\ge x$, and
+$z+n(z-x)=u\le1$. Also $H\ge(1-q)^n-x^n$, so
+\[
+ v:=z^n-x^n\le1-(1-q)^n,
+ \qquad q\ge1-(1-v)^{1/n}.
+\]
+It follows that $W\ge G_n(v)$. At the critical point,
+\[
+ F(u)=W+z^{n+1}-uz^n=W-n(z-x)z^n\ge0
+\]
+by Lemma~\ref{lem:power}. This covers all locations of the minimum.
+Complementation proves the upper-extreme inequality.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{kontorovich}
+A. Kontorovich, \emph{TV homogenization inequalities},
+arXiv:2601.04079v3, 25 February 2026.
+\url{https://arxiv.org/abs/2601.04079}.
+The sharpened amalgamation and $8/9$ questions appear in the introduction.
+
+\bibitem{BH}
+P. Br\"and\'en and J. Huh, \emph{Lorentzian polynomials},
+Annals of Mathematics \textbf{192} (2020), 821--891.
+\url{https://arxiv.org/abs/1902.03719}.
+In particular, Theorems 2.25 and 2.30 and Proposition 2.33.
+
+\bibitem{repo}
+OpenAI, \emph{Mathematics research repository},
+\url{https://github.com/openai/math}. Snapshot:\par\nobreak
+\texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a}, inspected
+7 October 2026. Source paths in Section~\ref{sec:repository} are relative
+to \path{lean/OAI/Combinatorics/}, except
+\path{lean/OAI/Probability/StrongRayleigh/}; family descriptions are
+under \path{lean/docs/}.
+
+\bibitem{prior22}
+C. D. Long, \emph{Kontorovich $2+2$ working note}, earlier project
+working note, \path{kontorovich_2plus2_working_note.tex}.
+The $2+2$ theorem is retained here as prior work, not reproved.
+
+\bibitem{priorcore}
+C. D. Long, \emph{Poisson--binomial comparison}, project manuscript,
+13 September 2026, and the accompanying modal-dilution and tie-clipping
+working note, 24 September 2026.
+\url{https://github.com/long-mathematics/poisson-binomial-comparison}.
+The all-dimensional central benchmark is used only for the general
+corollary after Proposition~\ref{prop:central}; the $3+1$ proof is
+independent of it.
+
+\bibitem{priorextreme}
+\emph{Extreme-rank singleton absorption and a positional clipping
+identity}, project working note, 24 September 2026,
+\path{kontorovich_extreme_rank_singleton.tex}.
+The needed extreme-rank proof is reproduced in
+Appendix~\ref{sec:extreme}.
+\end{thebibliography}
+\end{document}
