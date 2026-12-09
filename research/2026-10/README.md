@@ -7,3 +7,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Bernoulli dimension reduction](dimension-reduction/). Two exact subdivisions certify an obstruction over the entire square of replacement parameters.
 - [Uncertain Bernoulli sums](uncertain-bernoulli-sums/) records common-environment extrema, a conditional stability argument and smooth-test sublinear CLT estimates.
 - [Tangent and finite-gap homogenization](tangent-and-poisson/) collects the common-test reduction, Poisson endpoint, sampling counterexample and odd-order remainder.
+
+- [Randomized threshold tests at integer means and sparse biases](middle-layer-tests/).
