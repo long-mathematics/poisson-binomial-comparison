@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\op}{\mathbin{\oplus}}
+
+\title{A priced-support proof of the $4+1$\\binomial amalgamation inequality}
+\author{Christopher D. Long}
+\date{Research working note --- 7 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Write $d_n(p,q)=\TV(\Bin(n,p),\Bin(n,q))$ and
+$u\op v=u+v-uv$.  We prove
+\[
+ d_5\!\left(\frac{4p+a}{5},\frac{4q+b}{5}\right)
+ \le d_4(p,q)\op |a-b|
+ \qquad(p,q,a,b\in[0,1]).
+\]
+The new ingredient is a priced-support reduction modeled on the local
+optimizer architecture in Family~119 of the OpenAI mathematics collection.
+For a fixed source pair, pricing the singleton gap by the source overlap
+forces every fully interior minimizer to be an equal-height pair for one beta
+atom.  The two open singleton sides then fall inside the fixed-rank
+Hoeffding window.  The common-offset diagonal reduces to a one-dimensional
+outer-tie comparison.  All nontrivial polynomial signs are checked by an
+accompanying exact rational-arithmetic certificate.  Together with the
+previous extreme-rank and central-rank lemmas, this settles the full $4+1$
+split.  The $3+2$ split is not treated here.
+\end{abstract}
+
+\section{Statement and imported inputs}
+
+For $0\le q\le p\le1$, let
+\[
+ b_{n,j}(x)=\binom njx^j(1-x)^{n-j},\qquad
+ T_{n,r}(x)=\Prob\{\Bin(n,x)\ge r\}.
+\]
+Then
+\[
+ d_n(p,q)=\max_{1\le r\le n}\{T_{n,r}(p)-T_{n,r}(q)\},
+ \qquad T'_{n,r}(x)=n b_{n-1,r-1}(x).
+\]
+We use four previously proved inputs.
+
+\begin{enumerate}
+\item The two extreme target ranks in a singleton merge satisfy the desired
+multiplicative-overlap bound in every source size.
+\item For a source block of size four, the central target rank three satisfies
+the desired bound; this follows from the exact fixed-gap minimum
+$m_4(\delta)=\delta(3-\delta^2)/2$ and the tied-atom tangent argument.
+\item Fixed-rank Hoeffding window: if a target rank $R$ obeys
+$NQ+1\le R\le NP$, then its binomial tail difference is at most the total
+variation of the corresponding Poisson--binomial block sums, hence at most
+the product-overlap budget.
+\item Endpoint common-offset dilution: for $t\in\{0,1\}$,
+\[
+ d_N\!\left(\frac{mp+(N-m)t}{N},
+             \frac{mq+(N-m)t}{N}\right)\le d_m(p,q).
+\]
+\end{enumerate}
+
+It therefore remains only to prove target rank two; rank four follows by
+complementation.  Alignment reduces matters to $p\ge q$ and $a\ge b$.
+Put
+\[
+ A=d_4(p,q),\qquad h=1-A,\qquad \eta=a-b,
+ \qquad P=\frac{4p+a}{5},\quad Q=\frac{4q+b}{5}.
+\]
+Let
+\[
+ f(x)=b_{4,1}(x)=4x(1-x)^3,
+ \qquad F(x)=T_{5,2}(x)=10x^2-20x^3+15x^4-4x^5.
+\]
+The rank-two slack is
+\begin{equation}\label{eq:slack}
+ \mathcal S(a,b)=A+h(a-b)-\{F(P)-F(Q)\}.
+\end{equation}
+
+\section{The priced-support reduction}
+
+\begin{lemma}[support equations]\label{lem:support}
+For fixed $p,q$,
+\[
+ \partial_a\mathcal S=h-f(P),\qquad
+ \partial_b\mathcal S=f(Q)-h.
+\]
+Consequently, every local minimum with $0<b<a<1$ satisfies
+\[
+ f(P)=f(Q)=h.
+\]
+On the side $b=0$, $0<a<1$, a local minimum satisfies
+$f(P)=h$ and $f(Q)\ge h$.  On the side $a=1$, $0<b<1$, it satisfies
+$f(Q)=h$ and $f(P)\ge h$.
+\end{lemma}
+
+\begin{proof}
+Differentiate \eqref{eq:slack}, using $F'=5f$ and
+$\partial_aP=\partial_bQ=1/5$.  The remaining assertions are the ordinary
+first-order conditions for the triangle $0\le b\le a\le1$.
+\end{proof}
+
+This is the analogue of the ``one interior pair plus boundary outputs''
+optimizer in Family~119.  The price is the source overlap $h$, rather than
+entropy.
+
+For every equal-height pair $0<Q<P<1$ of $f$, there is a unique
+$z\in(0,1)$ such that
+\begin{equation}\label{eq:param}
+ D=1+z+z^2+z^3=(1+z)(1+z^2),\qquad B=1+z+z^2,
+\end{equation}
+\[
+ q_z=\frac{z^3}{D},\qquad p_z=\frac1D,
+ \qquad L=p_z-q_z=\frac{1-z^3}{D},
+\]
+\begin{equation}\label{eq:CTR}
+ C=f(p_z)=f(q_z)=\frac{4z^3B^3}{D^4},\qquad
+ \tau=d_4(p_z,q_z)=\frac{(1-z)B^4}{D^3},
+ \qquad R_0=1-\tau-C.
+\end{equation}
+Indeed, setting $Q=z^3P$ in $f(P)=f(Q)$ gives $P=1/D$.
+The atom tie makes the rank-one and rank-two source tails equal, yielding
+\eqref{eq:CTR}.  Pascal's identity gives
+\begin{equation}\label{eq:targettie}
+ F(p_z)-F(q_z)=\tau+CL.
+\end{equation}
+
+\section{No fully interior minimizer is negative}
+
+\begin{proposition}\label{prop:interior}
+If $\mathcal S$ has a local minimum with $0<b<a<1$, then
+$\mathcal S\ge0$.
+\end{proposition}
+
+\begin{proof}
+At such a minimum Lemma~\ref{lem:support} gives $A=1-C$ and the target
+pair is $(p_z,q_z)$.  Write $\delta=p-q$.  Since
+$\eta=5L-4\delta$, equations \eqref{eq:slack} and
+\eqref{eq:targettie} give the exact factorization
+\begin{equation}\label{eq:canonicalslack}
+ \mathcal S=R_0+4C(L-\delta).
+\end{equation}
+
+First suppose $z\ge3/5$.  Feasibility gives $\delta\le5L/4$, so
+\[
+ \mathcal S\ge R_0-CL.
+\]
+Moreover
+\begin{equation}\label{eq:highpoly}
+ R_0-CL=
+ \frac{z^3P_{12}(z)}{(1+z)^5(1+z^2)^5},
+\end{equation}
+where
+\[
+\begin{split}
+P_{12}(z)={}&2z^{12}+10z^{11}+30z^{10}+66z^9+109z^8+141z^7
+ +137z^6\\
+&+97z^5+37z^4-3z^3-19z^2-11z-4.
+\end{split}
+\]
+Its coefficient sequence has exactly one sign change.  Since
+$P_{12}(0)<0<P_{12}(3/5)$, its unique positive root lies below $3/5$.
+Thus \eqref{eq:highpoly} is nonnegative.
+
+Now suppose $z\le3/5$.  Put
+\[
+ \Delta=L+\frac{R_0}{4C}.
+\]
+If $\delta\le\Delta$, \eqref{eq:canonicalslack} is nonnegative.  Assume
+$\delta>\Delta$.  Since $b>0$, the source lower endpoint satisfies
+$q<5q_z/4$.
+
+Let $y<z$ be defined by $L(y)=\Delta$.  Exact rational certificates give
+\begin{equation}\label{eq:lowcert}
+ y\ge\frac{13}{16}z,
+ \qquad s\!\left(\frac{13}{16}z\right)\ge4C(z),
+\end{equation}
+where the outer-tie slope is
+\begin{equation}\label{eq:slope}
+ s(u)=\frac{d\tau}{dL}(u)
+ =\frac{12u^2(1+u+u^2)^3}
+ {(1+u)^2(1+u^2)^2(u^4+2u^3+6u^2+2u+1)}.
+\end{equation}
+It is increasing, because
+\[
+ s'(u)=
+ \frac{12u(1-u)(1+u+u^2)^2P_8(u)}
+ {(1+u)^3(1+u^2)^3(u^4+2u^3+6u^2+2u+1)^2},
+\]
+with
+\[
+ P_8(u)=2u^8+9u^7+24u^6+43u^5+60u^4+43u^3+24u^2+9u+2.
+\]
+Consequently
+\[
+ \tau(y)-\tau(z)\ge4C\{L(y)-L(z)\}=R_0,
+ \qquad\text{so}\qquad \tau(y)\ge1-C.
+\]
+
+For a source interval of length $\Delta$, define
+\[
+ G_1(u)=(1-u)^4-(1-u-\Delta)^4,
+ \quad G_2(u)=T_{4,2}(u+\Delta)-T_{4,2}(u).
+\]
+At the outer tie $u=q_y$, both equal $\tau(y)$.  The first decreases in
+$u$.  The second has derivative
+\[
+ G_2'(u)=12\Delta K(u,\Delta),
+ \quad K(u,d)=d^2+3du-2d+3u^2-4u+1.
+\]
+On $0\le u\le5q_z/4$, $K$ decreases in $u$, and an exact Bernstein
+certificate gives
+\[
+ K(5q_z/4,\Delta)\ge0.
+\]
+Hence $\max(G_1(u),G_2(u))\ge\tau(y)\ge1-C$ throughout that interval.
+Increasing the source gap from $\Delta$ to $\delta$ makes the relevant
+witness strict, so $d_4(p,q)>1-C=A$, a contradiction.
+
+The exact certificates in \eqref{eq:lowcert} and for $K$ are checked by
+\path{kontorovich_119_4plus1_certificate.py} using rational
+arithmetic and positive Bernstein coefficients of degrees $18$ and $22$.
+\end{proof}
+
+\section{The two open singleton sides}
+
+\begin{proposition}\label{prop:sides}
+A negative global minimum of $\mathcal S$ cannot lie in the relative
+interior of either side $b=0$ or $a=1$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $b=0$ and $0<a<1$.  Lemma~\ref{lem:support} implies
+$P=p_z$ and $Q=q_z+x$ for some $0\le x\le L$.  Put
+\[
+ E_z(x)=5\int_{q_z}^{q_z+x}(f(t)-C)\,dt\ge0.
+\]
+A direct subtraction gives
+\begin{equation}\label{eq:leftside}
+ \mathcal S=R_0+4C(L-\delta)+E_z(x).
+\end{equation}
+Since $a=5(L-x)-4\delta\ge0$,
+\[
+ \mathcal S\ge R_0-CL+5Cx+E_z(x).
+\]
+For $z\ge3/5$ this is nonnegative by \eqref{eq:highpoly}.  For
+$z\le3/5$, negativity would force $x<L/5$.  Therefore
+\[
+ P=p_z\ge\frac{125}{272}>\frac25,
+ \qquad
+ Q<q_z+\frac L5=\frac{p_z+4q_z}{5}\le\frac15.
+\]
+The last inequality is $3z^3\le z+z^2$.  Thus rank two lies in the
+fixed-rank Hoeffding window, which gives the desired inequality and a
+contradiction.
+
+Now suppose $a=1$ and $0<b<1$.  Lemma~\ref{lem:support} implies
+$Q=q_z$ and $P=q_z+x\le p_z$.  For $z\ge3/5$,
+\[
+ F(P)-F(Q)\le\tau+CL\le1-C=A,
+\]
+again by \eqref{eq:highpoly}.  For $z\le3/5$, negativity would imply
+$F(P)-F(Q)>A=1-C$.  Here $Q\le27/272<1/5$.  Also
+\[
+ C\le C(3/5)<1-F(2/5),
+ \qquad F(2/5)=\frac{2072}{3125},
+\]
+so $P\le2/5$ would give $F(P)-F(Q)<A$.  Hence $P>2/5$, and the
+fixed-rank Hoeffding window again gives a contradiction.
+\end{proof}
+
+\section{The common-offset diagonal}
+
+It remains to consider $a=b=c$.  The endpoint cases $c=0,1$ are the
+previous endpoint common-offset dilution theorem.
+
+\begin{proposition}\label{prop:diagonal}
+For $0<c<1$,
+\[
+ T_{5,2}\!\left(\frac{4p+c}{5}\right)
+ -T_{5,2}\!\left(\frac{4q+c}{5}\right)
+ \le d_4(p,q).
+\]
+\end{proposition}
+
+\begin{proof}
+At an interior minimum in $c$, one has $f(P)=f(Q)$, so
+$(P,Q)=(p_z,q_z)$.  The source gap is
+\[
+ d=p-q=\frac54L(z),
+\]
+and $0\le q\le q_*:=5q_z/4$.
+For $z\le3/5$, the inequalities $P>2/5$ and $Q<1/5$ put rank two in
+the fixed-rank Hoeffding window.
+
+Assume $z\ge3/5$.  Let $y<z$ be determined by
+$L(y)=5L(z)/4$.  We first show that every source interval of this length
+whose lower endpoint lies in $[0,q_*]$ has distance at least $\tau(y)$.
+For the functions $G_1,G_2$ from the preceding proof, now with
+$d=5L/4$, the same outer-tie argument applies.  On $[0,q_*]$,
+$K(u,d)$ is decreasing because
+\[
+ 4-\{3d+6q_*\}=\frac{z^2+15z+1}{4(z^2+1)}>0.
+\]
+Moreover
+\[
+ K(q_*,d)=
+ \frac{z^6-8z^5+8z^4+9z^3+8z^2-8z+1}
+ {16(1+z)^2(1+z^2)^2}\ge0
+ \qquad(3/5\le z\le1).
+\]
+The numerator has positive Bernstein coefficients on $[3/5,1]$.
+Therefore $d_4(q+d,q)\ge\tau(y)$.
+
+It remains to compare the two ties.  Put
+\[
+ g(z)=\frac{5z-1}{4}.
+\]
+Exact algebra gives
+\[
+ L(g(z))-\frac54L(z)=
+ \frac{5(z-1)^2(25z^4+35z^3+48z^2-13z+1)}
+ {4(z+1)(5z+3)(z^2+1)(25z^2-10z+17)}\ge0.
+\]
+Hence $y\ge g(z)$.  A degree-$18$ exact Bernstein certificate gives
+\begin{equation}\label{eq:diagslope}
+ s(g(z))\ge4C(z)\qquad(3/5\le z\le1).
+\end{equation}
+Since $s$ is increasing,
+\[
+ \tau(y)-\tau(z)
+ \ge4C(z)\{L(y)-L(z)\}=C(z)L(z).
+\]
+Using \eqref{eq:targettie},
+\[
+ d_4(p,q)\ge\tau(y)\ge\tau(z)+C(z)L(z)
+ =F(P)-F(Q),
+\]
+as required.  The exact certificate for \eqref{eq:diagslope} is included
+in the accompanying script.
+\end{proof}
+
+\section{Conclusion}
+
+\begin{theorem}[$4+1$ block amalgamation]\label{thm:main}
+For all $p,q,a,b\in[0,1]$,
+\[
+ \boxed{
+ d_5\!\left(\frac{4p+a}{5},\frac{4q+b}{5}\right)
+ \le d_4(p,q)+|a-b|-d_4(p,q)|a-b|.}
+\]
+\end{theorem}
+
+\begin{proof}
+After alignment, consider the minimum of the rank-two slack over the
+singleton triangle.  Proposition~\ref{prop:interior} excludes its interior,
+Proposition~\ref{prop:sides} excludes the relative interiors of the two
+open sides, and Proposition~\ref{prop:diagonal}, together with endpoint
+dilution, treats the diagonal.  The remaining corner $(a,b)=(1,0)$ is
+trivial because the right side is one.  Thus rank two satisfies the desired
+bound.  Complementation gives rank four.  The previously proved
+extreme-rank theorem gives ranks one and five, and the central tied-atom
+theorem gives rank three.  Taking the maximum over the five target ranks
+proves the result.
+\end{proof}
+
+\begin{remark}
+The proof does not settle $3+2$.  Its structural contribution is the
+support theorem: pricing by source overlap collapses the two-dimensional
+singleton optimization to one equal-height interior pair, two output
+boundaries, and a common-offset diagonal.  This is the transferable part of
+the Family~119 optimizer mechanism.
+\end{remark}
+
+\end{document}

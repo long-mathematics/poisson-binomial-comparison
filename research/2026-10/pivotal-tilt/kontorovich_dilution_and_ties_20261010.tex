@@ -1,0 +1,1146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black,breaklinks=true]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Sharpened Kontorovich amalgamation: full dilution and target ties},pdfauthor={Working research note},pdfsubject={Proved dilution theorem and remaining sharp amalgamation problem}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\ov}{\Omega}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{\textbf{Sharpened Kontorovich amalgamation}\\
+\large Full arbitrary-offset dilution, target likelihood ties,\\
+and a remaining curvature inequality}
+\author{Working research note}
+\date{10 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This note records a renewed search for a short proof of the sharp
+binomial block-amalgamation inequality. It does not claim a complete
+proof of the general two-block statement. It does prove full
+arbitrary-offset dilution in every dimension, by a positive expansion
+and a two-point convex-order argument along source atom ties. A
+second short argument proves the full singleton inequality at every
+target likelihood tie: a degree-drop identity followed by a
+common-component decomposition gives the exact required overlap factor. We also prove that a stronger adjacent-threshold singleton
+statement reduces to a single endpoint family, and prove its source
+endpoint cases in every dimension. A separate, rigorous maximum
+principle reduces the original singleton problem to unmatched source
+atom-tie curves. One explicit curvature inequality would finish the remaining
+unequal-singleton problem. That curvature assertion and the proposed general
+two-block refinement remain unproved.
+\end{abstract}
+
+\section{The exact target and the starting point}
+
+Write
+\[
+ d_n(p,q)=\TV(\Bin(n,p),\Bin(n,q)),\qquad
+ \ov_n(p,q)=1-d_n(p,q),\qquad x\oplus y=x+y-xy.
+\]
+For positive integers $m,n$, the desired inequality is
+\begin{equation}\label{eq:main}
+ d_{m+n}\left(\frac{mp+na}{m+n},\frac{mq+nb}{m+n}\right)
+ \le d_m(p,q)\oplus d_n(a,b).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:main-overlap}
+ \ov_{m+n}\left(\frac{mp+na}{m+n},\frac{mq+nb}{m+n}\right)
+ \ge \ov_m(p,q)\ov_n(a,b).
+\end{equation}
+The public version of Kontorovich's paper states this sharpening as
+a conjecture after Lemma 1.4 \cite{kontorovich}. This bibliographic
+observation does not address the privately communicated long proof
+reported in our earlier discussions.
+
+We can assume $p\ge q$ and $a\ge b$. Indeed, replacing each source
+pair by its ordered version preserves its total variation and its
+midpoint, while expanding the interval between the pooled parameters
+at its fixed midpoint. Each binomial upper-tail difference increases
+under interval expansion.
+
+Our 7 October working note already proves every split of total size
+at most four, including $3+1$, as well as general central-target
+singleton cases and the extreme-target singleton cases. The earlier
+modal-dilution and tied-atom clipping work remains useful. The
+arguments below build on that state; they do not treat the previously
+proved small cases as new.
+
+
+\paragraph{Main established result of this run.}
+For every $n\ge1$, $\ell\ge0$ and $p,q,c\in[0,1]$, we prove
+\[
+ \boxed{
+ d_{n+\ell}\left(\frac{np+\ell c}{n+\ell},
+                  \frac{nq+\ell c}{n+\ell}\right)\le d_n(p,q).
+ }
+\]
+Thus the sharp block inequality is proved whenever one block has
+identical parameters under the two hypotheses. The proof of
+Theorem~\ref{thm:full-dilution} uses only elementary calculus,
+a positive polynomial expansion, and the convex order of a
+mean-zero two-point distribution. Both blocks differing remains
+unresolved by this note.
+
+\subsection{Tail notation and elementary identities}
+
+For $0\le x\le1$, set
+\[
+ b_{n,j}(x)=\binom njx^j(1-x)^{n-j},\qquad
+ T_{n,r}(x)=\Prb\{\Bin(n,x)\ge r\},
+\]
+and
+\[
+ h_{n,r}(p,q)=T_{n,r}(p)-T_{n,r}(q),\qquad
+ E_{n,r}(p,q)=1-h_{n,r}(p,q).
+\]
+Set $T_{n,0}=1$, $T_{n,n+1}=0$, and $h_{n,r}=0$ outside
+$1\le r\le n$. For $p>q$,
+\begin{equation}\label{eq:profiles}
+ d_n(p,q)=\max_r h_{n,r}(p,q),\qquad
+ \ov_n(p,q)=\min_r E_{n,r}(p,q).
+\end{equation}
+These follow because the binomial likelihood ratio increases with the
+count. We call a threshold \emph{active} if it realizes the maximum.
+Two identities used repeatedly are
+\begin{align}
+ T'_{n,r}(x)&=n b_{n-1,r-1}(x),\label{eq:tail-derivative}\\
+ h_{n,r+1}(p,q)-h_{n,r}(p,q)
+ &=b_{n,r}(q)-b_{n,r}(p).\label{eq:profile-difference}
+\end{align}
+If $r$ is active at an interior pair $p>q$, then
+$nq<r$ and $np>r-1$: the real likelihood crossing is a weighted
+mean strictly between $nq$ and $np$.
+
+For the singleton problem, throughout set
+\begin{equation}\label{eq:singleton-setup}
+ N=n+1,\quad \eta=a-b,\quad
+ U=\frac{np+a}{N},\quad V=\frac{nq+b}{N},
+ \qquad 0\le q\le p\le1,\quad0\le b\le a\le1.
+\end{equation}
+The goal is $\ov_N(U,V)\ge(1-\eta)\ov_n(p,q)$.
+
+\section{A short proof at every target likelihood tie}
+
+\begin{lemma}[Common-component bound]\label{lem:contamination}
+Under \eqref{eq:singleton-setup}, for every nonnegative integer $\ell$,
+\begin{equation}\label{eq:common-component}
+ \ov_\ell(U,V)\ge
+ \left(1-\frac{\eta}{N}\right)^\ell\ov_\ell(p,q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put
+\[
+ w=1-\frac{\eta}{N},\qquad
+ M(x)=\frac{nx+b}{N-\eta}.
+\]
+The affine map $M$ is a valid Bernoulli Markov channel:
+$M(0)\ge0$, $M(1)\le1$, and its slope is at most one.
+The following two identities are exact:
+\begin{align*}
+ \Ber(U)&=\frac{\eta}{N}\delta_1+w\Ber(M(p)),\\
+ \Ber(V)&=\frac{\eta}{N}\delta_0+w\Ber(M(q)).
+\end{align*}
+In each $\ell$-fold product retain the term in which all coordinates
+use the second component. The two retained subprobability measures
+have common prefactor $w^\ell$. Therefore their overlap is at least
+$w^\ell\ov_\ell(M(p),M(q))$.
+
+Applying the same channel coordinatewise cannot decrease overlap, so
+$\ov_\ell(M(p),M(q))\ge\ov_\ell(p,q)$. Finally, the overlap of two
+i.i.d.\ Bernoulli products equals that of their binomial counts:
+within each count class the two products are uniform. This proves
+\eqref{eq:common-component}.
+\end{proof}
+
+\begin{lemma}[Degree drop at a target atom tie]\label{lem:degree-drop}
+If $0<V<U<1$ and
+\[
+ b_{N,j}(U)=b_{N,j}(V),\qquad 1\le j\le N-1,
+\]
+then
+\begin{equation}\label{eq:degree-drop}
+ d_N(U,V)=d_{N-1}(U,V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The real likelihood crossing for degree $N$ is $j$, so thresholds
+$j$ and $j+1$ are active. For degree $n=N-1$, the crossing is
+$nj/N\in(j-1,j)$, so threshold $j$ is active.
+
+Pascal's identity gives
+\[
+ T_{N,j}(x)=T_{n,j}(x)+x b_{n,j-1}(x).
+\]
+But $b_{N,j}(x)=(N/j)x b_{n,j-1}(x)$. Thus the extra term has the
+same value at $U$ and $V$, and subtracting the two tail identities
+proves \eqref{eq:degree-drop}.
+\end{proof}
+
+\begin{theorem}[Singleton amalgamation at all target ties]\label{thm:target-ties}
+Under \eqref{eq:singleton-setup}, suppose the target binomial
+likelihoods tie at some interior count. Then
+\begin{equation}\label{eq:target-tie-payment}
+ \ov_N(U,V)
+ \ge \left(1-\frac{\eta}{N}\right)^n\ov_n(p,q)
+ \ge(1-\eta)\ov_n(p,q).
+\end{equation}
+Consequently the desired sharp singleton inequality holds.
+\end{theorem}
+\begin{proof}
+Combine Lemmas \ref{lem:degree-drop} and \ref{lem:contamination}
+with $\ell=n$. Bernoulli's inequality yields
+$(1-\eta/N)^n\ge1-n\eta/N\ge1-\eta$.
+Degenerate cases follow directly or by continuity.
+\end{proof}
+
+The point of the proof is that the degree drops \emph{at the target
+parameters}. No coordinate is deleted from a source block while
+silently changing the target means. The common-component argument
+accounts for the subsequent change of parameters.
+
+\section{A stronger adjacent-threshold comparison}
+
+The following refinement is unproved in full.
+\begin{conjecture}[Active adjacent-threshold comparison]\label{conj:adjacent}
+If $R$ is any active threshold for the target pair in
+\eqref{eq:singleton-setup}, then
+\begin{equation}\label{eq:adjacent}
+ h_{N,R}(U,V)\le
+ \max\{h_{n,R-1}(p,q),h_{n,R}(p,q)\}\oplus\eta.
+\end{equation}
+\end{conjecture}
+Because the displayed source maximum is at most $d_n(p,q)$,
+this would imply the original singleton theorem. The activity
+condition is essential; arbitrary target thresholds do not satisfy
+this assertion.
+
+\begin{proposition}[Reduction to the lower singleton endpoint]\label{prop:endpoint-reduction}
+To prove Conjecture \ref{conj:adjacent} in every dimension, it is
+enough to prove it when $b=0$. More precisely, elementary
+fixed-target optimization reduces it to $b=0$, $a=1$, $q=0$, or
+$p=1$; the source endpoint cases are proved in Appendix
+\ref{sec:source-endpoints}, and complementation identifies $a=1$
+with $b=0$.
+\end{proposition}
+\begin{proof}
+Fix $n,U,V,\eta,R$, and put
+\[
+ \delta=\frac{N(U-V)-\eta}{n}.
+\]
+If $\delta=0$, coordinatewise coupling gives
+$d_N(U,V)\le N(U-V)=\eta$. Suppose $\delta>0$.
+Using $b$ as a free parameter, write
+\[
+ q=\frac{NV-b}{n},\qquad p=q+\delta,\qquad
+ b\in J=[\max\{0,NU-\eta-n\},\,\min\{1-\eta,NV\}].
+\]
+The target pair and its active threshold remain fixed. Write
+$k=R-1$ and
+\[
+ E_{\rm adj}(p,q)=\min\{E_{n,k}(p,q),E_{n,k+1}(p,q)\}.
+\]
+We must prove $\ov_N(U,V)\ge(1-\eta)E_{\rm adj}(p,q)$, so we
+maximize $E_{\rm adj}$ over $J$.
+
+At fixed positive gap $\delta$, every nonconstant profile
+\[
+ h_{n,j}(q+\delta,q)
+ =n\int_q^{q+\delta}b_{n-1,j-1}(x)\,dx
+\]
+is unimodal as a function of $q$. For example, its derivative
+changes sign at most once, from positive to negative, since the
+ratio $b_{n-1,j-1}(q+\delta)/b_{n-1,j-1}(q)$ decreases with $q$.
+Hence each $E_{n,j}$ attains its maximum on any subinterval at an
+endpoint.
+
+Moreover,
+\[
+ E_{n,k}-E_{n,k+1}=b_{n,k}(q)-b_{n,k}(p).
+\]
+For $1\le k\le n-1$, the ratio $b_{n,k}(q+\delta)/b_{n,k}(q)$
+strictly decreases with $q$. Thus the two adjacent branches switch
+at most once. Their minimum reaches its maximum at an endpoint of
+$J$ or at the matching source atom tie
+\begin{equation}\label{eq:matching-source-tie}
+ b_{n,k}(p)=b_{n,k}(q).
+\end{equation}
+For $k=0,n$ there is no interior switch. The endpoints of $J$
+give precisely the four endpoint families in the statement.
+
+It remains to handle \eqref{eq:matching-source-tie}. Put
+$f=b_{n,k}$, $C=f(p)=f(q)$, and
+$A=h_{n,k}(p,q)=h_{n,k+1}(p,q)=d_n(p,q)$.
+The interval $[q,p]$ is a superlevel interval of $f$, so
+\[
+ \int_V^U f\le\int_q^p f+
+ C\big[(U-V)-(p-q)\big].
+\]
+Pascal's identity, or integration of \eqref{eq:tail-derivative},
+gives
+\[
+ N\int_q^p f=A+C(p-q).
+\]
+Since $N(U-V)=n(p-q)+\eta$, it follows that
+\[
+ h_{N,k+1}(U,V)=N\int_V^U f\le A+C\eta.
+\]
+The common atom $C$ is part of the source overlap, so
+$C\le1-A$. Thus $h_{N,k+1}(U,V)\le A\oplus\eta$.
+This is the tied-atom clipping argument from our previous work.
+\end{proof}
+
+The one remaining endpoint assertion is the explicit inequality
+\begin{equation}\label{eq:remaining-adjacent-endpoint}
+ E_{N,R}\left(\frac{np+a}{N},\frac{nq}{N}\right)
+ \ge (1-a)\min\{E_{n,R-1}(p,q),E_{n,R}(p,q)\},
+\end{equation}
+where $R$ must be active at the displayed target pair. The target-tie
+theorem in Section 2 bounds the right side with $\ov_n(p,q)$;
+it does not automatically prove the stronger right side in
+\eqref{eq:remaining-adjacent-endpoint}.
+
+\section{A maximum principle for the original singleton problem}
+
+There is a separate reduction which concerns the original overlap,
+rather than the stronger adjacent comparator. It works for arbitrary
+$a,b$.
+
+\begin{proposition}[A negative minimum must be a source atom tie]\label{prop:maximum-principle}
+Fix $n,a,b$, with $0\le b\le a\le1$. If the original singleton
+inequality fails, then its slack
+\[
+ S(p,q)=\ov_N(U,V)-(1-\eta)\ov_n(p,q)
+\]
+has a negative global minimum at an interior pair $0<q<p<1$
+with
+$b_{n,k}(p)=b_{n,k}(q)$ for some $1\le k\le n-1$.
+At such a minimum the target is not at a likelihood tie, and its
+active threshold is not $k+1$.
+\end{proposition}
+\begin{proof}
+The slack is continuous on the compact triangle $0\le q\le p\le1$.
+On the diagonal, coupling gives $d_N(U,V)\le\eta$, so $S\ge0$.
+At $q=0$,
+\[
+ \ov_N(U,V)\ge(1-U+V)^N
+ =\left(\frac{n(1-p)+(1-\eta)}N\right)^N
+ \ge(1-p)^n(1-\eta).
+\]
+This is the desired bound because $\ov_n(p,0)=(1-p)^n$.
+The case $p=1$ follows by complementation. Also, $\eta=1$ is trivial.
+
+Suppose a negative minimum occurs in the interior with a unique
+active source threshold $r$. Choose any active target threshold $R$.
+Near the point, the source error is the smooth branch $E_{n,r}$.
+Define
+\[
+ S_R(p,q)=E_{N,R}(U,V)-(1-\eta)E_{n,r}(p,q).
+\]
+Because $\ov_N\le E_{N,R}$ everywhere and equality holds at the
+point, a local minimum of $S$ would also be a local minimum of
+$S_R$. Thus target threshold switches cause no difficulty here.
+
+If $r\ge R$, hold $p$ fixed and use the increasing coordinate
+$x=T_{n,r}(q)$. The derivative of
+$T_{N,R}((nq+b)/N)$ with respect to $x$ is
+\[
+ \frac{b_{n,R-1}(V)}{b_{n-1,r-1}(q)}.
+\]
+For $r=R$, its logarithmic derivative with respect to $q$ is
+\begin{equation}\label{eq:lower-density-ratio}
+ -\frac{(R-1)b}{q(nq+b)}
+ +\frac{nq-R-(n-R)b}{(1-q)(N-nq-b)}<0,
+\end{equation}
+since activity implies $nq+b<R$.
+For $r>R$, subtract the additional positive quantity
+$(r-R)/(q(1-q))$.
+Consequently the target tail is strictly concave as a function of
+$x$. Subtracting $(1-\eta)x$ preserves strict concavity, contradicting
+an interior local minimum of $S_R$.
+
+If $r\le R-1$, hold $q$ fixed and use the decreasing coordinate
+$x=1-T_{n,r}(p)$. The derivative of
+$1-T_{N,R}((np+a)/N)$ with respect to $x$ is
+$b_{n,R-1}(U)/b_{n-1,r-1}(p)$.
+For $r=R-1$, its logarithmic derivative with respect to $p$ is
+\begin{equation}\label{eq:upper-density-ratio}
+ \frac{np-(R-2)a}{p(np+a)}
+ +\frac{(n-R+1)(1-a)}{(1-p)(N-np-a)}>0.
+\end{equation}
+Activity gives $np+a>R-1$, which makes the first numerator
+strictly positive. For $r<R-1$, add
+$(R-1-r)/(p(1-p))$. Since $x$ decreases with $p$, this again
+means strict concavity as a function of $x$, a contradiction.
+
+Thus the source must be at an atom tie. Matching source ties are
+paid by the clipping proof in Section 3, and all target ties are
+paid by Theorem \ref{thm:target-ties}. This proves the statement.
+\end{proof}
+
+\section{The precise curvature lemma which would finish the singleton case}
+
+Fix $n\ge2$ and $1\le k\le n-1$. Parametrize the interior source
+atom tie at count $k$ by $t>0$:
+\begin{equation}\label{eq:tie-curve}
+ q(t)=\frac{e^{kt}-1}{e^{nt}-1},\qquad
+ p(t)=e^{(n-k)t}q(t).
+\end{equation}
+Then
+\[
+ b_{n,k}(p(t))=b_{n,k}(q(t))=:C(t),\qquad
+ A(t)=d_n(p(t),q(t)).
+\]
+Differentiation gives the particularly useful exact identities
+\begin{align}
+ p'&=\frac{p(1-p)(k-nq)}{p-q},&
+ q'&=\frac{q(1-q)(k-np)}{p-q},\label{eq:tie-speeds}\\
+ A'&=k(n-k)C,&
+ \frac{C'}C&=-\frac{(np-k)(k-nq)}{p-q}.\label{eq:tie-dA}
+\end{align}
+For example, $A'=n[b_{n-1,k-1}(p)p'-b_{n-1,k-1}(q)q']$;
+substituting $b_{n-1,k-1}(x)=kC/(nx)$ at either tied endpoint
+gives \eqref{eq:tie-dA}.
+
+Fix $0\le b\le a\le1$, retain \eqref{eq:singleton-setup}, and on
+an interval with active target threshold $R$ put
+$D(t)=h_{N,R}(U(t),V(t))$.
+
+\begin{conjecture}[Curvature on unmatched active source-tie arcs]\label{conj:curvature}
+Whenever $R\ne k+1$ is active throughout an open interval,
+\begin{equation}\label{eq:curvature}
+ \boxed{\quad
+ D''(t)+
+ \frac{(np-k)(k-nq)}{p-q}\,D'(t)\ge0.
+ \quad}
+\end{equation}
+\end{conjecture}
+Because $A'>0$ and $A''/A'=C'/C$, this is exactly
+\[
+ \frac{d^2D}{dA^2}
+ =\frac{D''-(C'/C)D'}{(A')^2}\ge0.
+\]
+The source TV, rather than the raw gap or the center, is the
+natural coordinate. The requirement that $R$ be active matters:
+the analogous curvature assertion for arbitrary fixed ranks is
+false. The matching rank $R=k+1$ is also deliberately excluded;
+it is already handled by clipping and can have the opposite curvature.
+
+\begin{proposition}[Sufficiency of the curvature lemma]\label{prop:curvature-suffices}
+If Conjecture \ref{conj:curvature} holds for every $n,k,a,b$, then
+the original singleton amalgamation inequality holds in every
+dimension.
+\end{proposition}
+\begin{proof}
+By Proposition \ref{prop:maximum-principle}, it suffices to handle
+all source atom ties. On a connected arc where an unmatched target
+threshold is uniquely active, the slack is
+\[
+ S=\eta+(1-\eta)A-D.
+\]
+Under \eqref{eq:curvature} it is concave as a function of $A$,
+so its minimum lies at an endpoint of that arc.
+
+At a finite endpoint where the active target threshold changes,
+the target has an atom tie, and Theorem \ref{thm:target-ties}
+gives $S\ge0$. Matching target ranks are already paid by clipping.
+At $t\downarrow0$, $p,q\to k/n$, so the diagonal bound gives
+$S\ge0$. At $t\to\infty$, $p\to1$, $q\to0$, so the source
+overlap tends to zero and the limiting slack is nonnegative.
+Thus every unmatched arc has nonnegative slack. This handles
+all source ties and completes the conditional proof.
+\end{proof}
+
+\subsection{A convenient exact expression for future work}
+
+Let $f=b_{n,R-1}$ and $\gamma=(np-k)(k-nq)/(p-q)$.
+Then
+\begin{align*}
+ D'&=n[f(U)p'-f(V)q'],\\
+ D''+\gamma D'
+ &=n\left\{
+ f(U)(p''+\gamma p')+\frac nN f'(U)(p')^2
+ -f(V)(q''+\gamma q')-\frac nN f'(V)(q')^2
+ \right\}.
+\end{align*}
+All quantities here are explicit rational functions of $p,q$,
+times two binomial atoms; the source atom-tie relation remains
+essential.
+
+The substitutions $x=np-k$, $y=k-nq$, $d=n-k$, $s=x+y$ give
+\[
+ x'=\frac{(k+x)(d-x)y}{s},\qquad
+ y'=\frac{(k-y)(d+y)x}{s},\qquad
+ s'=kd-xy,\qquad \frac{C'}C=-\frac{nxy}{s}.
+\]
+These remove several cancellations from a symbolic or numerical
+audit. The next section proves the curvature when $a=b$ by a
+convex-order argument. The case $a>b$ remains open in this note.
+
+\section{Full arbitrary-offset dilution}
+
+\paragraph{A convexity lemma.}
+Let \(n=k+d\), where \(k,d\ge1\), and let \(1\le R\le k\).
+For \(0\le c\le1\), define on \(-k<z<d\)
+\[
+ F_c(z)=
+ \frac{(k+z+c)^{R-1}(d+1-z-c)^{n-R+1}}
+ {(k+z)^{k-1}(d-z)^{d-1}}.
+ \tag{DC1}
+\]
+Then \(F_c\) is convex.
+
+\emph{Proof.}
+Put \(u=k+z\), \(w=d-z\), so that \(u+w=n\).
+Expand the two numerator factors as
+\[
+ (u+c)^{R-1}(w+1-c)^{n-R+1}.
+\]
+All expansion coefficients are nonnegative.  After dividing by
+\(u^{k-1}w^{d-1}\), every resulting monomial has the form
+\[
+ u^{-\alpha}w^{\beta}=(n-w)^{-\alpha}w^{\beta},
+ \qquad \alpha\ge0,\quad \beta\in\mathbb Z.
+\]
+Here \(\alpha\ge0\) is exactly where \(R\le k\) is used.
+If \(\beta<0\), the monomial is log-convex, hence convex, on \(0<w<n\).
+If \(\beta\ge0\), both factors are nonnegative, nondecreasing, convex
+functions of \(w\); their product is convex, as follows directly by taking
+two derivatives.  Thus their nonnegative linear combination is convex.
+An affine change from \(w\) to \(z\) preserves convexity. \hfill\(\square\)
+
+\paragraph{The derivative ratio on a source tie.}
+Fix \(k\in\{1,\ldots,n-1\}\) and put \(d=n-k\).  All interior pairs
+\(p>q\) satisfying \(b_{n,k}(p)=b_{n,k}(q)\) are parametrized by
+\[
+ q(t)=\frac{e^{kt}-1}{e^{nt}-1},\qquad
+ p(t)=e^{dt}q(t),\qquad t>0.
+ \tag{DC2}
+\]
+Let
+\[
+ C(t)=b_{n,k}(p(t))=b_{n,k}(q(t)),\quad
+ A(t)=d_n(p(t),q(t)),\quad
+ x=np-k,\quad y=k-nq,\quad s=x+y.
+\]
+Both \(k\) and \(k+1\) are active on this source tie, so
+\(A=h_{n,k}=h_{n,k+1}\).  Since \(\log(p/q)=dt\),
+\[
+ A'(t)=kC(t)\left(\frac{p'}p-\frac{q'}q\right)=kdC(t)>0.
+ \tag{DC3}
+\]
+Differentiating the tie identity also gives
+\[
+ p'=\frac{(k+x)(d-x)y}{ns},\qquad
+ -q'=\frac{(k-y)(d+y)x}{ns}.
+ \tag{DC4}
+\]
+Consequently \(x\) and \(y\) are both strictly increasing in \(t\).
+
+Now set \(N=n+1\) and, for a fixed common offset \(c\in[0,1]\), define
+\[
+ U=\frac{np+c}{N},\qquad V=\frac{nq+c}{N},\qquad
+ D_R(t)=h_{N,R}(U,V).
+\]
+For \(1\le R\le k\), direct substitution into
+\(D_R'=n[b_{n,R-1}(U)p'-b_{n,R-1}(V)q']\) yields the exact identity
+\[
+ \frac{D_R'(t)}{C(t)}
+ =\frac{\binom n{R-1}}{\binom nk}
+   \left(\frac nN\right)^n
+   \frac{yF_c(x)+xF_c(-y)}{x+y}.
+ \tag{DC5}
+\]
+All factors outside the final quotient are positive and independent of \(t\).
+
+The last quotient has a simple interpretation.  Let \(Z_{x,y}\) take the
+values \(x\) and \(-y\), with probabilities \(y/(x+y)\) and
+\(x/(x+y)\), respectively.  It has mean zero, and
+\[
+ \frac{yF_c(x)+xF_c(-y)}{x+y}=\mathbb E F_c(Z_{x,y}).
+\]
+Increasing either \(x\) or \(y\), while retaining these mean-zero weights,
+increases this two-point law in convex order.  For completeness, if
+\(F\) is differentiable and convex, differentiation gives
+\begin{align*}
+ \partial_x\frac{yF(x)+xF(-y)}{x+y}
+ &=\frac{y}{(x+y)^2}
+   \big[(x+y)F'(x)-F(x)+F(-y)\big]\ge0,\\
+ \partial_y\frac{yF(x)+xF(-y)}{x+y}
+ &=\frac{x}{(x+y)^2}
+   \big[F(x)-F(-y)-(x+y)F'(-y)\big]\ge0.
+\end{align*}
+The inequalities are precisely the two supporting-line inequalities for
+\(F\).
+
+Applying this observation to the convex function \(F_c\), and using
+\((\mathrm{DC3})\)--\((\mathrm{DC5})\), proves that
+\[
+ \frac{dD_R}{dA}
+ =\frac1{kd}\frac{D_R'}{C}
+ \quad\text{is nondecreasing.}
+ \tag{DC6}
+\]
+Thus \(D_R\), regarded as a function of \(A\), is convex on the entire
+source-tie curve for every \(R\le k\), without any assumption that \(R\)
+is active.  Reflection \((p,q,c)\mapsto(1-q,1-p,1-c)\) sends
+\(k\) to \(n-k\) and \(R\) to \(N-R+1=n+2-R\).  It proves the same
+conclusion for every \(R\ge k+2\).  The sole excluded rank is \(R=k+1\).
+
+\begin{theorem}[Full arbitrary-offset dilution]\label{thm:full-dilution}
+For every integer \(n\ge1\) and \(p,q,c\in[0,1]\),
+\[
+ \boxed{\displaystyle
+ d_{n+1}\!\left(\frac{np+c}{n+1},\frac{nq+c}{n+1}\right)
+ \le d_n(p,q).}
+ \tag{DC7}
+\]
+More generally, for every integer \(\ell\ge0\),
+\[
+ d_{n+\ell}\!\left(
+   \frac{np+\ell c}{n+\ell},\frac{nq+\ell c}{n+\ell}
+ \right)\le d_n(p,q).
+ \tag{DC8}
+\]
+\end{theorem}
+
+\begin{proof}
+By symmetry assume \(p\ge q\).  We first settle every source tie.
+For a tie at count \(k\), the coordinate \(A\) in \((\mathrm{DC2})\)--
+\((\mathrm{DC3})\) increases from \(0\) to \(1\): as \(t\downarrow0\),
+\(p,q\to k/n\), and as \(t\uparrow\infty\), \((p,q)\to(1,0)\).
+For every rank \(R\ne k+1\), \((\mathrm{DC6})\) and reflection make
+\(D_R\) convex as a function of \(A\) on this entire interval.
+Moreover, \(D_R(0)=0\) and \(D_R(1)\le1\).  The chord inequality gives
+\[
+ D_R(A)\le(1-A)D_R(0)+A D_R(1)\le A.
+ \tag{DC9}
+\]
+No target-rank activity assumption was used here.  If \(k+1\) is an active
+ target rank, the matching source-tie clipping lemma of Section~3, with
+\(a=b=c\), supplies its comparison as well.  Hence the maximum over all
+active target ranks is at most \(A\), and all source ties are settled.
+
+For completeness, the outer boundary is elementary.  Coordinatewise maximal
+coupling gives
+\[
+ 1-d_N(U,V)\ge(1-|U-V|)^N
+ =\left(1-\frac nN(p-q)\right)^N.
+\]
+At \(q=0\), concavity of \(\log\) bounds this below by
+\((1-p)^n=1-d_n(p,0)\); at \(p=1\), it bounds it below by
+\(q^n=1-d_n(1,q)\).  The diagonal gives equality.
+Proposition~\ref{prop:maximum-principle} therefore rules out a negative
+interior minimum and proves \((\mathrm{DC7})\).
+There is no need for a separate target-tie argument: at a minimum of
+\(G=d_n-d_N\), choose any active target rank \(R\).
+Then \(G_R=d_n-h_{N,R}\ge G\), with equality at that point, so
+\(G_R\) has the same minimum.  The proposition applies whenever the source
+rank is unique, and every source tie was just handled.
+
+Finally, apply \((\mathrm{DC7})\) repeatedly, adding the same common singleton
+\(c\) at each step.  After \(j\) additions the running numerators are
+\(np+jc\) and \(nq+jc\).  This gives \((\mathrm{DC8})\).
+\end{proof}
+
+
+
+\begin{corollary}[Fixed-mean binomial separation]
+Fix $\lambda\ge\mu\ge0$. The sequence
+\[
+ m\longmapsto d_m(\lambda/m,\mu/m)
+\]
+is nonincreasing over integers $m\ge\max\{1,\lambda\}$. Its limit is
+$\TV(\operatorname{Pois}(\lambda),\operatorname{Pois}(\mu))$.
+\end{corollary}
+\begin{proof}
+Apply the one-step dilution theorem with $c=0$,
+$p=\lambda/m$, and $q=\mu/m$. The limit follows from the usual
+binomial-to-Poisson convergence in total variation, or from pointwise
+convergence of the mass functions followed by Scheffe's lemma.
+\end{proof}
+
+\subsection{The exact obstruction when the singleton pair differs}
+
+For $a>b$, the same calculation gives
+\[
+ \frac{D_R'}{C}=K_{n,k,R}
+ \frac{yF_a(x)+xF_b(-y)}{x+y},
+ \qquad
+ K_{n,k,R}=\frac{\binom n{R-1}}{\binom nk}\left(\frac nN\right)^n.
+\]
+Each $F_c$ is convex for $R\le k$, but the two endpoint evaluations
+now use different functions. In fact $F_c(0)$ strictly decreases with
+$c$ when $R\le k$, so for $a>b$ the function obtained by taking
+$F_b$ to the left of zero and $F_a$ to the right has a downward
+jump. Treating it as a single convex function would be an error.
+
+A sufficient replacement, still unproved, is the pair of supporting-line
+inequalities
+\begin{equation}\label{eq:cross-support}
+ F_b'(-y)\le
+ \frac{F_a(x)-F_b(-y)}{x+y}
+ \le F_a'(x),
+\end{equation}
+under the source tie relation and activity of target rank $R\le k$.
+The two partial derivatives of
+$[yF_a(x)+xF_b(-y)]/(x+y)$ have exactly the nonnegative signs
+asserted by \eqref{eq:cross-support}. Since $x',y'>0$, this would
+prove the remaining curvature inequality. Reflection covers
+$R\ge k+2$. This isolates a concrete way in which the active
+likelihood-cell constraints might compensate for the jump between
+$F_b$ and $F_a$; no such compensation has yet been proved here.
+
+\section{Numerical evidence and a possible two-block refinement}
+
+The adjacent singleton assertion was tested on approximately
+3.15 million random and boundary-biased ordered parameter
+quadruples across several dimensions, always using actual target
+thresholds. No resolved violation was found; apparent negative
+slacks in nearly coincident boundary cases were at floating-point
+roundoff scale. Such tests are evidence, not a certificate.
+
+The curvature assertion was tested on 1.65 million generated
+source-tie configurations, with $n$ up to $1000$. Among them,
+269,459 had an unmatched active target threshold and numerically
+safe endpoints for the derivative calculation. None had negative
+normalized curvature. An independent smaller test covered general
+$a,b$ as well. These checks do not prove sign preservation near
+all singular limits, and the curvature assertion is not used as a
+theorem anywhere in this note.
+
+For the full two-block problem, the following stronger assertion
+is a possible target:
+\begin{equation}\label{eq:two-block-adjacent}
+ h_{m+n,R}(U,V)\le
+ \max_{\substack{0\le r\le m+1,\ 0\le s\le n+1\\
+                 r+s\in\{R,R+1\}}}
+ \bigl[h_{m,r}(p,q)\oplus h_{n,s}(a,b)\bigr],
+\end{equation}
+again only for an active target threshold $R$. This specializes
+to the adjacent singleton conjecture when one block has size one.
+It has survived random checks and targeted numerical minimization,
+but no general proof has been established.
+
+Proving every singleton instance would not, by itself, prove
+\eqref{eq:main}. Iterating singleton bounds over the second block
+only supplies the factor $(1-|a-b|)^n$, which can be strictly
+smaller than $\ov_n(a,b)$. Preserving the exact block overlap is
+an additional issue, and \eqref{eq:two-block-adjacent} is one
+explicit proposal for retaining that information.
+
+\section{What the recent literature contributes}
+
+\paragraph{The OpenAI collection.}
+The manuscript \emph{Sharp binary-information contraction on the
+discrete cube}, dated 24 September 2026, is the most relevant
+methodological lead in the supplied collection \cite{openai-index,openai-binary}.
+Its joining argument uses a small-support optimizer, entropy
+capacities, and common-output thinning. The useful adaptation
+here is to keep the local comparison precise enough that its
+switching sets can be identified and paid. That leads to the
+adjacent-threshold reduction and the common-component proof,
+rather than a direct invocation of an unrelated entropy theorem.
+No claim in that collection is used as an unverified black box.
+
+\paragraph{Bernoulli moment log-convexity.}
+Ouimet's July preprint, revised in August, proves log-convexity of
+moments of Bernoulli sample means through a hypergeometric
+convex-order comparison \cite{ouimet}. Conditioning on a pooled
+count and then using exact telescoping identities is a credible
+model for an eventual two-block proof. However, the relevant
+test here is a minimum of two likelihoods, with a moving active
+threshold; the moment theorem does not immediately imply
+\eqref{eq:main-overlap}.
+
+\paragraph{Products of block averages.}
+Goncalves, Madrid and Ramos give an explicit averaging-matrix
+proof of convex-order comparisons for products of block averages
+under majorization of block sizes \cite{gmr}. The matrix depends
+on the input values. Applying that construction separately to
+the two likelihood arrays does not produce the common matrix
+that an overlap argument would need. It is a structural
+analogy, not a completed reduction.
+
+\paragraph{Classical fixed-mean binomial tails.}
+Pinelis' tail monotonicity results \cite{pinelis} explain why
+comparisons away from a one-lattice-step region around the mean
+are more accessible. They do not compare the two moving
+likelihood tails required here in the unresolved region. The
+source endpoint proof in the appendix uses an elementary
+one-exceptional-Bernoulli calculation, so it is self-contained.
+
+\subsection{A tempting random-label proof loses necessary overlap}
+
+Assign each of $N=m+n$ target coordinates independently to the
+first source type with probability $m/N$, using the same assignment
+under the two hypotheses. Forgetting the labels gives a valid bound
+\[
+ \ov_N(U,V)\ge
+ \E\big[\ov_J(p,q)\ov_{N-J}(a,b)\big],
+ \qquad J\sim\Bin(N,m/N).
+\]
+But the hoped-for lower bound on this expectation by
+$\ov_m(p,q)\ov_n(a,b)$ is false.
+For both source pairs $(.6,.4)$,
+\[
+ \ov_0=1,\quad\ov_1=.8,\quad\ov_2=.8,\quad
+ \ov_3=.704,\quad\ov_4=.704.
+\]
+Taking $m=n=2$ gives
+\[
+ \E[\ov_J\ov_{4-J}]=.6096<.64=\ov_2^2.
+\]
+A successful random-label proof would have to retain the extra
+overlap created when labels are forgotten, rather than discard
+it before the main comparison.
+
+\appendix
+\section{Complete source endpoint proof and rank interlacing}
+\label{sec:source-endpoints}
+\paragraph{Likelihood crossing.}
+For $0<y<x<1$, define the real likelihood crossing
+\[
+ c_n(x,y)=n\frac{\log((1-y)/(1-x))}
+ {\log(x/y)+\log((1-y)/(1-x))}.
+\]
+The likelihood ratio at count $t$ is at most one precisely when
+$t\le c_n(x,y)$, and $r$ is active precisely when
+$r-1\le c_n(x,y)\le r$.
+The crossing is strictly increasing in each endpoint.  Indeed,
+\[
+ \frac{c_n(x,y)}n
+ =\frac{\displaystyle\int_y^x t\,[t(1-t)]^{-1}\,dt}
+ {\displaystyle\int_y^x [t(1-t)]^{-1}\,dt}
+\]
+is a weighted mean of $t$ on $[y,x]$; deleting its leftmost part or
+adding a rightmost part strictly increases that mean.  We use the
+continuous extension $c_n(x,x)=nx$ and the appropriate one-sided
+limits at the boundary.
+
+\paragraph{Elementary binomial comparison.}
+Suppose $N=n+1$, $0\le p,a\le1$, $2\le R\le n$, and
+$\lambda=np+a\ge R$.  Then
+\begin{equation}
+ \label{eq:one-exceptional-bernoulli-comparison}
+ T_{N,R}(\lambda/N)
+ \le (1-a)T_{n,R}(p)+a T_{n,R-1}(p)
+ \le T_{n,R-1}(p).
+\end{equation}
+Here is a direct proof.  Keep $\lambda$ fixed, and on the feasible
+interval
+\[
+ I=[\max\{0,\lambda-n\},\min\{1,\lambda\}]
+\]
+put $p_x=(\lambda-x)/n$ and
+\[
+ F(x)=\Pr\{\Bin(n,p_x)+\operatorname{Ber}(x)\le R-1\},
+\]
+where the two summands are independent.  Differentiating the two
+binomial distribution functions and using the binomial recursion gives
+\[
+ F'(x)=(p_x-x)
+ \bigl[b_{n-1,R-1}(p_x)-b_{n-1,R-2}(p_x)\bigr].
+\]
+The bracket is nonnegative: for interior parameters its sign is the
+sign of $np_x-(R-1)=\lambda-x-R+1$, which is nonnegative because
+$\lambda\ge R$ and $x\le1$; endpoints follow by continuity.
+Thus $F$ increases up to $x=\lambda/N$ and decreases thereafter.
+Its maximum is the homogeneous binomial distribution function, since
+$p_{\lambda/N}=\lambda/N$.  Comparing $x=a$ with this maximum proves
+the first inequality in \eqref{eq:one-exceptional-bernoulli-comparison};
+the second follows from $T_{n,R}\le T_{n,R-1}$.
+
+\paragraph{A crossing bound for the middle thresholds.}
+For integers $N\ge4$ and $3\le R\le N-1$,
+\begin{equation}
+ \label{eq:middle-crossing-bound}
+ c_N(R/N,1/N)\le R-1.
+\end{equation}
+In fact, this is equivalent to the likelihood ratio at count $R-1$
+being at least one, namely
+\[
+ R^{R-1}\left(\frac{N-R}{N-1}\right)^{N-R+1}\ge1.
+\]
+With $A=R-1\ge2$ and $s=N-R\ge1$, the last inequality becomes
+\begin{equation}
+ \label{eq:elementary-middle-power-bound}
+ (1+A/s)^{s+1}\le(A+1)^A.
+\end{equation}
+For $A=2$, the function
+$\phi(s)=(s+1)\log(1+2/s)$ decreases for $s\ge1$.
+To see this, set $z=1+2/s>1$ and use
+\[
+ \log z\le\frac{z-z^{-1}}2,
+\]
+whose difference has derivative $(z-1)^2/(2z^2)\ge0$ and vanishes
+at $z=1$.  It follows that $\phi'(s)\le0$ and
+$\phi(s)\le\phi(1)=\log9$, proving
+\eqref{eq:elementary-middle-power-bound} at $A=2$.
+For fixed $s\ge1$, the derivative in $A\ge2$ of the difference
+between the logarithms of its right and left sides is
+\[
+ \log(A+1)+\frac A{A+1}-\frac{s+1}{s+A}
+ \ge \log3+\frac23-1>0.
+\]
+This proves \eqref{eq:elementary-middle-power-bound} for every
+$A\ge2$, and hence \eqref{eq:middle-crossing-bound}.
+
+\paragraph{Proposition (the stronger adjacent-threshold inequality at a source endpoint).}
+Let $n\ge1$, $N=n+1$, $0\le p\le1$, and $0\le b\le a\le1$.
+Put
+\[
+ \eta=a-b,\qquad U=\frac{np+a}{N},\qquad V=\frac bN.
+\]
+For every active target threshold $R\in\{1,\ldots,N\}$, define
+\[
+ A_R=\max\bigl\{
+ T_{n,R-1}(p)-T_{n,R-1}(0),\,
+ T_{n,R}(p)-T_{n,R}(0)\bigr\}.
+\]
+Then
+\begin{equation}
+ \label{eq:source-zero-adjacent}
+ \TV\bigl(\Bin(N,U),\Bin(N,V)\bigr)
+ \le A_R\oplus\eta.
+\end{equation}
+Consequently the corresponding result also holds at the source
+endpoint $p=1$, by reflecting successes and failures and exchanging
+the two hypotheses.
+
+\paragraph{Proof.}
+If $p=1$ or $\eta=1$, the claimed right side is one.
+If $p=0$, a coordinatewise monotone coupling followed by the union
+bound gives
+\[
+ \TV\bigl(\Bin(N,a/N),\Bin(N,b/N)\bigr)
+ \le N(a/N-b/N)=\eta,
+\]
+and $A_R=0$.  We may therefore assume $0<p<1$ and $0\le\eta<1$.
+
+For $R=1$ or $R=2$, one has $A_R=1-(1-p)^n$.  A coupling with
+independent common uniforms in the $N$ coordinates gives
+\[
+ \ov_N(U,V)\ge(1-U+V)^N
+ =\left(\frac{n(1-p)+(1-\eta)}N\right)^N
+ \ge(1-p)^n(1-\eta),
+\]
+where the last step is the weighted arithmetic--geometric mean
+inequality.  This proves \eqref{eq:source-zero-adjacent} for both
+thresholds, and settles all thresholds when $n=1$.
+
+Next suppose $3\le R\le N-1$.  We claim that $NU=np+a\ge R$.
+Otherwise $U<R/N$ and $V\le1/N$, and the monotonicity of the
+crossing together with \eqref{eq:middle-crossing-bound} gives
+\[
+ c_N(U,V)<c_N(R/N,1/N)\le R-1,
+\]
+contrary to the activity of $R$.  If $V=0$, activity of a threshold
+$R\ge2$ is already impossible for $0<U<1$, so no boundary exception
+is hidden in this argument.
+We may now apply \eqref{eq:one-exceptional-bernoulli-comparison}:
+\[
+ T_{N,R}(U)-T_{N,R}(V)
+ \le T_{N,R}(U)
+ \le T_{n,R-1}(p)=A_R
+ \le A_R\oplus\eta.
+\]
+
+It remains to treat $R=N$ with $n\ge2$; here $A_R=p^n$.
+Keep $p$ and $\eta$ fixed, and increase $b$ to $1-\eta$, so that
+$a$ increases to one.  The fixed-threshold difference
+\[
+ U^N-V^N
+\]
+is nondecreasing during this change, since its derivative in $b$ is
+$U^n-V^n\ge0$.  Moreover, the crossing increases with both endpoints,
+so the activity of threshold $N$ persists.  It therefore suffices to
+prove the inequality after this change.  Put
+\[
+ t=1-\eta\in(0,1],\qquad z=\frac{np+1}{N}.
+\]
+The desired inequality is now
+\begin{equation}
+ \label{eq:extreme-F-nonnegative}
+ F(t):=1-z^N-t(1-p^n)+(t/N)^N\ge0.
+\end{equation}
+
+The activity of threshold $N$ says
+\[
+ z^n(1-z)\le(t/N)^n(1-t/N).
+\]
+Since $x^n(1-x)$ is increasing for $0\le x\le1/N$, its right
+side is at most $(1/N)^n(1-1/N)$.  Hence
+\begin{equation}
+ \label{eq:extreme-root-condition}
+ g(p):=(np+1)^n(1-p)\le1.
+\end{equation}
+The derivative of $g$ has the sign of $n-1-np$.  Since $g(0)=1$,
+$g(1)=0$, and $g$ first strictly increases and then strictly decreases,
+there is a unique positive solution $p_*$ of $g(p_*)=1$, and
+\[
+ p_* >p_0:=\frac{n-1}{n}.
+\]
+As $p>0$, condition \eqref{eq:extreme-root-condition} forces
+$p\ge p_*$.
+
+The function $F$ is convex on $[0,1]$.  We check its endpoints and
+any interior stationary point.  First, $F(0)=1-z^N\ge0$.
+Write $H=1-p^n$.  At a stationary point,
+$(t/N)^n=H$, and therefore $H^{1/n}\le1/N$.  At such a point,
+convexity of $x\mapsto x^N$ gives
+\begin{align*}
+ F(t)
+ &=1-z^N-nH^{1+1/n}\\
+ &\ge \frac nN(1-p^N)-nH^{1+1/n}\\
+ &\ge nH\left(\frac1N-H^{1/n}\right)\ge0.
+\end{align*}
+
+Finally, set
+\[
+ f(p)=F(1)=p^n+N^{-N}-\left(\frac{np+1}{N}\right)^N.
+\]
+For $p\in[p_0,1]$, the ratio
+\[
+ \frac{p^{n-1}}{[(np+1)/N]^n}
+\]
+decreases to its value one at $p=1$, because its logarithmic
+derivative is
+\[
+ \frac{n-1-np}{p(np+1)}\le0.
+\]
+Thus $p^{n-1}\ge[(np+1)/N]^n$ on this interval, and
+\[
+ f'(p)=n\left[p^{n-1}-\left(\frac{np+1}{N}\right)^n\right]\ge0.
+\]
+At $p=p_*$, the equation $g(p_*)=1$ gives, on writing
+$z_*=(np_*+1)/N$,
+\[
+ N^{-N}=\frac{1-p_*}{N}z_*^n,
+ \qquad
+ f(p_*)=p_*\bigl(p_*^{n-1}-z_*^n\bigr)\ge0.
+\]
+It follows that $F(1)=f(p)\ge0$ for $p\ge p_*$.  Every possible
+minimum of $F$ on $[0,1]$ is nonnegative, proving
+\eqref{eq:extreme-F-nonnegative} and completing the proof.
+
+\paragraph{Lemma (rank interlacing when the lower singleton parameter is zero).}
+Let $n\ge1$, $N=n+1$, $0<q<p<1$, and $0\le a\le1$.  Then
+\begin{equation}
+ \label{eq:source-target-rank-interlacing}
+ c_N\left(\frac{np+a}{N},\frac{nq}{N}\right)
+ <c_n(p,q)+1.
+\end{equation}
+In particular, if $b_{n,j}(p)=b_{n,j}(q)$ for an integer
+$1\le j\le n-1$, every active target threshold satisfies $R\le j+1$.
+
+\paragraph{Proof.}
+Put $c=c_n(p,q)$ and $k=n-c$.  Then $c,k>0$,
+\[
+ p^c(1-p)^k=q^c(1-q)^k,
+ \qquad q<c/n<p.
+\]
+It is enough to prove that the target likelihood ratio at the real
+count $c+1$ is strictly greater than one.  Apart from a positive
+factor independent of $a$, its numerator is
+\[
+ (np+a)^{c+1}(N-np-a)^k.
+\]
+The logarithm of this expression is concave in $a$.  Its minimum
+on $[0,1]$ is therefore attained at an endpoint, so it is enough to
+check $a=0$ and $a=1$.
+
+At $a=0$, put $\alpha=n/N$.  Using the source likelihood equality,
+the target likelihood ratio becomes
+\[
+ \frac pq
+ \left[
+ \frac{(1-\alpha p)(1-q)}{(1-\alpha q)(1-p)}
+ \right]^k>1.
+\]
+Indeed, $p/q>1$ and the function
+$(1-\alpha x)/(1-x)$ is strictly increasing.
+
+At $a=1$, the same ratio becomes
+\[
+ \frac{(p+1/n)^{c+1}/p^c}
+ {q\,[1+1/(n(1-q))]^k}.
+\]
+The numerator is strictly increasing for $p>c/n$, since its
+logarithmic derivative is
+\[
+ \frac{p-c/n}{p(p+1/n)}>0.
+\]
+The denominator is strictly increasing in $q$.  Comparing both with
+their values at $c/n$ therefore shows that the ratio is greater than
+or equal to
+\[
+ \frac{(1+1/c)^{c+1}}{(1+1/k)^k}>1.
+\]
+The last inequality follows from
+$(1+1/c)^{c+1}>e>(1+1/k)^k$ for $c,k>0$, which in turn follows
+from the elementary bounds
+$x/(1+x)<\log(1+x)<x$ for $x>0$.
+Thus the target likelihood ratio is greater than one at $c+1$ for
+every $a\in[0,1]$, proving
+\eqref{eq:source-target-rank-interlacing}.
+If the source has a likelihood tie at count $j$, then $c=j$.
+Activity gives $R-1\le c_N<j+1$, so the integer $R$ satisfies
+$R\le j+1$, including target likelihood ties.
+
+The non-strict crossing inequality extends to nondegenerate
+boundary limits.  The strict statement and its integer-tie consequence
+above require only interior source parameters, where all logarithms
+and crossings are unambiguous.
+
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kontorovich}
+A. Kontorovich, \emph{TV homogenization inequalities},
+arXiv:2601.04079v3, 25 February 2026.
+\url{https://arxiv.org/abs/2601.04079}.
+\bibitem{ouimet}
+F. Ouimet, \emph{On a conjecture of Lamkin and Tkocz:
+Log-convexity of moments of Bernoulli sample means},
+arXiv:2607.10545v2, August 2026.
+\url{https://arxiv.org/abs/2607.10545}.
+\bibitem{gmr}
+F. Gon\c{c}alves, J. Madrid and A. P. Ramos,
+\emph{Convex order, log-convexity and Moments of Averages of
+Random Variables}, arXiv:2608.00813v1, August 2026.
+\url{https://arxiv.org/abs/2608.00813}.
+\bibitem{pinelis}
+I. Pinelis, \emph{Monotonicity properties of the Poisson
+approximation to the binomial distribution},
+arXiv:2008.01125, 2020.
+\url{https://arxiv.org/abs/2008.01125}.
+\bibitem{openai-index}
+\emph{OpenAI Math index}, supplied collection, accessed
+10 October 2026.
+\url{https://kisonecat.github.io/openai-math/index.html}.
+\bibitem{openai-binary}
+OpenAI math collection, \emph{Sharp binary-information
+contraction on the discrete cube}, 24 September 2026.
+See family 119 in
+\url{https://kisonecat.github.io/openai-math/theoretical-computer-science.html}.
+Relevant source sections: \texttt{canonical.tex},
+\texttt{capacity.tex}, \texttt{reserve.tex}, \texttt{thinning.tex}.
+\end{thebibliography}
+\end{document}
