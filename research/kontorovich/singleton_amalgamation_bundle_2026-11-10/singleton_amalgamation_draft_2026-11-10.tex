@@ -1,0 +1,1072 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{booktabs}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ov}{\Omega}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ellR}{\ell_R}
+\hypersetup{pdftitle={Sharp singleton binomial amalgamation},pdfauthor={Christopher D. Long},pdfsubject={Self-contained working proof, strict curvature, and equality cases}}
+\title{\textbf{Sharp singleton binomial amalgamation}\\[3pt]
+\large Quadratic activity bounds, cross-support inequalities,\\
+strict source-tie curvature, and equality cases}
+\author{Christopher D. Long}
+\date{10 November 2026\\\small Consolidated working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that adjoining one Bernoulli parameter pair to a homogeneous
+binomial block and then averaging cannot reduce overlap by more than the
+overlap of that singleton. The proof is self-contained: an elementary
+minimum principle reduces the problem to source atom-tie curves; a
+quadratic activity bound and two cross-support inequalities give strict
+convexity of every unmatched active target tail as a function of source
+total variation. We give a quantitative, tie-free version of the right
+cross-support inequality and replace the delicate scalar estimate in the
+left inequality by a logarithmic-mean bound. We also establish a
+common-component estimate with an explicit reset reserve, extend the
+curvature theorem to one-sided likelihood regions containing some inactive
+ranks, and classify all equality cases. The general two-block amalgamation
+and sharp $8/9$ homogenization problems are not resolved here.
+\end{abstract}
+
+\section{The singleton theorem and the proof architecture}
+For probability measures on a finite set, write
+\[
+ \TV(P,Q)=\frac12\sum_z|P(z)-Q(z)|,
+ \qquad \ov(P,Q)=1-\TV(P,Q)=\sum_z\min\{P(z),Q(z)\}.
+\]
+Put
+\[
+ d_n(p,q)=\TV(\Bin(n,p),\Bin(n,q)),\qquad
+ \ov_n(p,q)=1-d_n(p,q).
+\]
+The sharpened binomial block-amalgamation inequality proposed in
+\cite{kontorovich} asks for
+\begin{equation}\label{eq:two-block}
+ \ov_{m+n}\!\left(\frac{mp+na}{m+n},\frac{mq+nb}{m+n}\right)
+ \ge \ov_m(p,q)\ov_n(a,b).
+\end{equation}
+Our result is its full singleton case.
+
+\begin{theorem}[Sharp singleton amalgamation]\label{thm:main}
+For every integer $n\ge1$ and all $p,q,a,b\in[0,1]$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad
+ \ov_{n+1}\!\left(\frac{np+a}{n+1},\frac{nq+b}{n+1}\right)
+ \ge (1-|a-b|)\ov_n(p,q).
+ \quad}
+\end{equation}
+Equivalently, with $A=d_n(p,q)$ and $\eta=|a-b|$, the target total
+variation is at most $A+\eta-A\eta$.
+Equality holds precisely when either
+\begin{enumerate}
+\item $p=q$ and $a=b$; or
+\item $p=a$, $q=b$, and at least one of $p,q$ is $0$ or $1$.
+\end{enumerate}
+In particular the factor $1-\eta$ is pointwise sharp for every
+$\eta\in[0,1]$ and every $n\ge1$.
+\end{theorem}
+
+For most of the proof assume
+\begin{equation}\label{eq:ordered}
+ 0\le q\le p\le1,\quad 0\le b\le a\le1,\quad
+ N=n+1,\quad \eta=a-b,\quad
+ U=\frac{np+a}{N},\quad V=\frac{nq+b}{N}.
+\end{equation}
+The unordered case follows by expanding the pooled parameter interval at
+its fixed midpoint; details, including equality, appear in
+Section~\ref{sec:global}.
+
+The essential new geometric assertion is the following. On a source
+atom tie at count $k$, use coordinates $np=k+x$, $nq=k-y$, and $d=n-k$.
+A lower-unmatched active target rank forces $a\le(x/d)^2$. Throughout
+this quadratic region a tie-free supporting-line theorem controls the
+upper endpoint. A second, source-tie supporting-line theorem controls the
+lower endpoint. Together they imply strict curvature in the coordinate
+$A=d_n(p,q)$, not necessarily in the raw parameter gap.
+
+\paragraph{Scope and provenance.}
+The October working note \cite{october} supplied the target-tie,
+clipping, minimum-principle, and curvature reductions. The November
+addendum \cite{leftnote} supplied the left cross-support argument, and
+\cite{rightnote} supplied the quadratic activity and right cross-support
+arguments. Every input needed for Theorem~\ref{thm:main} is proved below;
+no unproved assertion from those notes is used as a black box. The
+logarithmic-mean simplification, quantitative remainder, one-sided
+curvature extension, reset reserve, and equality classification are
+included in this consolidation. This is a research draft, not a claim of
+formal verification or external refereeing.
+
+\section{Binomial tails, target ties, and matching source ties}\label{sec:prelim}
+Set
+\[
+ b_{n,j}(z)=\binom nj z^j(1-z)^{n-j},\quad
+ T_{n,r}(z)=\Prb\{\Bin(n,z)\ge r\},\quad
+ h_{n,r}(p,q)=T_{n,r}(p)-T_{n,r}(q).
+\]
+Take $T_{n,0}=1$ and $T_{n,n+1}=0$. The increasing likelihood ratio gives
+\begin{equation}\label{eq:tail-identities}
+ \begin{gathered}
+ d_n(p,q)=\max_{1\le r\le n}h_{n,r}(p,q),\qquad
+ T'_{n,r}(z)=n b_{n-1,r-1}(z),\\
+ h_{n,r+1}(p,q)-h_{n,r}(p,q)=b_{n,r}(q)-b_{n,r}(p).
+ \end{gathered}
+\end{equation}
+A rank realizing the maximum is called \emph{active}. At an interior pair
+$p>q$, the real likelihood crossing is
+\begin{equation}\label{eq:crossing}
+ c_n(p,q)=n\frac{\log((1-q)/(1-p))}
+ {\log(p/q)+\log((1-q)/(1-p))}.
+\end{equation}
+Rank $r$ is active exactly when $r-1\le c_n(p,q)\le r$.
+Moreover $nq<c_n(p,q)<np$: after division by $n$, the crossing is the
+weighted mean of $z$ on $[q,p]$ with weight $[z(1-z)]^{-1}$.
+
+\subsection{A common-component estimate with a reset reserve}
+\begin{lemma}\label{lem:reset}
+Under \eqref{eq:ordered}, for every integer $\ell\ge1$,
+\begin{equation}\label{eq:reset}
+ \ov_\ell(U,V)\ge
+ \left(1-\frac\eta N\right)^\ell\ov_\ell(p,q)
+ +\left(\frac{1-\eta}{N}\right)^\ell d_\ell(p,q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $\eta<1$. Put
+\[
+ w=1-\eta/N,\quad
+ M(z)=\frac{nz+b}{N-\eta}
+      =\alpha z+(1-\alpha)c,\quad
+ \alpha=\frac n{N-\eta},\quad c=\frac b{1-\eta}.
+\]
+Here $0\le c\le1$ and $0\le\alpha<1$. Exactly,
+\[
+ \Ber(U)=\frac\eta N\delta_1+w\Ber(M(p)),\qquad
+ \Ber(V)=\frac\eta N\delta_0+w\Ber(M(q)).
+\]
+Retaining the all-common term in the $\ell$-fold products gives overlap
+at least $w^\ell\ov_\ell(M(p),M(q))$.
+The map $M$ is the channel that keeps its input with probability $\alpha$
+and otherwise replaces it by an independent $\Ber(c)$ variable. On
+$\ell$ coordinates, the event that every coordinate is replaced has
+probability $(1-\alpha)^\ell$ and its output is independent of the input.
+Thus data processing for the remaining channel gives
+\[
+ d_\ell(M(p),M(q))\le[1-(1-\alpha)^\ell]d_\ell(p,q).
+\]
+The overlap and total variation of two i.i.d. Bernoulli products equal
+those of their counts, since their conditional laws given the count are
+the same uniform law. Multiplying by $w^\ell$ and using
+$w(1-\alpha)=(1-\eta)/N$ proves the assertion. The case $\eta=1$
+follows by continuity.
+\end{proof}
+
+\begin{lemma}[Degree drop and target-tie payment]\label{lem:target}
+If $0<V<U<1$ and $b_{N,j}(U)=b_{N,j}(V)$ for some
+$1\le j\le N-1$, then $d_N(U,V)=d_{N-1}(U,V)$. Consequently, in
+\eqref{eq:ordered}, with $A=d_n(p,q)$,
+\begin{equation}\label{eq:target-reserve}
+ \begin{split}
+ \ov_N(U,V)-(1-\eta)\ov_n(p,q)
+ \ge{}&\left[\left(1-\frac\eta N\right)^n-(1-\eta)\right](1-A)\\
+ &+\left(\frac{1-\eta}{N}\right)^n A\ge0.
+ \end{split}
+\end{equation}
+For $0<q<p<1$, the final slack is strictly positive.
+\end{lemma}
+\begin{proof}
+The crossings in degrees $N$ and $n=N-1$ are $j$ and $nj/N$,
+respectively, so rank $j$ is active in both degrees. Pascal's identity is
+\[
+ T_{N,j}(z)=T_{n,j}(z)+z b_{n,j-1}(z),\qquad
+ b_{N,j}(z)=\frac Nj z b_{n,j-1}(z).
+\]
+The extra terms agree at $U,V$, proving degree drop. Apply
+Lemma~\ref{lem:reset} with $\ell=n$. Bernoulli's inequality gives
+$(1-\eta/N)^n\ge1-n\eta/N\ge1-\eta$.
+If $\eta>0$, the bracket in \eqref{eq:target-reserve} is positive;
+if $\eta=0$, the last term is $A/N^n>0$. For interior distinct source
+parameters, $0<A<1$, proving strictness also at $\eta=1$.
+\end{proof}
+
+\subsection{Clipping at the matching rank}
+\begin{lemma}\label{lem:clip}
+Suppose $0<q<p<1$ and $b_{n,k}(p)=b_{n,k}(q)=C$, where
+$1\le k\le n-1$. Put $A=d_n(p,q)$. For the matching target rank $k+1$,
+\begin{equation}\label{eq:clip}
+ h_{N,k+1}(U,V)\le A+C\eta\le A+(1-A)\eta.
+\end{equation}
+The last comparison to $A+(1-A)\eta$ is strict in the sense that
+$h_{N,k+1}(U,V)<A+(1-A)\eta$ for every interior source tie.
+\end{lemma}
+\begin{proof}
+For $f=b_{n,k}$, the interval $[q,p]$ is exactly the superlevel interval
+$\{f\ge C\}$. Hence
+\[
+ \int_V^U f\le\int_q^p f+C[(U-V)-(p-q)].
+\]
+Also $A=h_{n,k}=h_{n,k+1}$ and Pascal's identity gives
+\[
+ N\int_q^p f=A+C(p-q),\qquad N(U-V)=n(p-q)+\eta.
+\]
+Multiplying the integral comparison by $N$ proves the first bound.
+The common tied atom is part of the source overlap, so $C\le1-A$.
+For interior parameters every other common atom is positive, hence
+$C<1-A$. This gives strictness if $\eta>0$. If $\eta=0$, the interval
+$[V,U]$ has strictly smaller length than $[q,p]$, and the superlevel
+integral comparison is strict: equality would require the two intervals
+to agree up to null sets.
+\end{proof}
+
+\section{Source-tie geometry and the quadratic activity bound}\label{sec:geometry}
+Write
+\begin{equation}\label{eq:coordinates}
+ n=k+d,\quad 1\le k\le n-1,\quad
+ np=k+x,\quad nq=k-y,\quad 0<x<d,\quad0<y<k.
+\end{equation}
+The source-tie relation is
+\begin{equation}\label{eq:source-tie}
+ (k+x)^k(d-x)^d=(k-y)^k(d+y)^d.
+\end{equation}
+All such ties are parametrized by $t>0$ as
+\begin{equation}\label{eq:t-param}
+ q(t)=\frac{e^{kt}-1}{e^{nt}-1},\qquad p(t)=e^{dt}q(t),\qquad
+ \frac{k+x}{k-y}=e^{dt},\quad \frac{d+y}{d-x}=e^{kt}.
+\end{equation}
+We often use
+\begin{equation}\label{eq:abbreviations}
+ w=k+x,\quad v=k-y,\quad \delta=d-x,\quad e=d+y,\quad S=x+y=e-\delta.
+\end{equation}
+For target means $u=w+a$, $v_b=v+b$, define
+\[
+ \ell_R(W)=R\log W+(N-R)\log(N-W).
+\]
+A rank $R$ is active precisely when
+$\ell_{R-1}(u)\le\ell_{R-1}(v_b)$ and
+$\ell_R(u)\ge\ell_R(v_b)$.
+We will need only the second, or \emph{upper}, condition for lower ranks.
+
+\begin{lemma}[Harmonic conjugate bound]\label{lem:harmonic}
+Every source tie satisfies
+\begin{equation}\label{eq:harmonic}
+ y\le\frac{dx}{d-x},\qquad \delta e\le d^2.
+\end{equation}
+This remains valid for arbitrary real $k,d>0$ satisfying
+\eqref{eq:source-tie} with the stated ranges of $x,y$.
+\end{lemma}
+\begin{proof}
+Put $s=x/d$ and $y_0=ds/(1-s)$. If $y_0\ge k$, there is nothing to
+prove. Otherwise $x\le y_0<k$. For $Y\in[x,k)$,
+\[
+ k\log\frac{k+x}{k-Y}\ge x+Y.
+\]
+Indeed, the derivative of the difference in $Y$ is $Y/(k-Y)\ge0$;
+at $Y=x$ use $\log((1+r)/(1-r))\ge2r$ for $0\le r<1$.
+It follows that
+\[
+ \log\frac{(k+x)^k(d-x)^d}{(k-y_0)^k(d+y_0)^d}
+ \ge d\left[s+\frac{s}{1-s}+2\log(1-s)\right]\ge0.
+\]
+The bracket vanishes at zero and has derivative $s^2/(1-s)^2$.
+The source kernel at $k-Y$ strictly decreases as $Y$ increases, so its
+conjugate $y$ is at most $y_0$.
+\end{proof}
+
+\begin{lemma}[Logarithmic-mean budget]\label{lem:logmean}
+Let $d>0$, $0<\delta<d<e$, and $\delta e\le d^2$. Define
+\[
+ D_0=e(e+1)-(e-\delta)(2e-d+1).
+\]
+Then
+\begin{equation}\label{eq:logmean}
+ D_0\le(d+1)\sqrt{\delta e},\qquad
+ D_0\log(e/\delta)\le(d+1)(e-\delta).
+\end{equation}
+In particular, on a source tie,
+\begin{equation}\label{eq:H-strong}
+ tD_0\le\frac{d+1}{k}(x+y)\le(d+1)(x+y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $r=\delta/e\in(0,1)$. Then $d\le e\le d/\sqrt r$ and
+\[
+ \frac{D_0}{e}=(2r-1)e+(1-r)d+r.
+\]
+If $r\le1/2$, the right side is at most $(d+1)r\le(d+1)\sqrt r$.
+If $r\ge1/2$, it is at most
+\[
+ d\left[\frac{2r-1}{\sqrt r}+1-r\right]+r
+ \le d\sqrt r+r\le(d+1)\sqrt r,
+\]
+since the bracket minus $\sqrt r$ is
+$(1-r)(1-1/\sqrt r)\le0$. This proves the first inequality.
+The elementary logarithmic-mean comparison
+\[
+ \sqrt{\delta e}\log(e/\delta)\le e-\delta
+\]
+follows from $2\sinh z\ge2z$ with $z=\tfrac12\log(e/\delta)$.
+Multiplication proves the second inequality. Finally $\log(e/\delta)=kt$
+and $k\ge1$ in the integer source-tie setting.
+\end{proof}
+
+\begin{theorem}[Quadratic activity bound]\label{thm:quadratic}
+Assume a source tie and $0\le b\le a\le1$. If
+$c_N(U,V)\le k$, then
+\begin{equation}\label{eq:quadratic}
+ a\le(x/d)^2.
+\end{equation}
+In particular this holds whenever
+$\ell_R(u)\ge\ell_R(v_b)$ for some $R\le k$.
+By reflection, $c_N(U,V)\ge k+1$ implies
+$1-b\le(y/k)^2$.
+The coefficient $1$ in \eqref{eq:quadratic} is uniformly optimal.
+\end{theorem}
+\begin{proof}
+Let $y=y(x)$ be the source conjugate. Differentiating the source tie gives
+\[
+ y'(x)=\frac{xve}{yw\delta}.
+\]
+Put $s=x/d$, $u_*=w+s^2$, and
+$Q(x)=\ell_k(u_*)-\ell_k(v)$. Since
+$N-u_*=(1-s)(d+1+s)$, direct differentiation yields
+\begin{equation}\label{eq:quadratic-derivative}
+ Q'(x)=\frac{Nx}{w\delta}
+ \left[\frac e{e+1}
+ -\frac{w(d+s)(d+2s)}{d(w+s^2)(d+1+s)}\right].
+\end{equation}
+Lemma~\ref{lem:harmonic} gives $e\le d/(1-s)$, so
+$e/(e+1)\le d/(d+1-s)$. As $w\ge ds$,
+\[
+ \frac{w}{w+s^2}\ge\frac d{d+s},\qquad
+ \frac{w(d+s)(d+2s)}{d(w+s^2)(d+1+s)}
+ \ge\frac{d+2s}{d+1+s}\ge\frac d{d+1-s}.
+\]
+The last comparison reduces to $2s(1-s)\ge0$. Thus $Q'\le0$ and,
+since $Q(0)=0$ by continuity, $\ell_k(u_*)\le\ell_k(v)$.
+
+The crossing assumption implies $v_b<k$ and
+$\ell_k(w+a)\ge\ell_k(v_b)\ge\ell_k(v)$.
+Since $\ell_k$ decreases strictly above $k$, this forces $w+a\le u_*$.
+Reflection sends $(p,q,a,b,k)$ to
+$(1-q,1-p,1-b,1-a,n-k)$ and the target crossing to $N-c_N$,
+which proves the reflected assertion.
+
+For sharpness, take $b=0$ and choose $u$ conjugate to $v$ under $\ell_k$.
+This upper conjugate exceeds $w$: direct integration of the source tie gives
+\[
+ \ell_k(v)-\ell_k(w)=-\frac{N}{d+1}
+ \int_{-y}^x\frac{z^2\dd z}{(d-z)(d+1-z)(k+z)}<0.
+\]
+The elementary integration is detailed in \eqref{eq:left-identity};
+it does not use either support theorem. Along $t\to\infty$, $v\to0$, $u\to N$,
+and $w\to n$. Hence $a=u-w\to1$, while $(x/d)^2\to1$.
+The preceding bound ensures $0<a<1$, so these are admissible target ties.
+\end{proof}
+
+\begin{remark}
+The analytic comparison $\ell_k(w+(x/d)^2)\le\ell_k(v)$ and its proof
+remain valid for real $k,d>0$. The polynomial-kernel arguments below use
+integer exponents; no continuous-parameter binomial theorem is asserted.
+\end{remark}
+
+\section{A quantitative tie-free cross-support theorem}\label{sec:right}
+Fix integers $k,d\ge1$, $n=k+d$, $N=n+1$, and $1\le R\le k$.
+Write $j=k-R$. For $0\le c\le1$ and $-k<z<d$, set
+\begin{equation}\label{eq:kernel}
+ F_{c,j}(z)=
+ \frac{(k+z+c)^{k-j-1}(d+1-z-c)^{d+j+1}}
+ {(k+z)^{k-1}(d-z)^{d-1}}.
+\end{equation}
+We suppress $j$ when the rank is fixed. Derivatives of $F_c$ are always
+with respect to $z$, holding $c$ fixed.
+
+\begin{lemma}[Kernel convexity]\label{lem:convex}
+Every $F_{c,j}$ is strictly convex. Also $F_{a,j}(0)\le F_{0,j}(0)$
+for $0\le a\le1$. For $0\le z\le x<d$,
+\begin{equation}\label{eq:second-derivative}
+ F_{c,j}''(z)\ge(j+1)(j+2)
+ \left(\frac{d-x}{k+x}\right)^j>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the numerator of \eqref{eq:kernel} in nonnegative powers of $c$
+and $1-c$. Each resulting term is a nonnegative multiple of
+$(k+z)^{-\alpha}(d-z)^\beta$, with $\alpha\ge0$ and $\beta\in\mathbb Z$.
+For $\beta\le0$ the term is log-convex. For $\beta\ge1$, both factors
+are nonnegative, decreasing, convex functions of $z$, so their product
+is convex. The expansion includes, with coefficient one,
+\[
+ H_j(z)=(k+z)^{-j}(d-z)^{j+2}.
+\]
+Its second derivative is at least
+$(j+1)(j+2)((d-z)/(k+z))^j$, by differentiating the second factor twice;
+the other two terms in the product rule are nonnegative. This proves
+\eqref{eq:second-derivative} and strict convexity.
+Finally
+\[
+ \partial_a\log F_{a,j}(0)=
+ \frac{R-1}{k+a}-\frac{N-R}{d+1-a}<0
+\]
+for $0\le a<1$; the endpoint follows by continuity.
+\end{proof}
+
+\begin{lemma}[Diagonal anchor slope]\label{lem:anchor}
+If $0<x<d$ and $0\le a\le(x/d)^2$, then
+\begin{equation}\label{eq:anchor}
+ F_{a,j}'(x)\ge F_{0,j}'(0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $a=0$, this is convexity. Otherwise write $a=s^2$, $0<s<1$, and
+$x_0=ds\le x$. It suffices by convexity to work at $x_0$.
+First take $j=0$ and put $G_a=F_{a,0}$, $G_*=G_0(0)$. Define
+\[
+ w=k+ds,\quad u=w+s^2,\quad r=(1-s)(d+1+s),\quad
+ C_0=(1+s^2/w)^{k-1},\quad B=1+\frac{s}{d+1}.
+\]
+Direct substitution and differentiation give
+\begin{align}
+ V_0:=\frac{G_a(x_0)}{G_*}&=C_0(1-s)^2B^{d+1},\label{eq:boundary-value}\\
+ -\frac{dG_a'(x_0)}{G_*}&=C_0(1-s)B^{d+1}(A_0+\beta),\label{eq:boundary-slope}
+\end{align}
+where
+\[
+ A_0=1-\frac{ds}{d+1+s}\ge1-s,\qquad
+ \beta=\frac{d(1-s)(k-1)s^2}{uw}.
+\]
+Let $\theta=(k-1)/w\in[0,1)$. Then
+\[
+ \log C_0\le\theta s^2,\quad w=\frac{1+ds}{1-\theta},\quad
+ \frac\beta{A_0}\le\frac{d\theta s^2}{u}
+ \le s\theta(1-\theta).
+\]
+The last inequality follows from $u\ge w$ and
+$ds/(1+ds)\le1$. Consequently,
+\begin{equation}\label{eq:theta-bound}
+ C_0(A_0+\beta)
+ \le A_0\exp\{s\theta(1+s-\theta)\}
+ \le A_0\exp\{s(1+s)^2/4\}.
+\end{equation}
+Writing $z=s/(d+1)$, convexity of $(1+z)^{-(d-1)}$ yields
+\begin{equation}\label{eq:B-bound}
+ B^{d+1}A_0=(1+z)^d[1-(d-1)z]\le1+z\le1+s/2.
+\end{equation}
+Use \eqref{eq:boundary-slope}--\eqref{eq:B-bound} and
+\[
+ \log(1-s)\le-s-s^2/2-s^3/3,\qquad \log(1+s/2)\le s/2
+\]
+to obtain
+\begin{equation}\label{eq:slope-exp}
+ 0<-\frac{dG_a'(x_0)}{G_*}
+ \le(1-s)(1+s/2)e^{s(1+s)^2/4}
+ \le e^{-s/4-s^3/12}\le1.
+\end{equation}
+Since $G_0'(0)=-G_*/d$, this proves the adjacent-rank assertion.
+We also record
+\begin{equation}\label{eq:value-exp}
+ V_0\le e^{-s}\le1,
+\end{equation}
+because \eqref{eq:boundary-value} gives
+$\log V_0\le s^2+2\log(1-s)+s\le-s$.
+
+For $j\ge1$, use the factorization
+\[
+ F_{a,j}(z)=G_a(z)
+ \left(\frac{d+1-z-a}{k+z+a}\right)^j.
+\]
+Set $B_j=F_{0,j}(0)$, $Z=kr/[u(d+1)]\le1$, and
+$T=-G_a'(x_0)/G_*\in(0,1/d]$. Differentiating gives
+\begin{equation}\label{eq:rank-transfer}
+ -\frac{F_{a,j}'(x_0)}{B_j}
+ =Z^j\left[T+jV_0\left(\frac1u+\frac1r\right)\right].
+\end{equation}
+As $j\ge1$, $Z^j\le Z$, while
+\[
+ V_0Z\left(\frac1u+\frac1r\right)
+ =\frac{V_0kN}{u^2(d+1)}\le\frac{N}{k(d+1)}
+ =\frac1k+\frac1{d+1}.
+\]
+Thus the right side of \eqref{eq:rank-transfer} is at most
+\[
+ \frac1d+j\left(\frac1k+\frac1{d+1}\right)
+ =-\frac{F_{0,j}'(0)}{B_j}.
+\]
+Convexity now extends the result from $x_0$ to $x$.
+\end{proof}
+
+\begin{theorem}[Quantitative quadratic-cone inequality]\label{thm:cone}
+For arbitrary $0<x<d$, $0<y<k$, and
+$0\le b\le a\le(x/d)^2$, one has
+\begin{equation}\label{eq:cone}
+ \begin{split}
+ (x+y)F_{a,j}'(x)-F_{a,j}(x)+F_{b,j}(-y)
+ &\ge\int_0^x zF_{a,j}''(z)\dd z\\
+ &\ge\frac{(j+1)(j+2)}2 x^2
+ \left(\frac{d-x}{k+x}\right)^j>0.
+ \end{split}
+\end{equation}
+No source tie or target activity is assumed.
+\end{theorem}
+\begin{proof}
+Suppress $j$ and put $Q_a=\int_0^x zF_a''(z)\dd z
+=F_a(0)-F_a(x)+xF_a'(x)$. Convexity and the anchor bounds give
+\begin{align*}
+ F_0(-y)-F_a(x)+(x+y)F_a'(x)
+ ={}&Q_a+[F_0(-y)-F_0(0)+yF_0'(0)]\\
+ &+[F_0(0)-F_a(0)]+y[F_a'(x)-F_0'(0)]\ge Q_a.
+\end{align*}
+The ordinary supporting-line remainder also satisfies
+\[
+ F_a(-y)-F_a(x)+(x+y)F_a'(x)
+ =\int_{-y}^x(z+y)F_a''(z)\dd z\ge Q_a.
+\]
+For fixed $y$, the function $c\mapsto F_c(-y)$ is log-concave: the
+second derivative of its logarithm is
+\[
+ -\frac{R-1}{(k-y+c)^2}-\frac{N-R}{(d+1+y-c)^2}\le0.
+\]
+Hence $F_b(-y)\ge\min\{F_0(-y),F_a(-y)\}$, and either endpoint
+provides the desired remainder. The final bound follows from
+\eqref{eq:second-derivative}.
+\end{proof}
+
+\begin{remark}[An abstract supporting-line mechanism]\label{rem:abstract}
+The first part of the proof applies to any twice differentiable convex
+functions $f,g$ satisfying $f(0)\le g(0)$ and $f'(x)\ge g'(0)$:
+if $h\ge\min\{g(-y),f(-y)\}$, then
+\[
+ h-f(x)+(x+y)f'(x)\ge\int_0^x zf''(z)\dd z.
+\]
+Thus the argument is not peculiar to binomial kernels. The special work
+here is the explicit quadratic region on which its anchor assumptions
+hold; log-concavity in the offset then supplies the endpoint minimum.
+\end{remark}
+
+\section{The left cross-support inequality}\label{sec:left}
+The left inequality requires the source tie. Only the upper target
+likelihood constraint is needed.
+
+\begin{theorem}[Left support on a one-sided likelihood region]\label{thm:left}
+Assume \eqref{eq:source-tie}, $1\le R\le k$, $j=k-R$, and
+$0\le b\le a\le1$. If
+\begin{equation}\label{eq:upper-condition}
+ \ell_R(w+a)\ge\ell_R(v+b),
+\end{equation}
+then
+\begin{equation}\label{eq:left}
+ F_{a,j}(x)-F_{b,j}(-y)\ge(x+y)F_{b,j}'(-y).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppress $j$ and write $L_c=(\log F_c)'$.
+
+\paragraph{Reduction to a double tie with $b=0$.}
+Because $w+a>k\ge R$, the value $F_a(x)$ strictly decreases with $a$.
+For fixed $b$, increase $a$ to the upper conjugate of $v+b$ under
+$\ell_R$. This is the worst value for \eqref{eq:left} and is admissible.
+To check the latter without circularity, put $u_*=w+(x/d)^2$.
+The proof of Theorem~\ref{thm:quadratic} gives
+$\ell_k(u_*)\le\ell_k(v)\le\ell_k(v+b)$.
+Since $v+b<R\le k<u_*$ and
+\[
+ \ell_R(W)=\ell_k(W)+j\log\frac{N-W}{W},
+\]
+we also have $\ell_R(u_*)\le\ell_R(v+b)$.
+Thus the conjugate is at most $u_*<w+1$.
+
+At a target tie, writing $u=w+a$ and $v_b=v+b$, the two tie relations give
+\[
+ \frac{F_a(x)}{F_b(-y)}=\frac{v_b}{u}e^{(d-k)t}.
+\]
+The normalized left slack is
+\[
+ \Theta=\frac{F_a(x)}{F_b(-y)}-1-SL_b(-y),\qquad S=x+y.
+\]
+As $b$ decreases along target ties, $v_b$ decreases and its upper
+conjugate $u$ increases. Hence $v_b/u$ decreases. Also
+\[
+ \frac{\partial L_b(-y)}{\partial v_b}
+ =-\frac{R-1}{v_b^2}-\frac{N-R}{(N-v_b)^2}<0,
+\]
+so $L_b(-y)$ increases. Thus $\Theta$ decreases. Throughout this path
+$a$ increases, $b$ decreases, and the same quadratic cap keeps $a<1$.
+It is enough to prove \eqref{eq:left} at the double tie with $b=0$.
+
+\paragraph{The reduced tangent and an integral identity.}
+At $b=0$, set
+\begin{equation}\label{eq:M}
+ \begin{split}
+ B&=\frac j{k-y}+
+ \frac{(j+2)(d+y)-(d-1)}{(d+y)(d+1+y)},\\
+ M&=1+SL_0(-y)=1-SB.
+ \end{split}
+\end{equation}
+If $M\le0$, the conclusion is immediate. We therefore suppose $M>0$.
+The source tie gives the integral identities
+\begin{equation}\label{eq:source-integrals}
+ \int_{-y}^x\frac{z\dd z}{(d-z)(k+z)}=0,\qquad
+ \int_{-y}^x\frac{\dd z}{(d-z)(k+z)}=t.
+\end{equation}
+For every $h\ge0$ with $w+h<N$, one has
+\begin{equation}\label{eq:left-identity}
+ \begin{split}
+ \frac{\ell_R(v)-\ell_R(w+h)}N
+ ={}&\int_0^h\frac{x+s+j}{(d+1-x-s)(k+x+s)}\dd s\\
+ &+j\int_{-y}^x\frac{\dd z}{(k+z)(d+1-z)}\\
+ &-\frac1{d+1}\int_{-y}^x
+ \frac{z^2\dd z}{(d-z)(d+1-z)(k+z)}.
+ \end{split}
+\end{equation}
+Indeed $\ell_R'(k+z)=-N(z+j)/[(k+z)(d+1-z)]$, and
+\[
+ \frac{z}{(k+z)(d+1-z)}
+ =\frac d{d+1}\frac{z}{(k+z)(d-z)}
+ -\frac{z^2}{(d+1)(d-z)(d+1-z)(k+z)}.
+\]
+Integrate and use \eqref{eq:source-integrals}.
+
+\paragraph{Nonadjacent lower ranks: $j\ge1$.}
+We show that $M>0$ contradicts the upper likelihood constraint in this
+case. First $B>(j+1)/(d+1+y)$, so $M>0$ implies
+\[
+ (j+1)x+jy<d+1,\qquad y<(d+1)/j.
+\]
+Dropping the nonnegative term $j/(k-y)$ from $B$ gives
+\[
+ x<X_j(y):=\frac{(d+y)(d+1+y)}{(j+2)(d+y)-(d-1)}-y.
+\]
+With $e=d+y$, direct differentiation gives
+\[
+ X_j'(y)=-\frac{j+1}{j+2}
+ -\frac{(d-1)(d+j+1)}{(j+2)[(j+2)e-(d-1)]^2}<0.
+\]
+Hence $x<X_j(0)=d(d+1)/[(j+1)d+1]$ and
+\[
+ \frac{x^2}{d-x}
+ <\frac{(d+1)^2}{j[(j+1)d+1]}\le j(d+1),\qquad
+ \frac{y^2}{d+y}<y<\frac{d+1}{j}\le j(d+1).
+\]
+The convex quadratic $z^2-j(d+1)(d-z)$ is therefore nonpositive at
+both endpoints and hence on $[-y,x]$. It follows that
+\begin{equation}\label{eq:claimJ}
+ z^2\le j(d+1)(d-z)\qquad(-y\le z\le x).
+\end{equation}
+In \eqref{eq:left-identity} with $h=0$, the second integral dominates
+the third pointwise, strictly on a set of positive measure. Thus
+$\ell_R(v)>\ell_R(w)\ge\ell_R(w+a)$, a contradiction.
+This proves the left inequality for every $j\ge1$.
+
+\paragraph{The adjacent rank: $j=0$.}
+Here
+\[
+ D_0=(d+y)(d+1+y)-S(d+1+2y)=e(e+1)M>0.
+\]
+At the double tie, the source relation simplifies the ratio to
+\[
+ \frac{F_a(x)}{F_0(-y)}=\frac{w\delta}{eu},\qquad u=w+a.
+\]
+Thus the desired bound is $u\le u^\circ$, where
+\begin{equation}\label{eq:u-circle}
+ u^\circ=\frac{w\delta}{eM}=w+h_0,\qquad
+ h_0=\frac{wSy}{D_0}>0.
+\end{equation}
+If $u^\circ\ge N$, the assertion is automatic. Otherwise it is enough,
+since $\ell_k$ decreases above $k$, to prove
+$\ell_k(u^\circ)\le\ell_k(v)$.
+
+The first integral in \eqref{eq:left-identity}, at $h=h_0$, is at least
+\begin{equation}\label{eq:first-integral}
+ \frac{h_0x}{(d+1-x)(k+x)}
+ =\frac{xyS}{(d+1-x)D_0}.
+\end{equation}
+Its integrand is increasing: as a function of $W=k+x+s>k$, it is
+$(1-k/W)/(N-W)$, a product of positive increasing functions.
+The magnitude of the last term in \eqref{eq:left-identity} is at most
+\begin{equation}\label{eq:third-integral}
+ \frac1{(d+1)(d+1-x)}
+ \int_{-y}^x\frac{z^2\dd z}{(d-z)(k+z)}
+ \le\frac{xyt}{(d+1)(d+1-x)}.
+\end{equation}
+Here use $z^2\le(x-y)z+xy$ on $[-y,x]$ and
+\eqref{eq:source-integrals}.
+Lemma~\ref{lem:logmean} shows $tD_0\le(d+1)S$, so
+\eqref{eq:first-integral} dominates \eqref{eq:third-integral}.
+The integral identity therefore proves the desired comparison.
+\end{proof}
+
+\begin{remark}
+The logarithmic-mean estimate actually gives the stronger
+$tD_0\le(d+1)S/k$, with the correct diagonal limiting factor $1/k$.
+It replaces the exponential-coordinate estimate and its auxiliary
+inequality from the November left-support proof. At $b=0$ and $j\ge1$,
+the proof also shows that upper feasibility forces $M\le0$; no target
+conjugate estimate is needed in that rank range.
+\end{remark}
+
+\section{Strict curvature on one-sided likelihood regions}\label{sec:curvature}
+Along the source tie \eqref{eq:t-param}, let
+\[
+ C(t)=b_{n,k}(p(t))=b_{n,k}(q(t)),\qquad A(t)=d_n(p(t),q(t)).
+\]
+Direct differentiation gives
+\begin{equation}\label{eq:tie-speeds}
+ \begin{gathered}
+ x'=\frac{(k+x)(d-x)y}{x+y}>0,\qquad
+ y'=\frac{(k-y)(d+y)x}{x+y}>0,\\
+ A'=kdC>0,\qquad \frac{C'}C=-\frac{nxy}{x+y}.
+ \end{gathered}
+\end{equation}
+For example $A=h_{n,k}$ and
+$b_{n-1,k-1}(p)=kC/(np)$, with the analogous identity at $q$.
+Since $\log(p/q)=dt$, differentiating $A$ yields $A'=kdC$.
+Differentiating the source tie and this log-ratio gives the first two
+identities. The coordinate $A$ increases from $0$ to $1$ as $t$ runs
+from zero to infinity.
+
+\begin{theorem}[Strict source-tie curvature]\label{thm:curvature}
+Fix $a,b$ in the ordered range and set
+$D_R(t)=h_{N,R}(U(t),V(t))$. If $R\le k$ and
+\begin{equation}\label{eq:one-sided-region}
+ c_N(U(t),V(t))\le R
+\end{equation}
+throughout an open interval, then
+\begin{equation}\label{eq:strict-curvature}
+ \frac{d^2D_R}{dA^2}>0.
+\end{equation}
+By reflection the same holds for $R\ge k+2$ on every interval where
+$c_N(U,V)\ge R-1$. In particular, it holds on every unmatched active
+rank interval.
+\end{theorem}
+\begin{proof}
+For $R\le k$ put
+\[
+ K=\frac{\binom n{R-1}}{\binom nk}\left(\frac nN\right)^n>0,
+ \qquad
+ \Phi(x,y)=\frac{yF_a(x)+xF_b(-y)}{x+y}.
+\]
+Substitute \eqref{eq:tie-speeds} into
+$D_R'=n[b_{n,R-1}(U)p'-b_{n,R-1}(V)q']$ to obtain the exact identity
+\begin{equation}\label{eq:derivative-ratio}
+ \frac{D_R'}C=K\Phi,\qquad \frac{dD_R}{dA}=\frac K{kd}\Phi.
+\end{equation}
+Let $S=x+y$ and
+$H=[F_a(x)-F_b(-y)]/S$. Then
+\begin{equation}\label{eq:Phi-partials}
+ \Phi_x=\frac yS(F_a'(x)-H),\qquad
+ \Phi_y=\frac xS(H-F_b'(-y)).
+\end{equation}
+Condition \eqref{eq:one-sided-region} is exactly
+$\ell_R(w+a)\ge\ell_R(v+b)$. Theorem~\ref{thm:quadratic} places this
+configuration in the cone of Theorem~\ref{thm:cone}; hence $\Phi_x>0$.
+Theorem~\ref{thm:left} gives $\Phi_y\ge0$.
+Since $x',y'>0$, differentiating \eqref{eq:derivative-ratio} proves
+strict curvature. More explicitly, with
+$Q_j=\tfrac12(j+1)(j+2)$, the quantitative bound is
+\begin{equation}\label{eq:curvature-budget}
+ \frac{d^2D_R}{dA^2}
+ \ge\frac{KQ_j}{(kd)^2C}
+ \frac{x^2y^2(k+x)(d-x)}{(x+y)^3}
+ \left(\frac{d-x}{k+x}\right)^j>0.
+\end{equation}
+Reflection sends $k$ to $n-k$, $R$ to $n+2-R$, and the crossing to
+$N-c_N$, giving the upper-rank assertion.
+\end{proof}
+
+\begin{remark}
+The two cross-support inequalities are a sufficient, stronger route to
+curvature; they have not been identified as necessary conditions. The
+one-sided extension includes some inactive ranks, but it does not assert
+curvature for arbitrary inactive ranks. The matching rank $R=k+1$ is
+excluded and is handled by clipping.
+\end{remark}
+
+\section{The minimum principle and completion of the theorem}\label{sec:global}
+For fixed $n,a,b$ in the ordered range define
+\begin{equation}\label{eq:slack}
+ \mathcal S(p,q)=\ov_N(U,V)-(1-\eta)\ov_n(p,q)
+ =\eta+(1-\eta)d_n(p,q)-d_N(U,V).
+\end{equation}
+
+\begin{lemma}[No local minimum inside a smooth source cell]\label{lem:min-principle}
+At an interior point $0<q<p<1$ with a unique active source rank,
+$\mathcal S$ cannot have a local minimum.
+\end{lemma}
+\begin{proof}
+Let $r$ be the unique source rank and choose any active target rank $R$.
+Near the point, write $E_{n,r}=1-h_{n,r}$ and
+\[
+ \mathcal S_R(p,q)=1-h_{N,R}(U,V)-(1-\eta)E_{n,r}(p,q).
+\]
+Then $\mathcal S_R\ge\mathcal S$, with equality at the point, so a local
+minimum of $\mathcal S$ would be a local minimum of $\mathcal S_R$.
+This remains valid at target-rank switches.
+
+If $r\ge R$, hold $p$ fixed and use the increasing coordinate
+$z=T_{n,r}(q)$. The derivative of $T_{N,R}(V)$ with respect to $z$ is
+\[
+ \frac{b_{n,R-1}(V)}{b_{n-1,r-1}(q)}.
+\]
+Its logarithmic derivative with respect to $q$ equals
+\begin{equation}\label{eq:lower-cell}
+ -\frac{(R-1)b}{q(nq+b)}
+ +\frac{nq-R-(n-R)b}{(1-q)(N-nq-b)}
+ -\frac{r-R}{q(1-q)}<0.
+\end{equation}
+Here $R\le r\le n$ and target activity gives $nq+b<R$.
+Thus $T_{N,R}(V)$ is strictly concave in $z$ near the point. Subtracting
+$(1-\eta)z$ preserves strict concavity and rules out a local minimum.
+
+If $r\le R-1$, hold $q$ fixed and use the decreasing coordinate
+$z=1-T_{n,r}(p)$. The derivative of $1-T_{N,R}(U)$ with respect to $z$
+is $b_{n,R-1}(U)/b_{n-1,r-1}(p)$. Its logarithmic derivative in $p$ is
+\begin{equation}\label{eq:upper-cell}
+ \frac{np-(R-2)a}{p(np+a)}
+ +\frac{(n-R+1)(1-a)}{(1-p)(N-np-a)}
+ +\frac{R-1-r}{p(1-p)}>0.
+\end{equation}
+Indeed $np+a>R-1$ and $a\le1$ imply
+$np-(R-2)a> (R-1)(1-a)\ge0$.
+As $z$ decreases with $p$, the target expression is again strictly
+concave in $z$. This is the required contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}: ordered inequality]
+The slack is continuous on the compact triangle $0\le q\le p\le1$.
+On the diagonal, coordinatewise coupling gives $d_N(U,V)\le\eta$.
+At $q=0$, the product-overlap bound and weighted arithmetic--geometric
+mean inequality give
+\begin{equation}\label{eq:boundary}
+ \ov_N(U,V)\ge(1-U+V)^N
+ =\left(\frac{n(1-p)+(1-\eta)}N\right)^N
+ \ge(1-p)^n(1-\eta).
+\end{equation}
+This is the desired inequality because $\ov_n(p,0)=(1-p)^n$.
+The boundary $p=1$ follows by reflection.
+
+We next settle all interior source ties. Target ties are paid by
+Lemma~\ref{lem:target}, and the matching target rank is paid by
+Lemma~\ref{lem:clip}. On a maximal open interval in the source-tie
+parameter $t$ where an unmatched target rank $R$ is uniquely active,
+Theorem~\ref{thm:curvature} shows that
+\[
+ \mathcal S=\eta+(1-\eta)A-D_R
+\]
+is strictly concave in $A$. At a finite endpoint of the interval, the
+target has an atom tie, so its limiting slack is nonnegative. At
+$t\downarrow0$ use the diagonal bound. At $t\to\infty$, the source
+parameters tend to $(1,0)$ and the source overlap tends to zero, so the
+limiting slack is again nonnegative. Concavity therefore gives
+$\mathcal S\ge0$ on the interval, in fact $\mathcal S>0$ at every
+interior point. Together with the strict statements of the target-tie
+and clipping lemmas, every interior source tie has positive slack.
+
+If a negative value existed anywhere, its global minimum would not be
+on the boundary or on a source tie. It would therefore be an interior
+point with a unique source rank, contradicting
+Lemma~\ref{lem:min-principle}. This proves the ordered inequality.
+For $n=1$ there are no interior source ties, and the same boundary and
+smooth-cell argument already suffices.
+\end{proof}
+
+\begin{proof}[Equality in the ordered inequality]
+Since the slack is now known to be nonnegative, a zero at an interior
+point $0<q<p<1$ would be a local minimum. Smooth source cells are
+excluded by Lemma~\ref{lem:min-principle}; source ties were proved
+strict above. Hence every such interior point has positive slack.
+
+On the diagonal $p=q$, if $\eta>0$ then
+\[
+ d_N(U,V)\le1-(1-\eta/N)^N<\eta
+\]
+because $N\ge2$. Thus equality there is equivalent to $a=b$.
+
+At $q=0$, equality in the last step of \eqref{eq:boundary} requires
+$p=\eta$, apart from the same conclusion in the zero endpoints.
+For $0<p=\eta<1$, equality in the first step additionally requires
+$V=0$ or $U=1$. To see the strict alternative, if $0<V<U<1$ and
+$N\ge2$, a mixed count $1\le i\le N-1$ satisfies
+\[
+ \min\{U^i(1-U)^{N-i},V^i(1-V)^{N-i}\}
+ >V^i(1-U)^{N-i};
+\]
+thus product overlap strictly exceeds $(1-U+V)^N$.
+When $p=\eta<1$, the case $U=1$ is impossible, so $V=0$, hence
+$b=0$ and $a=p$. The cases $p=0$ and $p=1$ give the same stated
+families or the diagonal family. Reflection gives, at $p=1$, exactly
+$a=1$ and $b=q$. Conversely, each listed family is an equality case
+by direct substitution. In the ordered setting, equality is therefore
+exactly
+\[
+ (p=q,\ a=b),\qquad(q=b=0,\ p=a),\qquad(p=a=1,\ q=b).
+\]
+\end{proof}
+
+\begin{proof}[Unordered parameters and sharpness]
+Independently replace $(p,q)$ and $(a,b)$ by their decreasingly ordered
+pairs. Their source total variations and the pooled midpoint are
+unchanged, whereas the pooled absolute gap increases from
+$|n(p-q)+(a-b)|/N$ to $(n|p-q|+|a-b|)/N$.
+At a fixed midpoint, every nonconstant binomial tail difference is
+strictly increasing with the interval length, by
+\eqref{eq:tail-identities}. Thus the ordered inequality implies
+\eqref{eq:main}. If the two nonzero source gaps have opposite signs,
+this comparison is strict. If precisely one gap is zero, the ordered
+equality classification also gives strictness. Otherwise a simultaneous
+exchange of the two hypotheses reduces equality to the ordered list,
+which is exactly the list in Theorem~\ref{thm:main}.
+Finally $p=a=\eta$, $q=b=0$ gives
+$\ov_{n+1}(\eta,0)=(1-\eta)\ov_n(\eta,0)$ for every $\eta\in[0,1]$.
+\end{proof}
+
+\section{Consequences and limitations}\label{sec:consequences}
+\begin{corollary}[Strict arbitrary-offset dilution]\label{cor:dilution}
+For $n\ge1$, an integer $m\ge1$, $p,q\in[0,1]$, and common singleton
+parameters $c_1,\ldots,c_m\in[0,1]$,
+\[
+ d_{n+m}\!\left(\frac{np+\sum_i c_i}{n+m},
+                     \frac{nq+\sum_i c_i}{n+m}\right)\le d_n(p,q).
+\]
+The inequality is strict whenever $p\ne q$.
+\end{corollary}
+\begin{proof}
+Iterate Theorem~\ref{thm:main} with $a=b=c_i$.
+Its equality classification makes each step strict when its running
+source parameters differ.
+\end{proof}
+
+\begin{corollary}[A block with several adjoined singletons]\label{cor:sequential}
+For $a_i,b_i\in[0,1]$,
+\[
+ \ov_{n+m}\!\left(\frac{np+\sum_i a_i}{n+m},
+                       \frac{nq+\sum_i b_i}{n+m}\right)
+ \ge\ov_n(p,q)\prod_{i=1}^m(1-|a_i-b_i|).
+\]
+\end{corollary}
+\begin{proof}
+Apply the unordered singleton theorem successively to the running
+homogeneous block.
+\end{proof}
+
+\begin{corollary}[Fixed-mean binomial separation]
+For fixed $\lambda>\mu\ge0$, the sequence
+\[
+ m\longmapsto d_m(\lambda/m,\mu/m)
+\]
+is strictly decreasing over integers $m\ge\max\{1,\lambda\}$ and
+converges to $\TV(\Pois(\lambda),\Pois(\mu))$.
+\end{corollary}
+\begin{proof}
+Take $c=0$ in the one-step dilution result. The binomial mass functions
+converge pointwise to the corresponding Poisson mass functions. Since
+the limiting masses sum to one, this convergence is in total variation,
+which proves the stated limit.
+\end{proof}
+
+\paragraph{What remains outside the theorem.}
+Taking all $a_i=a$, $b_i=b$ in Corollary~\ref{cor:sequential} yields the
+factor $(1-|a-b|)^m$, not the generally larger exact overlap
+$\ov_m(a,b)$. Thus singleton iteration does not prove the two-block
+inequality \eqref{eq:two-block}. The sharp $8/9$ comparison between
+heterogeneous Bernoulli-product total variation and its homogenized
+binomial total variation is a separate assertion, also not proved here.
+Neither does the present argument establish the stronger active
+adjacent-threshold comparison proposed in the October note. No claim
+is made that the quadratic cone is the largest possible tie-free domain.
+
+\appendix
+\section{Audit record and reproducible diagnostics}\label{sec:audit}
+The consolidated proof was checked against the actual LaTeX source of
+\cite{october}, not only its handoff summary. In particular,
+\eqref{eq:lower-cell} and \eqref{eq:upper-cell}, the target degree drop,
+the clipping identity, and the source-tie derivative ratio were
+re-derived. The source-boundary proof needed here is just
+\eqref{eq:boundary}; the more elaborate endpoint proof for the stronger
+adjacent-threshold conjecture is not a dependency.
+
+The left-support proof has been expanded at the two compressed points:
+Claim~\eqref{eq:claimJ} now has an explicit derivative calculation, and
+its adjacent-rank scalar estimate follows from
+Lemma~\ref{lem:logmean}. The right-support proof retains the independently
+audited anchor argument and adds its explicit integral remainder.
+The inference from cross-support to curvature is stated only as a
+sufficient implication. These repairs remove logical ambiguities in
+the research summaries without relying on numerical evidence.
+
+The companion program \texttt{audit\_singleton.py} uses deterministic
+sampling, exact rational arithmetic where possible, and 90-decimal-digit
+arithmetic for source ties. It records the following executed tests:
+\begin{center}
+\begin{tabular}{@{}p{0.72\textwidth}r@{}}
+\toprule
+Diagnostic & Count\\
+\midrule
+Exact rational logarithmic-mean budgets, with real $d>0$ & 10,000\\
+Exact rational cone, anchor, and quantitative remainder checks & 6,000\\
+Exact rational ordered singleton inequalities and equality cases & 8,000\\
+Exact rational unordered singleton inequalities and equality cases & 4,000\\
+Exact rational common-component reset-reserve checks & 3,000\\
+High-precision harmonic, quadratic, and logarithmic-mean tie checks & 1,500\\
+Two-sided support checks among those ties & 1,453\\
+Included inactive ranks satisfying the one-sided condition & 66\\
+Independent direct-tail curvature and curvature-budget checks & 100\\
+\bottomrule
+\end{tabular}
+\end{center}
+All listed tests passed. The minimum sampled normalized right-support
+slack was approximately $1.19\times10^{-14}$; it is not a universal
+margin. Symbolic checks verified both smooth-cell logarithmic derivative
+identities, the derivative of $X_j$, and the integral decomposition.
+The program also exercises the exact boundary equality families.
+The 100 independent direct-tail differentiation tests checked
+\eqref{eq:tie-speeds}, \eqref{eq:derivative-ratio}, and
+\eqref{eq:curvature-budget}; the largest relative derivative-ratio error
+was approximately $2.55\times10^{-88}$.
+These finite checks are diagnostics, not substitutes for any proof above.
+The machine-readable log accompanies the source.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{kontorovich}
+A. Kontorovich, \emph{TV homogenization inequalities},
+\href{https://arxiv.org/abs/2601.04079v3}{arXiv:2601.04079v3},
+25 February 2026. The inspected version states the sharper
+block-amalgamation and $8/9$ homogenization bounds as conjectures.
+
+\bibitem{october}
+C. D. Long, \emph{Sharpened Kontorovich amalgamation:
+Full arbitrary-offset dilution, target likelihood ties, and a remaining
+curvature inequality}, unpublished working note, 10 October 2026.
+Source: \texttt{kontorovich\_dilution\_and\_ties\_20261010.tex}.
+
+\bibitem{leftnote}
+\emph{Addendum to the 10 October handoff: XS-left is proved;
+XS-right is reduced but open}, unpublished project note,
+10 November 2026. Source:
+\texttt{kontorovich\_handoff\_addendum\_2026-11-10.md}.
+
+\bibitem{rightnote}
+\emph{XS-right from a quadratic activity bound}, unpublished project
+note, 10 November 2026. Source:
+\texttt{xs\_right\_quadratic\_proof\_2026-11-10.md}.
+\end{thebibliography}
+\endgroup
+\end{document}

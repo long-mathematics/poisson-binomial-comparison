@@ -113,3 +113,5 @@ the two-deletion mixture is factored directly into a Bernoulli law, and the
 positive-plus-zero lower-block exclusion first adjoins variables at the original
 parameter and then increases the entire block. These alternatives preserve the
 stated conclusions and allow deterministic background parameters.
+
+[November Kontorovich investigations, singleton pooling proofs and finite pivotality checks](research/kontorovich/). The unrestricted 8/9 conjecture remains open in this work.

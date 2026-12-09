@@ -1,0 +1,39 @@
+{
+  "two_coordinate_certificates": 72,
+  "finite": {
+    "beta": "37/48",
+    "optimum": "23/192",
+    "support": "2",
+    "influences": [
+      "91/128",
+      "91/128",
+      "37/48"
+    ]
+  },
+  "tangent": {
+    "beta": "49/64",
+    "optimum": "27/256",
+    "support": "2",
+    "influences": [
+      "365/512",
+      "365/512",
+      "49/64"
+    ]
+  },
+  "tilted": {
+    "beta": "83/108",
+    "optimum": "409/3240",
+    "support": "2",
+    "influences": [
+      "4571/6480",
+      "4571/6480",
+      "83/108"
+    ]
+  },
+  "subset_example": {
+    "V": "687/4000",
+    "W": "327/2000",
+    "ratio": "218/229"
+  },
+  "status": "All exact assertions passed"
+}
