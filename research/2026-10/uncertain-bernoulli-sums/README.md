@@ -1,0 +1,7 @@
+# Uncertain Bernoulli sums
+
+The October notes address two probability models. A common random environment mixes ordered Bernoulli product laws. For fixed total gap $0\le\Delta\le1$, both the smallest possible maximum tail difference and the smallest total variation equal $\Delta/n$. The proof attains the bound by randomizing the position of one Bernoulli trial. A separate semialgebraic argument gives a power-law stability conclusion under the manuscript’s equality classification and its stated branch regularity assumptions. The exponent and constants are unspecified. [Proofs](random-environments.md)
+
+The sublinear central limit argument assumes Peng independence in its specified direction, centered one-step laws, proportional variance intervals with positive lower endpoint, and suitable third moments. The smooth-test estimate uses a Hessian Lipschitz bound obtained by parabolic approximation. The endpoint constants refer to Song’s October version. Song revised his estimates in November. The smooth and Lipschitz bounds here are archived derivations whose analytic assumptions and passage to the nonsmooth equation still warrant independent review. [October derivation](nonlinear-heat.md) · [Song’s October version](https://arxiv.org/abs/2610.15419v1) · [Revision history](https://arxiv.org/abs/2610.15419)
+
+Run `python3 verify.py` to construct the extremizing mixtures over binary vectors using exact rational arithmetic. The program checks every threshold, total variation, and the endpoint-coefficient comparison on a finite variance grid.
