@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Homogenizing three arbitrary Gaussian sources},pdfauthor={Christopher D. Long}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\lab}{H_{\rm lab}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries Homogenizing three arbitrary Gaussian sources\par}
+\medskip
+{\large Christopher D. Long}\\[4pt]
+Research note $\cdot$ 15 December 2026
+\end{center}
+\begin{abstract}
+For three pairs of univariate Gaussian laws, replacing each product by three draws from the average law increases total variation by a factor of at most $1.0778$. The bound holds even if the sampled indices are revealed. It is strictly smaller than the sharp two-source amplification $(1+\pi/\e)/2$. The proof uses a differential inequality and a finite computer-assisted verification. A phase bound controls the derivative of the attenuation even when the phase winds around the circle.
+\end{abstract}
+
+\section{The comparison}
+Let $P_i,Q_i$ be probability laws on $\RR$ for $1\le i\le n$. Write
+\[
+ D=\TV\left(\bigotimes_i P_i,\bigotimes_i Q_i\right),\qquad
+ H=\TV(\bar P^{\otimes n},\bar Q^{\otimes n}),\qquad
+ \bar P=\frac1n\sum_iP_i,\quad\bar Q=\frac1n\sum_iQ_i ,
+\]
+where $\TV(P,Q)=\sup_A|P(A)-Q(A)|$. In the labelled experiment each draw also reveals its independently chosen uniform index. Its distance $\lab$ dominates $H$ by projection. This is the homogenization problem of Kontorovich \cite{K}.
+
+\begin{theorem}\label{main}
+For $n=3$ and arbitrary univariate normal laws with positive variances,
+\[
+ \boxed{\quad H\le\lab\le 1.0778\,D.\quad}
+\]
+In particular $D/H\ge5000/5389>2\e/(\e+\pi)$ whenever $H>0$.
+\end{theorem}
+
+The sharp two-source result \cite{two} now implies that among lists of length at most three the infimum of $D/H$ is $2\e/(\e+\pi)$. Indeed $H=D$ for one source. Opposite infinitesimal changes of scale at widely separated means give sharpness for two. For three sources we allow all six means and all six positive variances to vary freely. Neither pairing nor a bound on individual contributions is assumed.
+
+The proof below is self-contained for the three-source estimate. It extends the integrated comparison in \cite{many} to complex averages. We do not determine the sharp constant at length three. The unrestricted question for four or more sources remains open.
+
+\newpage
+\section{Attenuation and phase}
+Set $n=3$. For densities $p_i,q_i$ and $t\in\RR$ define
+\[
+ z_i=\int_{\RR}\sqrt{p_iq_i}\exp\!\left(\tfrac{\ii t}{2}\log(p_i/q_i)\right)\dd x,
+ \quad m=\frac{z_1+z_2+z_3}{3},\qquad
+ \dd\nu=\frac{\dd t}{\pi(1+t^2)}.
+\]
+The Cauchy characteristic function $\int\exp(\ii tu)\dd\nu=\e^{-|u|}$ gives the overlap $\int\min(p_i,q_i)\dd x$ on integrating $z_i$. Products multiply transforms. For a labelled draw the transform is $m$, since the labels occupy disjoint components. Thus
+\begin{equation}\label{tv}
+ D=\int(1-\Re(z_1z_2z_3))\dd\nu,\qquad
+ \lab=\int(1-\Re m^3)\dd\nu .
+\end{equation}
+By conjugation we work on $t\ge0$. Write $z_i=\e^{-x_i+\ii\theta_i}$, taking continuous phase from zero. Set $q=t^2/(1+t^2)$ and $X=\sum x_i$, $R=\e^{-X}$.
+
+For one pair let $s=|\log(\sigma/\tau)|$ with standard deviations $\sigma,\tau$, and denote the mean difference by $\Delta$. Omitting the index, put
+\[
+ p=\tfrac14\log(1+(1+t^2)\sinh^2s),\qquad
+ x=p+\frac{\Delta^2(1+t^2)\cosh s}{8\sigma\tau\e^{4p}}.
+\]
+To see this, put $a=(1+\ii t)/2$ and $B=a\tau^2+(1-a)\sigma^2$. Completing the square gives
+\[
+ z=\int p_i^a q_i^{1-a}\dd x=\frac{\sigma^{1-a}\tau^a}{\sqrt B}
+ \exp\!\left(-\frac{a(1-a)\Delta^2}{2B}\right).
+\]
+Taking absolute values and arguments gives the stated $x$ and
+\[
+ |\theta|=\tfrac12(ts-\arctan(t\tanh s))+(x-p)t\tanh s .
+\]
+In particular $0\le p\le x$. Define
+\[
+ r_q(v)=\sqrt{\frac{q(\e^{4v}-1)}{1+(1-q)(\e^{4v}-1)}},\qquad
+ \Phi(x,p,q)=\int_0^p r_q(v)\dd v+(x-p)r_q(p).
+\]
+Then $r_q(p)=t\tanh s$. Differentiating the first phase term in $s$ gives $r_q(p)\partial_s p$, so $|\theta|=\Phi(x,p,q)$. Direct differentiation in $t$ gives
+\begin{equation}\label{velocity}
+ t x'=q L(x,p),\qquad
+ L(x,p)=\tfrac12(1-\e^{-4p})+2(x-p)\e^{-4p}.
+\end{equation}
+Here $t p'=q(1-\e^{-4p})/2$ and $t(x-p)'=2q(x-p)\e^{-4p}$.
+
+\newpage
+\section{The phase constraint and the integral correction}
+\begin{lemma}\label{phase}
+Write $z=\e^{-x+\ii\epsilon\alpha}$ with $\alpha\in[0,\pi]$ and $\epsilon\in\{-1,1\}$. Suppose $x\le x_+$, $q\le q_+$, $\alpha\ge\alpha_-$. Then
+\[
+ \alpha\le \Phi(x_+,x_+,q_+).
+\]
+If $0\le a\le x_+$ and $\Phi(x_+,a,q_+)<\alpha_-$, then $p\ge a$. For any such $a$, or simply $a=0$, we have
+\begin{equation}\label{range}
+ j(x):=\tfrac12(1-\e^{-4x})\le L(x,p)\le L(x,a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The folded angle satisfies $\alpha\le |\theta|$ regardless of winding. The function $\Phi$ increases in $x$ and $q$ and has $p$ derivative $(x-p)r_q'(p)\ge0$ in the interior. This proves both claims about phase. Since $\partial_p L=-8(x-p)\e^{-4p}$, the bounds follow.
+\end{proof}
+This lets us work on a compact angle interval. Once $a$ is fixed, the upper bound in \eqref{range} is affine in $x$. In particular a large angle can preclude a large value of $L$.
+
+Put $u_i=L(x_i,p_i)$, $U=\sum u_i$, $J=\sum j(x_i)$ and $V=2\sum \e^{-4x_i}u_i$. Thus $tX'=qU$, $tJ'=qV$. Set $k=0.0778$, $C=1+k$, $\beta=0.06681540954$ and
+\[
+ W=-\beta(1-R)+w_0(X)+q w_1(X)+qJ w_2(X)+q(1-q)w_3(X).
+\]
+The four functions $w_i$ are cubic Hermite interpolants. The companion file \texttt{params.h} specifies the knots and the four pairs of values and derivatives at each knot as exact decimals. Above $4.5$ use $(0,0.064,0,0)$, agreeing to first order. Define
+\[
+ \cB=k+(1-2q)W+2q(1-q)W_q+q U W_X+q V W_J .
+\]
+Our certificate proves
+\begin{equation}\label{goal}
+ \cB+\Re m^3-C R\cos T\ge0,\qquad T=\sum_i\epsilon_i\alpha_i .
+\end{equation}
+Indeed $\cB-k=(1+t^2)\frac{\mathrm d}{\mathrm dt}[tW/(1+t^2)]$. The bracket vanishes at both endpoints since $W$ is bounded. Thus integrating \eqref{goal} gives $C D-\lab\ge0$ by \eqref{tv}. The signs of the folded angles need not be continuous. Only $X,J,q$ are differentiated.
+
+\newpage
+\section{The ends of the attenuation range}
+\paragraph{Small $X$.}
+For $0\le X\le 2^{-17}$ the first Hermite pieces have zero constant and linear coefficients, quadratic coefficients below $2$ in modulus and cubic coefficients below $10$ in modulus. These checks are in \texttt{setup}. Thus $|w_i|\le3X^2$ and $|w_i'|\le5X$. Since $J,U\le2X$ and $V\le4X$, the total contribution of these four functions to $\cB$ has modulus at most $100X^2$, by direct substitution. The contribution including $k$ from the other terms is
+\[
+ k-\beta(1-R)+q\beta\{2(1-R)-RU\}\ge k-\beta(1-R)
+\]
+since $XR\le1-R$. Here $r_q(v)\le3\sqrt v$ for $0\le v\le X$, so $|\theta_i|\le 2x_i^{3/2}$. Expand $m^3$ as the average over $27$ words. Their mean attenuation is $X$, and every absolute phase is at most $6X^{3/2}$. The inequalities $\e^{-u}\ge1-u$ and $1-\cos v\le v^2/2$ yield $\Re m^3\ge1-X-18X^3$. The left side of \eqref{goal} is at least
+\[
+ (C-\beta)(1-R)-X-100X^2-18X^3\ge0
+\]
+by $1-R\ge X-X^2/2$.
+
+\paragraph{Large $X$.}
+For $X\ge4.5$, using $R\le0.01111$ and $2XR\le9\cdot0.01111$ gives
+\[
+ \cB-CR\cos T\ge k-\beta(1-2q)h+0.064q(3-4q)
+ -0.01111(C+9\beta q)=:A(q),
+\]
+with $h=1$ for $q\le1/2$, $h=0.98889$ otherwise. For $q\le0.006$ we have $A(q)>-0.001$ and $|\theta_i|\le tx_i\le0.078x_i$. If $X\le5$, all angles have modulus at most $0.39$. Hence $\Re m^3\ge R\cos^3(0.39)\cos(1.17)>0.001$. If $X\ge5$, replace $0.01111$ in the last term by $0.00674$ and $9$ by $10$, obtaining a bound above $0.003$. Also $|\Im m|\le0.078/\e$ and $\Re m\ge-\exp(-\pi/0.156)$ since a negative real part requires $x_i\ge\pi/0.156$. Thus $\Re m^3>-0.001$ by minimizing $a^3-3ab^2$ in $a\ge0$ and treating $a<0$ separately.
+
+On the four remaining intervals, concavity on either side of $1/2$ gives the lower bounds below for $A$. The file \texttt{tail.cpp} checks $\Re m^3$ strictly exceeds the negative of each stated bound.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+$q$ & Lower bound for $A$ & Boxes visited\\
+\midrule
+$[0.006,0.04]$ & $0.00089$ & 1,081\\
+$[0.04,0.2]$ & $0.011$ & 1,339\\
+$[0.2,0.45]$ & $0.05$ & 1,723\\
+$[0.45,1]$ & $0.061$ & 18,287\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{The finite verification}
+Sort $x_1\ge x_2\ge x_3$. For the preceding tail check replace each $x_i$ by $\min(x_i,4.5)$. The sum is still at least $4.5$. A box reaching the right endpoint in slot $i$ allows the full angular range and radial factors down to zero in that slot. Otherwise we apply Lemma~\ref{phase} using the right endpoint for $q$.
+
+\paragraph{A direct bound.}
+Given intervals for $x_i$ and $\alpha_i$, enclose $\e^{-x_i}\cos\alpha_i$ and $\e^{-x_i}\sin\alpha_i$ by monotonicity, also allowing the sine maximum at $\pi/2$. For the tail let $[l,r]$ enclose $\Re m$ and let $h$ bound $|\Im m|$ by the sum of absolute imaginary parts divided by three. Then
+\begin{equation}\label{direct}
+ \Re m^3\ge\min\{l^3,f(l),f(r),f(\min(r,\max(l,h)))\},
+ \qquad f(v)=v^3-3vh^2 .
+\end{equation}
+For a negative real part one can discard the imaginary term. On the positive half-line $f$ has its minimum at $h$. The tail verifier bisects until this test suffices or the box is excluded.
+
+\paragraph{The middle range.}
+On $2^{-17}\le X\le4.5$, \texttt{verify.cpp} uses eight intervals. These enclose $X$, $q$, the three $x_i$ and the three $\alpha_i$. The redundant coordinate $X$ is important. It lets us use a narrow interval for the spline argument while retaining $X=\sum_i x_i$ in linear bounds. Initially $x_i\le X_+/i$ and $0\le\alpha_i\le\pi$. Tighten by the order, the sum and Lemma~\ref{phase}. A trial lower bound $a_i$ on $p_i$ from bisection is used only if a separate upper enclosure of $\Phi(x_{i,+},a_i,q_+)$ is below $\alpha_{i,-}$. Otherwise take $a_i=0$. The subscripts $+$ and $-$ denote upper and lower endpoints.
+
+The program splits at spline knots and covers the full $q$ interval by the dyadic subdivisions in \texttt{jobs.txt}. There are four sign choices up to simultaneous conjugation. For each sign choice the direct bound \eqref{direct} now uses a signed interval sum for $\Im m$. A second bound uses linearization as detailed below. If any sign choice fails both tests, bisect a coordinate and verify both children.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$X$ range & Jobs & Boxes visited & Maximum depth\\
+\midrule
+$[2^{-17},0.9]$ & 4 & 880,050 & 50\\
+$[0.9,1.7]$ & 28 & 14,206,092 & 53\\
+$[1.7,2.65]$ & 4 & 479,384 & 41\\
+$[2.65,4.5]$ & 42 & 6,923,594 & 48\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts include internal nodes. Each accepted nonempty middle box has a lower bound above $10^{-8}$. These checks and the endpoint estimates prove \eqref{goal} and hence Theorem~\ref{main}.
+
+\newpage
+\section{How a middle box is checked}
+We detail the estimates to permit independent implementation. Write $E_i=\e^{-4x_i}$. With $X,x_i,u_i$ fixed, $\cB$ is cubic in $q$. Bound it below by the smallest of its four Bernstein coefficients over the box's $q$ interval. At one index let $a,b,c$ be the corresponding coefficients of $q,q^2,q^3$. Equivalently take three numbers consisting of the two endpoints with the upper one repeated as many times as the index $0,1,2,3$. Then $a$ is their mean, $b$ the average of their three pairwise products and $c$ their product. Put
+\[
+ F=(1-2a,3a-4b,3a-4b,3a-9b+6c),\qquad G=(a,b,b,b-c).
+\]
+For $s=(1,1,J,1)$ the coefficient is exactly
+\begin{align*}
+ P+\sum_i d_i u_i,\quad
+ P&=k-\beta(1-2a)(1-R)+\sum_{l=0}^3 F_l w_l s_l,\\
+ d_i&=-\beta a R+\sum_{l=0}^3 G_l w_l' s_l+2b w_2 E_i .
+\end{align*}
+The minimization in $u_i$ is linear, and its two possible endpoints are $j(x_i)$ and $L(x_i,a_i)$. No assumption is made that the minimizing endpoint is the same for different $i$.
+
+\paragraph{First-order enclosures.}
+Use subscript $0$ for midpoints or values there, $\delta$ for departures, and $h_y$ for a variable's half width. Write any expression as its center value plus its linear part plus an error of absolute value at most $e$. For the splines, with cubic coefficient $p_3$ on this piece, take
+\[
+ e(w)=(|w_0''|/2+|p_3|h_X)h_X^2,\quad e(w')=3|p_3|h_X^2,
+ \quad e(R)=\e^{-X_-}h_X^2/2,\quad e(E_i)=8\e^{-4x_{i,-}}h_{x_i}^2.
+\]
+Here the subscript on $w_0''$ denotes evaluation at the midpoint. For $j$ use $e(E_i)/2$ and for $L(x_i,a_i)$ use zero. Products use the following rule. If $\rho_f,\rho_g$ bound the full deviations of $f,g$ from their centers, we may take
+\[
+ e(fg)= |f_0|e(g)+|g_0|e(f)+\rho_f\rho_g
+\]
+Group common factors before taking absolute values.
+
+Choose the lower endpoint for $u_i$ when the computed center of $d_i$ is nonnegative and the upper endpoint otherwise. With $\eta=1$ for the lower choice and $-1$ for the upper, subtract
+\[
+ (\rho_{d_i}-\eta d_{i,0})_+\,\sup_{\rm box}\{L(x_i,a_i)-j(x_i)\}
+\]
+using an upper bound for the supremum. Indeed this covers the maximum loss if $d_i$ changes sign or the center sign is uncertain.
+
+\newpage
+\paragraph{Bookkeeping for the common factor.}
+To see the precise grouping in the program, evaluate $P$ and the common part of $d_i$ first at fixed $J_0$. Write the latter as $D_0(X)$, and put $E(X)=2bw_2(X)$. Then
+\[
+ d_i=D_0(X)+E(X)E_i+bw_2'(X)\delta J.
+\]
+The following four terms together bound $\rho_{d_i}$.
+\[
+ |D_0'+E'E_{i,0}|h_X,\quad e(D_0)+e(E)E_{i,0},\quad
+ \sup|E|\rho_{E_i},\quad b\sup|w_2'|\rho_J ,
+\]
+with derivatives evaluated at $X_0$ and suprema bounded by the first-order enclosures. For the chosen endpoint functions $v_i$ of $u_i$, set $v=\sum_i v_{i,0}$. The exact expansion is
+\begin{align*}
+ P+\sum_i d_i v_i={}&P(X,J_0)+v D_0(X)+E(X)\sum_i v_{i,0}E_i\\
+ &+(F_2w_2+bv w_2')\delta J+\sum_i d_i\delta v_i .
+\end{align*}
+This gives the error terms in \texttt{verify.cpp} directly by the product rule above. The code additionally allows $1.5e(E)$ and replaces $v_{i,0}$ by the larger endpoint in the nonnegative term $e(E)\sum_i v_{i,0}E_{i,0}$.
+
+\paragraph{The complex mean.}
+Let $z_{i,0}$ denote the transform at the box center and set $m_0=\sum_i z_{i,0}/3$. With signed angle change $\delta\theta_i=\epsilon_i\delta\alpha_i$, put $h_i^2=h_{x_i}^2+h_{\alpha_i}^2$ and $r_i^+=\e^{-x_{i,-}}$. Taylor expansion along line segments gives
+\[
+ \rho_m=\tfrac13\sum_i r_i^+ h_i,\qquad
+ \left|\delta m-\tfrac13\sum_i z_{i,0}(-\delta x_i+\ii\delta\theta_i)\right|
+ \le\tfrac16\sum_i r_i^+h_i^2 .
+\]
+Thus in the linearization of $\Re m^3$ use the linear part
+$\Re\sum_i m_0^2 z_{i,0}(-\delta x_i+\ii\delta\theta_i)$ and error
+\[
+ \tfrac12 |m_0|^2\sum_i r_i^+h_i^2+(3|m_0|+\rho_m)\rho_m^2 .
+\]
+
+\paragraph{The product.}
+Let $h_T=\sum h_{\alpha_i}$. One bound replaces $\cos T$ by its maximum on $T_0\pm h_T$ before linearizing $-CR\cos T$ in $X$. The other uses the full linear part $C R_0(\cos T_0\,\delta X+\sin T_0\,\delta T)$ and subtracts
+\[
+ C\left[e(R)+\tfrac12 R_0(-\min\cos T)_+h_T^2+
+ \e^{-X_-}h_X\min(2,h_T)\right] .
+\]
+This follows from the second derivative of $-\cos T$ and the product rule. The verifier takes the better lower bound.
+
+\newpage
+\section{Linear constraints and arithmetic}
+\paragraph{Keeping the sum constraint.}
+After adding the linear parts, the attenuation terms have the form $B\delta X+\sum_i b_i\delta x_i$. For any $d$ this is at least
+\[
+ d\left(X_0-\sum_i x_{i,0}\right)-|B+d|h_X-\sum_i|b_i-d|h_{x_i}
+\]
+since $X=\sum_i x_i$. We maximize this expression over $-B,b_1,b_2,b_3$. The angle terms are bounded separately by absolute values of their coefficients times the half widths. The procedure applies to each Bernstein index. Taking the minimum over indices is valid since their basis functions are nonnegative and sum to one.
+
+\paragraph{Arithmetic.}
+The header \texttt{rigor.h} uses binary64 balls under round-to-nearest with no contraction, no fast math and correctly rounded square root. A ball has center $c$ and absolute radius $r$. Addition and subtraction add radii. Multiplication uses $|c_1|r_2+r_1(|c_2|+r_2)$. Reciprocation for $c>2r$ uses radius $2r/c^2$. For a nonnegative argument with $c>r$ the square root uses radius $r/\sqrt c$, otherwise it is enclosed from zero. After each formula we add $2\cdot10^{-15}(|c|+r+10^{-25})$ to the computed radius. This covers rounding since the unit roundoff is $2^{-53}$, the nonnegative radius calculations have fewer than ten successive operations and the center requires one operation. Decimal data and rounded reciprocals of small integers are enclosed with the same padding. Endpoint extraction uses $2\cdot10^{-15}(1+|c|+r)$. Minima, maxima and absolute values are Lipschitz in the maximum norm. The verifiers use only outward bounds in acceptance tests.
+
+For $\exp(y)-1$ reduce by $64$ and check the reduced argument has modulus at most $0.29$. Use degree $16$ with remainder below $10^{-20}$ and six doublings $u\mapsto u(2+u)$. For sine and cosine on $[-3.142,3.142]$ use degrees $35$ and $34$ with error below $10^{-22}$. Cosine extrema use distance to $2\pi\mathbb Z$. In the direct test the tiny overhang beyond $\pi$ is covered by $10^{-14}$ at the cosine endpoints.
+
+With $c=\sqrt{1-q}$ and $v=\sqrt{\e^{4p}-1}$ the integral in $\Phi$ is
+\[
+ \tfrac12\big(\sqrt q\,\operatorname{arsinh}(cv)/c-\arctan r_q(p)\big)
+\]
+by differentiation, with the continuous interpretation at $c=0$. Six hyperbolic half-angle steps starting at $w=v$ replace $w$ by $w/\sqrt{2(1+\sqrt{1+c^2 w^2})}$. At the end, with $z=w/\sqrt{1+c^2w^2}$, the quotient is $64\operatorname{arctanh}(cz)/c$. Three circular half-angle steps reduce the arctangent argument. Both series, after factoring out the linear argument, are evaluated through degree $12$ in the squared argument, checked to be at most $0.041$. The tail is at most $0.041^{13}/(27(1-0.041))<10^{-17}$.
+
+\newpage
+\section{Reproduction and scope}
+The source package contains the note, the exact spline data, the two C++17 programs, their common arithmetic header, and the subdivision list. Run \texttt{python3 check.py -j 8} in the extracted directory to compile the verifiers and run all checks with eight workers. Omit \texttt{-j 8} for serial execution. The driver checks that each spline interval is paired with a complete subdivision of $[0,1]$ in $q$. The reference transcript is \texttt{checks.txt}.
+
+The spline coefficients were found by numerical linear optimization with successive searches for violated inequalities. The search is not used in verification. Inside \texttt{lower\_p} ordinary library functions propose a parameter bound, which the enclosed phase calculation then checks. The branching scores only select the coordinate of the next bisection. Neither the proposals nor the branching scores are used as evidence for an inequality.
+
+\paragraph{Why three sources can be treated without symmetry.}
+For paired experiments the average transform is real and the total phase vanishes. For general triples neither feature holds. In particular a lower bound on $\Re m$ by itself does not control $\Re m^3$. Folding the individual phases retains the full complex average while permitting one-sided bounds on all three derivatives. The extra statistic $J$ lets the integrated correction distinguish one dominant attenuation from several comparable ones with the same sum. The dependence of each Bernstein coefficient on the three velocities remains affine.
+
+Lemma~\ref{phase} and the derivative formula for $J$ hold at every source count. The finite proof here is specific to three, including the cubic mean, the four sign choices and the dimension of the verified domain. For $n\ge4$ the same strategy would require bounds for $\Re m^n$ together with the total phase and a new verification over the corresponding domain.
+
+\paragraph{Status.}
+This is a computer-assisted proof in a research draft. It has not been independently reviewed or formally verified. OpenAI's ChatGPT and Codex assisted with discovery, code, checking and writing.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{K} A. Kontorovich, \href{https://arxiv.org/abs/2604.03882v1}{\emph{A homogenization principle for total variation}}, arXiv:2604.03882v1 (2026).
+\bibitem{two} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/blob/3b1ba138a808a64f6ae94935bb4839309f08d82c/research/homogenization/gaussian/gaussian-two-source.pdf}{\emph{The sharp constant for homogenizing two Gaussian sources}}, research draft, 15 December 2026.
+\bibitem{many} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/blob/dcbdc48e46e267ede91cebf2f7a73104f5a1e3b8/research/homogenization/gaussian/many/gaussian-many.pdf}{\emph{Gaussian homogenization with many sources}}, research note, 15 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,403 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The sharp Gaussian homogenization constant},pdfauthor={Christopher D. Long}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\lab}{H_{\rm lab}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries The sharp Gaussian homogenization constant\par}
+\medskip
+{\large Christopher D. Long}\\[4pt]
+Research draft $\cdot$ 15 December 2026
+\end{center}
+\begin{abstract}
+For products of univariate Gaussian laws, homogenization increases total variation by at most $(\e+\pi)/(2\e)$. Two sources approach this factor. For three or more sources the smaller factor $1.0778$ suffices, even with the resampled labels revealed. We prove the new case of four or more sources by a computer-assisted inequality in a fixed number of variables. One calculation covers every $n\ge16$. The estimate for $n\ge5$ also holds for Gaussian laws in arbitrary finite dimension.
+\end{abstract}
+
+\section{The comparison}
+Given pairs $(P_i,Q_i)$, $1\le i\le n$, put $\bar P=n^{-1}\sum_iP_i$ and define $\bar Q$ similarly. Write $\TV(P,Q)=\sup_A|P(A)-Q(A)|$ and
+\[
+ D=\TV\left(\bigotimes_iP_i,\bigotimes_iQ_i\right),\qquad
+ H=\TV(\bar P^{\otimes n},\bar Q^{\otimes n}).
+\]
+In the labelled experiment each of the $n$ draws reveals its independently chosen uniform index. Its total variation distance $\lab$ dominates $H$ by projection. We study the comparison introduced by Kontorovich \cite{K}.
+
+\begin{theorem}\label{all}
+Over all finite lists of univariate Gaussian pairs with $H>0$,
+\[
+ \boxed{\displaystyle \inf\frac{D}{H}=\frac{2\e}{\e+\pi}=0.9277611105\ldots .}
+\]
+The same infimum holds for $D/\lab$ when $\lab>0$. Neither infimum is attained. Every list with $n\ge3$ satisfies $\lab\le1.0778D$. For $n\ge5$ this last bound holds on every $\RR^d$, with arbitrary means and covariance matrices.
+\end{theorem}
+
+For one source all distances agree. The two-source comparison is analytic \cite{two}. The three-source case has a separate certificate \cite{three}. This paper proves the estimate for $n\ge4$. Both earlier proofs accompany the source package. We do not claim that $1.0778$ is best for any fixed length.
+
+The main obstacle is that phases can cancel in the product while reinforcing one another in the average. We keep track of both effects and use linear inequalities for a single source to control their sums. The number of variables in those inequalities is independent of $n$.
+
+\newpage
+\section{The two-source limit and the transform}
+For a pair $(P,Q)$ put $F=\TV(P^{\otimes2},Q^{\otimes2})$ and $G=\TV(P\otimes Q,Q\otimes P)$. The two-source proof \cite{two} gives $F\le(\pi/\e)G$ for normal laws on the line and $G_1+G_2\le2D$ for any two pairs. Thus
+\[
+ \lab=(F_1+2D+F_2)/4\le (1+\pi/\e)D/2 .
+\]
+For sharpness take $P=N(0,1)$, $Q=N(0,\e^{2s})$ with the variance in the second slot, and translate the reversed pair $(Q,P)$ by $M$ for the second source. Then $D=G$, $\lab=(F+G)/2$, and $H\to\lab$ as $M\to\infty$ because a cut at $M/2$ recovers the labels with vanishing error. At $s=0$ the log-scale score is $x^2-1$. For independent standard normals $Z,W$, differentiation in $L^1$ gives
+\[
+ F'(0+)=\tfrac12\mathbb E|Z^2+W^2-2|=2/\e,\quad
+ G'(0+)=\tfrac12\mathbb E|Z^2-W^2|=2/\pi .
+\]
+Indeed the squared radius is exponential of mean two, and $Z+W,Z-W$ are independent of variance two. Sending $s\downarrow0$ after $M\to\infty$ gives the stated infimum since $1.0778<(1+\pi/\e)/2$.
+
+\paragraph{Overlap.}
+Assume first that the covariances are positive definite. For the densities define
+\[
+ z_i(t)=\int\sqrt{p_iq_i}\exp\left(\tfrac{\ii t}2\log(p_i/q_i)\right)\dd x,
+ \qquad m=\tfrac1n\sum_i z_i,\qquad
+ \dd\nu(t)=\frac{\dd t}{\pi(1+t^2)} .
+\]
+By the Cauchy characteristic function, integrating $z_i$ against $\nu$ gives $\int\min(p_i,q_i)$. Independence multiplies transforms. Revealing the index gives the transform $m$ since the labels occupy disjoint components. Hence
+\begin{equation}\label{tv}
+ D=\int(1-\Re\textstyle\prod_i z_i)\dd\nu,\qquad
+ \lab=\int(1-\Re m^n)\dd\nu .
+\end{equation}
+This is a Fourier form of the overlap representation in \cite{K}. By conjugation we may restrict attention to $t\ge0$.
+
+Write $z_i=\exp(-x_i+\ii\theta_i)$, with phase continuous from zero. Set
+\[
+ q=\frac{t^2}{1+t^2},\quad X=\sum_i x_i,\quad R=\e^{-X}.
+\]
+The next step describes the possible phases and the rates of change of $x_i$.
+
+\newpage
+\section{What one Gaussian source can contribute}
+For one pair let $s=|\log(\sigma/\tau)|$ with standard deviations $\sigma,\tau$, and denote the mean difference by $\Delta$. Omitting the index, put
+\[
+ p=\tfrac14\log(1+(1+t^2)\sinh^2s),\qquad
+ x=p+\frac{\Delta^2(1+t^2)\cosh s}{8\sigma\tau\e^{4p}}.
+\]
+To see this, put $a=(1+\ii t)/2$ and $B=a\tau^2+(1-a)\sigma^2$. Completing the square gives
+\[
+ z=\int p_i^a q_i^{1-a}\dd x=\frac{\sigma^{1-a}\tau^a}{\sqrt B}
+ \exp\!\left(-\frac{a(1-a)\Delta^2}{2B}\right).
+\]
+Taking absolute values and arguments gives the stated $x$ and
+\[
+ |\theta|=\tfrac12(ts-\arctan(t\tanh s))+(x-p)t\tanh s .
+\]
+In particular $0\le p\le x$. Define
+\[
+ r_q(v)=\sqrt{\frac{q(\e^{4v}-1)}{1+(1-q)(\e^{4v}-1)}},\qquad
+ \Phi(x,p,q)=\int_0^p r_q(v)\dd v+(x-p)r_q(p).
+\]
+Then $r_q(p)=t\tanh s$. Differentiating the first phase term in $s$ gives $r_q(p)\partial_s p$, so $|\theta|=\Phi(x,p,q)$. Direct differentiation in $t$ gives
+\begin{equation}\label{velocity}
+ t x'=q L(x,p),\qquad
+ L(x,p)=\tfrac12(1-\e^{-4p})+2(x-p)\e^{-4p}.
+\end{equation}
+Here $t p'=q(1-\e^{-4p})/2$ and $t(x-p)'=2q(x-p)\e^{-4p}$.
+
+\paragraph{Folding the phase.}
+Write $\theta_i\equiv t_i\pmod {2\pi}$ with $|t_i|\le\pi$. Put $G_q(x)=\Phi(x,x,q)$ and $j(x)=(1-\e^{-4x})/2$. Since $\partial_p\Phi=(x-p)r'_q(p)\ge0$ and $\partial_p L=-8(x-p)\e^{-4p}$, each source satisfies
+\begin{equation}\label{region}
+ |t_i|\le G_q(x_i),\qquad j(x_i)\le u_i\le2x_i,\qquad t x_i'=q u_i .
+\end{equation}
+For scalar laws we also use $|t_i|\le\Phi(x_i,p_i^*,q)$ with $u_i=L(x_i,p_i^*)$, where $p_i^*$ denotes the variance term $p$ above. These facts hold through any number of windings.
+
+\paragraph{Vector laws.}
+Within each pair, whitening one covariance and orthogonally diagonalizing the other makes both laws products. The transform is invariant under this common coordinate change. Add the coordinate attenuations, continuous phases and velocities. Since $G_q$ is convex and $j$ concave, both vanishing at zero, the first is superadditive and the second subadditive. This proves \eqref{region} for the entire vector. Only the case $n=4$ below requires the additional scalar constraint.
+
+\newpage
+\section{An integral correction}
+Let
+\[
+ A=\sum_i(1-\Re z_i),\quad B=\sum_i\Im z_i,\quad
+ T=\sum_i t_i,\quad U=\sum_i u_i,\quad
+ f_n(A,B)=\Re\left(1+\frac{-A+\ii B}{n}\right)^n .
+\]
+Thus $\Re m^n=f_n(A,B)$ and $\Re\prod_i z_i=R\cos T$. We may conjugate all the transforms to make $B\ge0$. Put $k=0.0778$ and $C=1+k$. For a bounded $C^1$ function $W(X,q)$ define
+\[
+ P=k+(1-2q)W+2q(1-q)W_q,\qquad d=q W_X .
+\]
+The inequality verified in this paper is
+\begin{equation}\label{target}
+ \boxed{P+dU+f_n(A,B)-CR\cos T\ge0.}
+\end{equation}
+Indeed $tX'=qU$ and $tq'=2q(1-q)$ give
+\[
+ P+dU-k=(1+t^2)\frac{\mathrm d}{\mathrm dt}
+ \left[\frac{tW(X(t),q(t))}{1+t^2}\right].
+\]
+The bracket vanishes at both ends. Integrating \eqref{target} using \eqref{tv} now gives $CD-\lab\ge0$. No folded angle is differentiated.
+
+Following \cite{many}, take
+\[
+ W=-\beta(1-R)+w_0(X)+q w_1(X)+q(1-q)w_3(X).
+\]
+The $w$ are cubic Hermite interpolants on $[0,4.5]$, extended by $(0,v,0)$ with zero derivatives beyond $4.5$. The companion files give exact decimal values and derivatives, in columns indexed by $0,1,2,3$ with column $2$ unused.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $\beta$ & $v$ & Data file\\
+\midrule
+4 & .064 & .041 & \texttt{params4.h}\\
+5 & .064 & .0413 & \texttt{params5.h}\\
+6,7 & .064 & .037 & \texttt{params6.h}\\
+8 through 15 & .055 & .037 & \texttt{params8.h}\\
+16 and above & .054 & .040 & \texttt{params0.h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficients arose from numerical linear optimization and searches for violations, followed by adjustments near the last knots. The proof uses only their final values. We first explain the middle range $1/16\le X\le4.5$.
+
+\newpage
+\section{Separating the sources}
+Fix $X,q$ for the moment. Enclose $(A,B)$ in a rectangle $E$ and $T$ in an interval $I$. For any three real slopes $a,b,c$ use
+\[
+ f_n(A,B)-CR\cos T\ \ge\
+ \min_E(f_n-aA-bB)+\min_I(-CR\cos T-cT)
+ +aA+bB+cT .
+\]
+The first minimum concerns two real variables. The second concerns one. All the remaining source dependence is additive. For a single source put
+\[
+ y=a(1-\e^{-x}\cos t_i)+b\e^{-x}\sin t_i+c t_i+d u_i .
+\]
+For a common slope $\lambda$, suppose $y\ge\lambda x+\gamma$ on a region containing every source. Then $\sum_i y_i\ge\lambda X+n\gamma$. If $\gamma=0$ the bound works at every length.
+
+\paragraph{One exceptional source.}
+For a threshold $\rho\le1/2$, either all $x_i\le\rho X$ or a largest source has attenuation $H_*\ge\rho X$. In the latter case distinguish its sign and confine $H_*$ to a subinterval $[l,h]$. Every other attenuation is at most
+\[
+ \min(h,X-l,X/2).
+\]
+The last inequality holds since two entries cannot exceed half the sum. Let $r=1$ when a source is distinguished and $r=0$ otherwise. If the distinguished source has intercept $\gamma_*$ and ordinary sources have intercept $\gamma$, we obtain the lower bound
+\begin{equation}\label{dual}
+ P+\min_E(f_n-aA-bB)+\min_I(-CR\cos T-cT)
+ +\lambda X+(n-r)\gamma+r\gamma_* .
+\end{equation}
+For $n\ge16$ take $\gamma=0$ by minimizing $y/x$ on ordinary sources with $x>0$. The origin contributes zero. At finite counts the program proposes $\lambda$ from lower convex hulls of planar points $(x,y)$. It then checks both intercepts directly. The hull computation and the choice of slopes need no accuracy guarantee.
+
+The certificate takes $\rho=11/32$ for $4\le n\le7$ on spline segments numbered $7$ through $15$ starting at zero. Elsewhere it uses $1/2$. The case distinction covers every list even when several entries tie. The slopes may vary between rectangles, intervals and subdivisions. This freedom is what permits a finite verification with no enumeration of the $n$ phases.
+
+\newpage
+\section{The harmonic minimum}
+For fixed $n$, $f_n-aA-bB$ is harmonic. Its minimum on $E$ is on the boundary. The grid has spacing $\delta=1/32$ in both coordinates. Along each edge evaluate its nodes and subtract $\delta^2/8$ times a bound for the absolute second derivative. This interpolation rule follows by comparison with the quadratic of constant second derivative and zero endpoint values. For finite $n$ a sufficient bound is
+\[
+ \max_E\left|1+(-A+\ii B)/n\right|^{n-2},
+\]
+found at a corner. Rectangles are contained in $[0,8]\times[0,5]$.
+
+\paragraph{Every $n\ge16$ at once.}
+Set $w=A-\ii B$, $s=1/n$ and $F_s=\exp(g(s))$, where
+\[
+ g(s)=\log(1-sw)/s=-w\int_0^1\frac{\dd t}{1-swt}.
+\]
+Use the continuous value at zero. For $0\le s\le1/16$ the logarithm is analytic in $w$ throughout the rectangle. Put $\mu=1-A/16$ and $M=\exp(-A+|w|^2/32)$. The inequality $\log(1+y)\le y$ gives $|F_s|\le M$. Differentiation under the integral gives
+\[
+ |g'|\le |w|^2/(2\mu^2),\qquad
+ |g''|\le 2|w|^3/(3\mu^3),\qquad
+ |\partial_s^2F_s|\le M\left(\frac{|w|^4}{4\mu^4}+
+                                      \frac{2|w|^3}{3\mu^3}\right).
+\]
+At each grid node use the minimum over $s=0$ and the reciprocals of
+\[
+ 128,\ 64,\ 48,\ 40,\ 32,\ 28,\ 24,\ 22,\ 20,\ 18,\ 17,\ 16 .
+\]
+The maximum gap is $1/128$. Subtract the last derivative bound divided by $8\cdot128^2$. This gives a lower bound for the entire continuum. For spatial interpolation the second derivative is bounded by $M/\mu^2$. The program maximizes $M$ using the smallest $A$ and largest $|B|$ and minimizes $\mu$ using the largest $A$.
+
+Thus a single table supplies the first minimum in \eqref{dual} for the unbounded range of counts. Harmonicity is applied at each fixed $s$ before taking the uniform lower bound. For the second minimum in \eqref{dual} the same interpolation rule uses a mesh of width at most $1/24$ and second derivative bound $CR$.
+
+\newpage
+\section{A finite enclosure for each source}
+Fix a $q$ interval with upper endpoint $q_+$. Write $\alpha=|t_i|$ and $z=\e^{-x+\ii\alpha}$. The desired region lies under $\alpha=\min(\pi,G_{q_+}(x))$. We describe how \texttt{grid.h} encloses it by a finite set of points with errors. Either sign of the imaginary part may be used.
+
+Choose radial knots $x_i$ covering the specified attenuation interval, with heights $h_i$ enclosing the phase from above. Until the first crossing of $\pi$, use upper bounds on $G_{q_+}$. At a crossing keep the upper bound even if it slightly exceeds $\pi$. After the crossing take heights at least $\pi$. Convexity of $G_{q_+}$ shows that the broken line is an upper bound, including the crossing segment. If the first height is already at least $\pi$, a constant bound suffices.
+
+Over $[l,h]$ with endpoint heights $d,e$, write $\alpha$ as a fraction $\xi\in[0,1]$ of the linearly interpolated height. First interpolate between $(l,\xi d)$ and $(h,\xi e)$. The absolute error for the complex transform is bounded by
+\[
+ \frac{\e^{-l}}8\big((h-l)^2+(e-d)^2\big)
+\]
+by the second derivative along the segment. Allocate this error proportionally to $x$ by dividing the bound by $l$ and multiplying by the radial coordinate at each vertex. For $l=0$, use the interpolation factor $\tau(1-\tau)/2\le x/(2h)$ with $\tau=x/h$, giving the error per unit $x$ of $(h^2+e^2)/(2h)$. Take the larger allowance from adjacent segments. The origin is exact.
+
+At the knot $x_i$ interpolate the angle on an equally spaced mesh from $0$ to $h_i$ with $K_i$ intervals. Add $\e^{-x_i}(h_i/K_i)^2/8$ to the error at each vertex. This gives convex weights reproducing $x,\alpha$ and enclosing $z$ by the weighted sum of the vertex disks. Consequently if the disk radius is $\epsilon$, subtract $\sqrt{a^2+b^2}\epsilon$ in the check of $y$. No angular error is needed for the linear term $c t_i$.
+
+The lower velocity bound is interpolated from $j(x_i)$ by concavity. The upper bound $2x_i$ interpolates exactly. The following refinement tightens the latter when the phase is large.
+
+\newpage
+\section{Using the phase to bound the velocity}
+At angular vertex $j$ of knot $i$, let $l_i,r_i$ be the neighboring radial knots, including the knot itself at a missing end. A point using the vertex with positive weight must have
+\[
+ x\le r_i,\qquad \alpha\ge
+ \frac{(j-1)_+}{K_i}\min(h_{i-1},h_i,h_{i+1})
+\]
+with missing heights omitted. This follows by first recovering $\xi$ from the angular interpolation. The code may weaken the lower bound to zero.
+
+At a vertex choose $p_{ij}\in[0,l_i]$ with $\Phi(r_i,p_{ij},q_+)$ strictly below this angular lower bound, or take zero. The test uses an upper enclosure of $\Phi$. Monotonicity in all three arguments gives $p_{ij}\le p^*$ for any actual scalar source using the vertex. Assign the upper velocity $L(x_i,p_{ij})$ there.
+
+\begin{lemma}
+The weighted sum of the assigned upper velocities bounds the true velocity from above.
+\end{lemma}
+\begin{proof}
+On one radial segment let $p_0$ be the largest of the $p_{ij}$ used with positive weight, assigning zero at the origin. All of them are at most the left endpoint by construction. Hence at each vertex $L(x_i,p_{ij})\ge L(x_i,p_0)$. For fixed $p_0$ the latter is affine in $x_i$. Interpolation gives $L(x,p_0)\ge L(x,p^*)$, as required.
+\end{proof}
+For $d\ge0$ one uses the lower velocity and for $d<0$ the upper. Only the case $n=4$ uses the refinement.
+
+\paragraph{Initial aggregate bounds.}
+The inequality $1-\Re z_i\ge1-\e^{-x_i}$ gives $A\ge1-R$. For upper bounds on $A,B,|T|$ multiply the upper endpoint of $X$ by the largest vertex ratios
+\[
+ (1-\Re z_i+\epsilon)/x_i,\quad
+ (|\Im z_i|+\epsilon)/x_i,\quad \alpha_i/x_i
+\]
+away from the origin in either region. Round the first two aggregate intervals outward to the spatial grid. Some rectangles are also excluded by the global bounds proved in Section~11.
+
+\newpage
+\section{Interpolation in the two remaining variables}
+On a $q$ interval the feasible regions above use only its upper endpoint. With $X,U$ fixed, $P+dU$ is cubic in $q$. It suffices to check the four Bernstein coefficients of \eqref{target}. For coefficient $i$ form the triple consisting of $i$ upper endpoints and $3-i$ lower endpoints. Let $a_1,a_2,a_3$ be the mean, the average of the three pairwise products, and the product. These are the Bernstein coefficients of $q,q^2,q^3$. With $w=(w_0,w_1,w_3)$, replace $P,d$ by
+\begin{align*}
+ P_i&=k-\beta(1-2a_1)(1-R)+F\cdot w,\\
+ d_i&=-\beta a_1R+G\cdot w',\\
+ F&=(1-2a_1,3a_1-4a_2,3a_1-9a_2+6a_3),\\
+ G&=(a_1,a_2,a_2-a_3).
+\end{align*}
+The constant terms in $q$ are unchanged. Each coefficient may have its own separating slopes.
+
+Take $X\in[L,H']$ in a single spline piece, with $\Delta=H'-L$. Interpolate $P_i+d_iU-CR\cos T$ linearly between the endpoints, holding $U,T$ fixed. Subtract
+\[
+ \frac{\Delta^2}{8}
+ \left(\sup|P_i''|+2H'\sup|d_i''|+C\e^{-L}\right).
+\]
+The code bounds each derivative term by term, using endpoint maxima for the absolute values of affine second derivatives of cubics.
+
+For a fixed triple $a,b,c$, let the two bounds \eqref{dual} at the endpoints be $b_L,b_H$ with attenuation slopes $\lambda_L,\lambda_H$. In applying these bounds the true sum of the individual attenuations is still $X$. Thus before the interpolation error the lower bound is
+\[
+ (1-\tau)b_L+\tau b_H+\tau(1-\tau)\Delta(\lambda_L-\lambda_H),
+ \qquad \tau=(X-L)/\Delta .
+\]
+It suffices to take the smaller endpoint bound and subtract $\Delta(\lambda_H-\lambda_L)_+/4$. For the infinite range the verifier subtracts $\Delta|\lambda_H-\lambda_L|/4$. This accounts for the dependence of the supporting line on the interpolation endpoint.
+
+\newpage
+\section{Small total attenuation}
+Suppose $0<X\le1/16$. Since $(\e^{4v}-1)/v$ is increasing, for $0\le x\le X$ we have
+\[
+ G_q(x)\le\tfrac23\sqrt{16(\e^{1/4}-1)q}\ x^{3/2},
+ \qquad G_q(x)^2\le2.04\,q x^3 .
+\]
+In particular $T^2\le2.04 X^3$. Let $Y,S$ be the total attenuation and signed phase of a word of $n$ independently selected uniform indices. Then $\mathbb E Y=X$, $\mathbb E S=T$ and
+\[
+ \mathbb E S^2=T^2+\sum_i t_i^2-T^2/n.
+\]
+Jensen's inequality and $1-\cos S\le S^2/2$ give
+\[
+ f_n=\mathbb E(\e^{-Y}\cos S)\ge R-T^2/2-1.02qX^3 .
+\]
+Also $CR(1-\cos T)\ge T^2/2$, since $C\e^{-1/16}(1-2.04/(12\cdot16^3))>1$.
+
+The part of $P+dU$ from $k$ and the exponential term in $W$ is
+\[
+ k-\beta(1-R)+q\beta\{2(1-R)-RU\}\ge k-\beta(1-R)
+\]
+by $U\le2X$ and $XR\le1-R$. Thus after division by $X$ a lower bound for \eqref{target} is
+\[
+ (k-\beta)(1-X/2)-1.02qX^2+
+ F\cdot(w/X)+(U/X)G\cdot w' ,
+\]
+where $F,G$ are as above with $a_i=q^i$. Here $2-4X\le U/X\le2$ by \eqref{region} and $j(x)\ge2x-4x^2$. Each first spline piece has zero value and derivative at the origin, so $w/X$ is polynomial. The program \texttt{small.cpp} checks both endpoint choices of $U/X$ on $128$ equal intervals in each of $X,q$ by ball arithmetic. All five sets of coefficients give a lower bound exceeding $0.0013$. At $X=0$ there is equality in \eqref{target}.
+
+\newpage
+\section{Large total attenuation and global bounds}
+For $X\ge4.5$ we have $R\le0.01111$ and $2XR\le9\cdot0.01111$. Thus $P+dU-CR\cos T$ is at least
+\[
+ L(q)=k-\beta(1-2q)h+vq(3-4q)-0.01111(C+9\beta q),
+\]
+where $h=1$ up to $1/2$ and $h=0.98889$ thereafter. Use $32$ equal subintervals in $q$ and let $L_*$ be the smaller endpoint value on each. Concavity on each interval gives $L\ge L_*>0.0018$.
+
+For each such interval \texttt{ends.cpp} uses the one-source enclosure of Section~7 on $0\le x\le3$ to obtain bounds valid at every attenuation,
+\[
+ \Re z\ge r_0>-.37,\quad |\Im z|\le b_0<.481,\quad
+ |\Im z|\le\lambda(1-\Re z),\quad |\Im z|-.4\Re z\le.49 .
+\]
+For the ratio bound divide the upper imaginary magnitude by the lower real deficit at each nonzero vertex. For $x\ge3$ the disk of radius $\e^{-3}$ suffices, since the program allows at least $.05$ in both coordinates and $\lambda\ge.055$. The largest $\lambda$ used is less than $.731$. All these half-plane bounds pass to $m$. They also justify the extra exclusions in the middle range.
+
+\paragraph{Four through fifteen.}
+At least one $x_i\ge4.5/n$. Hence, writing $m=r+\ii y$ with $y\ge0$,
+\[
+ y+\lambda r\le\min\left(\lambda,
+ \frac{(n-1)\lambda+\e^{-4.5/n}\sqrt{1+\lambda^2}}{n}\right).
+\]
+Starting with $[r_0,1]\times[0,b_0]$, discard boxes excluded by this inequality or $y-.4r\le.49$. On each remaining box let $m_0$ be the center, $h_0$ the half diagonal and $M_0$ the largest modulus. Subdivide until
+\[
+ \Re m_0^n-nh_0 M_0^{n-1}>-L_* .
+\]
+This test follows by integration along line segments. The reference run visited $12{,}444$ boxes.
+
+\newpage
+\paragraph{Sixteen or more.}
+If $|m|\le.65$ then $|m|^n<.0018$. Otherwise the preceding coordinate bounds force $r>0$. Write $m=\rho\e^{\ii\theta}$, $0\le\theta<.84$, using $\sin\theta\le.481/.65$. Put $\phi=\arctan\lambda$. Then $\theta+\phi<\pi/2$ and
+\[
+ \rho\le\frac{\sin\phi}{\sin(\phi+\theta)} .
+\]
+If $\cos(n\theta)<0$, take $u=\min(n\theta,\pi)$. By concavity and monotonicity of $\log\sin$ on $(0,\pi/2]$,
+\[
+ n\log\frac{\sin(\phi+\theta)}{\sin\phi}
+ \ge16\log\frac{\sin(\phi+u/16)}{\sin\phi}.
+\]
+Indeed first decrease $\theta$ to $u/n$, then compare the secant slopes. Consequently
+\[
+ -\Re m^n\le
+ \frac{-\cos u}{\big(\cos(u/16)+\sin(u/16)/\lambda\big)^{16}} .
+\]
+The denominator is increasing on $[\pi/2,\pi]$. On the intervals $[j/32,(j+1)/32]$ for $50\le j\le100$, intersected with this range, use the left endpoint for the denominator and the right endpoint for the numerator, replacing the final numerator by one. The verifier checks that every upper bound is below $L_*$. This completes the large-$X$ estimate.
+
+\paragraph{Completion and singular laws.}
+The middle verification described above and the two endpoint estimates prove \eqref{target}. Integration proves the comparison for positive definite Gaussian laws. For arbitrary covariances add independent $N(0,\epsilon I)$ noise to each observation. The three distances converge to their original values as $\epsilon\downarrow0$. Indeed convolution contracts TV, and the reverse limit inequality follows by weak convergence tested against continuous functions valued in $[0,1]$, which recover TV by regularity. Labels pass through unchanged. This proves the bounds in Theorem~\ref{all}.
+
+For $n=2$ the bound is strict at positive distance for nonsingular laws by \cite{two}. If a pair contains a point mass then either $D=1$ or that pair is identical. In the latter case the other pair has $F\le2D$ by the triangle inequality, so $\lab\le D$. Thus neither infimum is attained. The exact constants for fixed $n\ge3$ and the vector comparison for $2\le n\le4$ remain open here.
+
+\newpage
+\section{Verification details}
+The code distinguishes the search for separating slopes from their verification. In \texttt{verify.cpp}, an ellipsoid iteration proposes $(a,b,c)$. For fixed counts the lower hull proposes $\lambda$ at each $X$ endpoint. The routine \texttt{support} checks each proposal on all vertices, choosing the worse sign on ordinary sources. In the unlimited case \texttt{oracle} uses the minimum per unit attenuation. If no proposal proves the inequality, the code bisects. Every successful branch covers its full input region. The driver requires success on all subdivisions.
+
+\paragraph{Coverage.}
+There are sixteen spline segments. For each we use the ordinary case and the two possible signs of a distinguished source. The initial $q$ intervals are the four quarters of $[0,1]$. The Python driver checks coverage including each length from $4$ to $15$ and a separate index $0$ for all larger lengths. In a recursive split the code may omit a Bernstein coefficient only when it has already been proved on the parent. Endpoints of a bisected interval belong to both children. The reference run grouped $13\cdot16\cdot3\cdot4=2496$ initial cases into $750$ jobs. It visited $120{,}460$ outer boxes and $810{,}800$ inner boxes, including internal nodes.
+
+\paragraph{Elementary functions.}
+The header \texttt{rigor.h} uses binary64 arithmetic with rounding to nearest, correctly rounded square root, and no contraction or fast math. It represents a real number by a center and an absolute error. For product centers $a,b$ and radii $r,s$, use radius $|a|s+r(|b|+s)$. For $a>2r$ the reciprocal uses $2r/a^2$. For $a>r$ the square root uses $r/\sqrt a$, and otherwise the enclosure starts from zero. Radius calculations add $2\cdot10^{-15}(|a_{\rm out}|+r_{\rm out}+10^{-25})$. This covers rounding of the center and fewer than ten successive operations on nonnegative radii with unit roundoff $2^{-53}$. Endpoints use an additional $2\cdot10^{-15}(1+|a|+r)$. Exact decimal inputs are enclosed on conversion.
+
+For $\e^x-1$ reduce by $64$, check the reduced magnitude is at most $.29$, use degree $16$ with error $10^{-20}$ and double six times by $y\mapsto y(2+y)$. Sine and cosine use degrees $35$ and $34$ on $[-3.142,3.142]$ with error $10^{-22}$. The bounds follow from Taylor's theorem and the alternating tails.
+
+\newpage
+\paragraph{The phase integral.}
+With $c=\sqrt{1-q}$ and $v=\sqrt{\e^{4p}-1}$, differentiation gives
+\[
+ G_q(p)=\tfrac12\left(\sqrt q\,\frac{\operatorname{arsinh}(cv)}{c}
+                        -\arctan r_q(p)\right)
+\]
+with the continuous interpretation at $c=0$. Starting at $w=v$, six applications of
+$w\mapsto w/\sqrt{2(1+\sqrt{1+c^2w^2})}$ reduce the hyperbolic angle. With $z=w/\sqrt{1+c^2w^2}$ the quotient above is $64\operatorname{arctanh}(cz)/c$. Three circular half-angle steps reduce the arctangent. After factoring out the linear arguments, each series is evaluated through degree $12$ in the squared argument, checked to be at most $.041$. The error is below $.041^{13}/(27(1-.041))<10^{-17}$.
+
+\paragraph{Final linear tests.}
+The program encloses each transform and $j$ with combined numerical radius less than $10^{-9}x$, included in the vertex allowance. The angular mesh allows $10^{-14}$ for rounding the angular coordinate in the transform. The computed $P_i,d_i,CR$ have combined error below $10^{-9}$ at an endpoint, costing at most $10^{-8}$ since $U\le9$. A final $10^{-7}$ is subtracted in each linear test. To see the remaining margin, the sum of absolute separating slopes is below $100$, $|d_i|<10$ and finite-count attenuation slopes lie in $[-5,5]$. The vertex terms have absolute sum below $1000$. In the unlimited case after division by $x$ use $|1-z|/x\le1+|t_i|/x$, $|t_i|/x\le16$, $u/x\le2$. Indeed $G_1(x)/x$ is increasing up to $x=1/4$, and beyond this point use the angular cap, including its $0.0001$ overhang. The same bounds with slack cover the grid errors. Even allowing $10^5$ for the sum of absolute contributions to the final test and $100$ rounded operations along each path gives less than $2\cdot10^{-9}$ in roundoff. Minima select a term and do not accumulate errors over the mesh. Arc interpolation includes an additional $10^{-12}$ in its cosine allowance. Ordinary library transcendental functions only propose mesh widths, lower phase parameters or separating slopes.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 check.py -j 8} in the unpacked directory. The earlier notes and their sources are in \texttt{earlier/}. The computer-assisted proof has not been independently reviewed or formally verified. OpenAI's ChatGPT and Codex assisted with discovery, computation, checking and writing.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{K} A. Kontorovich, \href{https://arxiv.org/abs/2604.03882v1}{\emph{A homogenization principle for total variation}}, arXiv:2604.03882v1 (2026).
+\bibitem{two} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/blob/3b1ba138a808a64f6ae94935bb4839309f08d82c/research/homogenization/gaussian/gaussian-two-source.pdf}{\emph{The sharp constant for homogenizing two Gaussian sources}}, research draft, 15 December 2026.
+\bibitem{many} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/blob/dcbdc48e46e267ede91cebf2f7a73104f5a1e3b8/research/homogenization/gaussian/many/gaussian-many.pdf}{\emph{Gaussian homogenization with many sources}}, research note, 15 December 2026.
+\bibitem{three} C. D. Long, \emph{Homogenizing three arbitrary Gaussian sources}, research note, 15 December 2026, included with the source package.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,8 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | A factor of two for total variation homogenization | Research draft | [PDF](general/homogenization-bounds.pdf) · [TeX](general/homogenization-bounds.tex) · [Checks](general/) |
 | The sharp constant for homogenizing two Gaussian sources | Research draft | [PDF](gaussian/gaussian-two-source.pdf) · [TeX](gaussian/gaussian-two-source.tex) · [Checks](gaussian/) |
 | Gaussian homogenization with many sources | Research note, computer-assisted | [PDF](gaussian/many/gaussian-many.pdf) · [TeX](gaussian/many/gaussian-many.tex) · [Certificates](gaussian/many/) |
+| Homogenizing three arbitrary Gaussian sources | Research note, computer-assisted | [PDF](gaussian/three/gaussian-three.pdf) · [TeX](gaussian/three/gaussian-three.tex) · [Certificates](gaussian/three/) |
+| The sharp Gaussian homogenization constant | Research draft, computer-assisted | [PDF](gaussian/all/gaussian-all.pdf) · [TeX](gaussian/all/gaussian-all.tex) · [Certificates](gaussian/all/) |
 
 ## Results and open questions
 
@@ -27,13 +29,15 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | Arbitrary probability laws | Two or three | $c_2=2/3$ and $c_3=9/14$ |
 | Arbitrary probability laws | All | $1/2\le\inf_n c_n\le9/14$ |
 | Gaussian location family with fixed covariance | All | $c_n=1$ |
-| Univariate Gaussian, arbitrary means and variances | Two | $c_2=2e/(e+\pi)$ |
-| Univariate Gaussian, reversed pairs | All | $\inf_n c_n=c_2=2e/(e+\pi)$ |
-| Univariate Gaussian, reversed pairs | At least three | $H\le 1.0778D$ |
+| Univariate Gaussian, arbitrary means and variances | All | $\inf_n c_n=c_2=2e/(e+\pi)$ |
+| Univariate Gaussian, arbitrary means and variances | At least three | $c_n\ge 5000/5389$ |
+| Gaussian vectors, arbitrary means and covariances | At least five | $c_n\ge 5000/5389$ |
 | Univariate Gaussian, diffuse attenuation | Any satisfying the condition below | $H\le 1.076D$ |
 | Exponential, arbitrary rates | Two | $c_2=2e^2/(e^2+8)$ |
 
 The two-source Gaussian draft proves the matching lower bound for the example in Section 6 of the general draft. Its key comparison bounds the distance between two copies of one experiment by $\pi/e$ times the distance with one copy reversed. Opposite small changes in scale at widely separated means approach equality in the homogenization bound.
+
+The [three-source proof](gaussian/three/) and the [all-source paper](gaussian/all/) give a strict gap for every larger source count. In the ranges in the table, the bound $5000/5389$ follows from $H\le H_{\rm lab}\le 1.0778D$, where the labelled experiment also reveals each sampled index. The result includes singular Gaussian laws.
 
 The [many-source note](gaussian/many/) allows the reversed pairs to differ from one another. The diffuse bound requires no pairing. At every frequency, each source must contribute at most one eighth of the total logarithmic attenuation defined in Section 2. Both bounds hold even when each sampled source index is revealed.
 
@@ -47,7 +51,7 @@ $$
 
 The constant increases strictly from $2/3$ to $1$. Shape $1/2$ recovers the Gaussian value and shape $1$ gives the exponential value.
 
-Two questions remain open here. Does $D\ge(9/14)H$ hold for arbitrary laws in every dimension? Does $D\ge [2e/(e+\pi)]H$ hold for every number of univariate Gaussian sources with variable means and variances?
+Open questions include whether $D\ge(9/14)H$ holds for arbitrary laws at every source count, whether the sharp scalar Gaussian bound extends to Gaussian vectors for two through four sources, and the sharp Gaussian constants for each fixed $n\ge 3$.
 
 ## Reproduction
 
@@ -61,6 +65,13 @@ python general/checkweights.py
 python general/checkdel.py
 ```
 
-The [many-source certificates](gaussian/many/) require a separate C++17 and Python 3 run. The [two-source Gaussian checks](gaussian/README.md) and [general checks](general/README.md) distinguish exact finite calculations from numerical tests. The Bernoulli proof is analytic and requires no scripts. The repository's [Lean formalization](../../FORMALIZATION_STATUS.md) concerns the original comparison theorem only.
+Run the Gaussian certificates separately with Python 3 and a C++17 compiler. Both checks below are needed for the all-source result.
+
+```sh
+python3 gaussian/three/check.py -j 8
+python3 gaussian/all/check.py -j 8
+```
+
+The [earlier many-source note](gaussian/many/) has its own checks. The [two-source Gaussian checks](gaussian/README.md) and [general checks](general/README.md) distinguish exact finite calculations from numerical tests. The Bernoulli proof is analytic and requires no scripts. The repository's [Lean formalization](../../FORMALIZATION_STATUS.md) concerns the original comparison theorem only.
 
 For earlier approaches see the [Kontorovich investigations](../kontorovich/) and [product experiments](../product-experiments/).
