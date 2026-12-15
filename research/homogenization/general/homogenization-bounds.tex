@@ -1,0 +1,350 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A factor of two for total variation homogenization},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dint}{\,\mathrm d}
+\newcommand{\cF}{\mathcal F}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries A factor of two for total variation homogenization\par}
+\medskip
+{\large Christopher D. Long}\\[4pt]
+Research draft \quad$\cdot$\quad 15 December 2026
+\end{center}
+\begin{abstract}
+Replacing each of two heterogeneous products by independent draws from its average law increases total variation by at most a factor of two. The bound holds even with the sampled indices revealed. We prove a weighted inequality for complex numbers in the unit disk and integrate it against the Cauchy law. The weights represent auxiliary experiments, so projection controls each term. A deletion inequality gives the sharp factor in every dimension when the sum of the marginal distances is at most twice the product distance. With three coordinates we establish the sharp factor $14/9$ without this condition. We also determine the sharp constants for Gaussian location families and uniform laws on initial intervals, and give obstructions for variable Gaussian scales and Poisson laws.
+\end{abstract}
+\section{The comparison}
+Let $P_i,Q_i$, $1\le i\le n$, be probability measures on a common measurable space. Put
+\[
+ D=\TV\Bigl(\bigotimes_i P_i,\bigotimes_i Q_i\Bigr),\qquad
+ H=\TV(\bar P^{\otimes n},\bar Q^{\otimes n}),\qquad
+ \bar P=n^{-1}\sum_iP_i,\quad\bar Q=n^{-1}\sum_iQ_i .
+\]
+Here $\TV(P,Q)=\sup_A|P(A)-Q(A)|$. The labelled distance $H_{\rm lab}$ uses instead the averages of $\delta_i\otimes P_i$ and $\delta_i\otimes Q_i$. Each draw reveals its source.
+\begin{theorem}\label{main}
+For every $n$ and every such family, $H\le H_{\rm lab}\le 2D$.
+\end{theorem}
+Kontorovich \cite[Theorems 1--4]{K} introduced a convolution representation and the labelled comparison, obtaining $D\ge cH$ for some $c>0.1489$. The five-point example in \cite[Theorem 4.1]{EP} gives an upper bound on the optimal constant. Together with Theorem~\ref{main} it gives
+\[
+ \boxed{\displaystyle \frac12\le c_*:=\inf_{n,\,H>0}\frac{D}{H}\le\frac9{14}.}
+\]
+Appendix~A proves the sharp bound for $n=3$. The upper endpoint for all $n$ is conjectured in \cite[Conjecture 8.1]{EP}. We do not establish that endpoint in general. Over unrestricted spaces the infimum is unchanged by using $H_{\rm lab}$, since the source index can be built into the sample space without changing $D$.
+
+\paragraph{Idea.}
+The Fourier formula on page~3 turns the comparison into an integral of the difference between a product of complex numbers and the corresponding power of their arithmetic mean. A bound by the ordinary variance alone loses control as $n$ grows. The weights on page~2 account for the other coordinates and sum to a quantity bounded by the original distance after integration.
+\newpage
+\section{A weighted inequality in the disk}
+\begin{lemma}\label{disk}
+Let $n\ge3$, $|z_i|\le1$, $m=n^{-1}\sum_i z_i$, and put
+\[
+ x_i=(1-|z_i|^2)/2,\quad y_i=|1-z_i|^2/2,\quad
+ W_i=\int_0^1\prod_{j\ne i}(1-sx_j)\dd s .
+\]
+Then
+\[
+ \left|\prod_i z_i-m^n\right|\le\sum_i W_i y_i,\qquad
+ \sum_i W_i x_i=1-\prod_i(1-x_i)\le1-\Re\prod_i z_i .
+\]
+\end{lemma}
+\begin{proof}
+The identity follows by differentiating $\prod_i(1-sx_i)$, and $1-x_i\ge |z_i|$. For the first assertion set $v_i=m+t(z_i-m)$ and $F(t)=\prod_i v_i$. Pairing ordered terms in the derivative gives
+\[
+ F'(t)=-\frac{t}{n}\sum_{i<j}(z_i-z_j)^2\prod_{k\ne i,j}v_k .
+\]
+Write $B=\sum x_i$ and $\lambda=(n-2)/n$. Since $|z_i|\le1-x_i$,
+\[
+ |v_k|\le 1-tx_k-(1-t)B/n,\qquad
+ \prod_{k\ne i,j}|v_k|\le e^{-[t+(1-t)\lambda]B}a_i a_j,\quad a_i=e^{t x_i}.
+\]
+Put $u_i=1-z_i$, $X=\sum a_ix_i$ and $Y=\sum a_i y_i$. The weighted variance identity gives
+\[
+ \sum_{i<j}a_i a_j|z_i-z_j|^2
+ =2Y\sum_i a_i-\left|\sum_i a_i u_i\right|^2\le 2nY .
+\]
+Indeed $\Re u_i=x_i+y_i$, so the square is at least $(X+Y)^2\ge 4XY$, while $\sum_i(a_i-1)\le X$ by $1-e^{-tx_i}\le x_i$. Integration now yields
+\[
+ |F(1)-F(0)|\le\sum_i y_i\int_0^1 2t\,e^{-[t+(1-t)\lambda](B-x_i)}\dd t .
+\]
+For $b=B-x_i\ge0$, substitution $u=t^2$ and $\lambda\ge1/3$ bound the integral by
+\[
+ \int_0^1 e^{-b(1+2\sqrt u)/3}\dd u
+ \ \le\ \int_0^1 e^{-3bu/2}\dd u\ \le\ W_i .
+\]
+For the middle comparison, $f(u)=(1+2\sqrt u)/3$ crosses $g(u)=3u/2$ once from above at a common height $h$. The secant slopes of $e^{-bv}$ between $f(u)$ and $g(u)$ are at most $-be^{-bh}$ before the crossing and at least that afterwards. Thus the difference of the integrals is at most $-be^{-bh}\int_0^1(f-g)\dd u\le0$, since $7/9>3/4$. Finally $\log(1-v)\ge-2(\log 2)v\ge-3v/2$ for $0\le v\le1/2$ by concavity. Apply this to $v=ux_j$.
+\end{proof}
+\newpage
+\section{Fourier comparison and projection}
+For a pair of laws $A=(P,Q)$ write $d(A)=\TV(P,Q)$, and use densities $p,q$ with respect to any common finite dominating measure $\mu$. Its transform is
+\[
+ z_A(\xi)=\int_{\{pq>0\}}\sqrt{pq}\,
+          \exp\bigl(i\xi\log(p/q)/2\bigr)\dd\mu,\qquad
+ \dd\nu(\xi)=\frac{\dd\xi}{\pi(1+\xi^2)}.
+\]
+The transform has modulus at most one. By the Cauchy characteristic function and Fubini,
+\[
+ \int \Re z_A\dd\nu=\int_{\{pq>0\}}\sqrt{pq}\,e^{-|\log(p/q)|/2}\dd\mu
+ =\int\min(p,q)\dd\mu=1-d(A).
+\]
+This is the Fourier form of the overlap representation in \cite{K}. No strict positivity assumption is needed. Independent products multiply the transforms. Interchanging the hypotheses conjugates them. A mixture revealing its index takes the corresponding convex combination, by integration over the disjoint index slices.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $n\ge3$ apply Lemma~\ref{disk} pointwise to $z_i=z_{(P_i,Q_i)}(\xi)$. The original transform is $\prod z_i$ and the labelled one is $m^n$. In particular
+\[
+ H_{\rm lab}-D\le\int\sum_i W_i y_i\dd\nu .
+\]
+We claim that for every $i$,
+\begin{equation}\label{projection}
+ \int W_i(y_i-x_i)\dd\nu=\int W_i(|z_i|^2-\Re z_i)\dd\nu\le0.
+\end{equation}
+For fixed $s$, the factor $1-sx_j=1-s/2+(s/2)|z_j|^2$ represents a revealed mixture of a trivial experiment and the product of pair $j$ with its reversal. Taking these mixtures independently over $j\ne i$ gives an auxiliary experiment with real transform $w=\prod_{j\ne i}(1-sx_j)$. Adjoin pair $i$, then an independent reversed copy of pair $i$. The second addition cannot decrease TV by projection, so the overlap with transform $w|z_i|^2$ is at most that with transform $w z_i$. Integrating in $s$ proves \eqref{projection}. Therefore
+\[
+ H_{\rm lab}-D\le \int\sum_i W_i x_i\dd\nu
+ =\int\left[1-\prod_i\frac{1+|z_i|^2}{2}\right]\dd\nu \le D .
+\]
+For $n=1$ there is equality $H=D$. For $n=2$ the two different-index words each have distance $D$, and each repeated-index word has distance at most $1-(1-D)^2$ by squaring a common submeasure of mass $1-D$ of its marginal pair. Thus $H_{\rm lab}\le(3D-D^2)/2$. Finally, forgetting the indices gives $H\le H_{\rm lab}$ in every dimension.
+\end{proof}
+\newpage
+\section{A sharp bound from deleting one coordinate at a time}
+Write $D_A$ for the product distance on coordinates in $A$, with $D_\varnothing=0$, and put $d_i=D_{\{i\}}$, $S=\sum_i d_i$. Let $N$ be any exchangeable vector of nonnegative integer counts, independent of the data, with $\E N_i=1$. Denote by $H_N$ the expected product distance for these counts, with independent copies and the counts revealed.
+\begin{theorem}\label{layers}
+For $n\ge2$, put $C=\E\max(N_1,N_2)$. Then
+\[
+ H_N\le (2-C)D+(C-1)S=CD+(C-1)(S-2D).
+\]
+In particular the sharp amplification factor on the class $S\le2D$ is $C$.
+\end{theorem}
+
+\begin{lemma}\label{del}
+For any $m\ge2$ pairs, with $I=\{1,\ldots,m\}$,
+\[
+ \sum_{i\in I}D_{I\setminus\{i\}}\le(m-2)D_I+\sum_{i\in I}d_i .
+\]
+\end{lemma}
+\begin{proof}
+First assume the pairs have strictly positive densities with respect to their marginal averages. At a point of the product space put $u_i=\tfrac12\log(p_i/q_i)$, $T=\sum_i u_i$. We claim
+\begin{equation}\label{hyp}
+ \sum_i \sinh\bigl(|T-u_i|-|u_i|\bigr)\le (m-2)\sinh |T| .
+\end{equation}
+By simultaneous negation assume $T\ge0$. For $T=0$ this is immediate. Otherwise let $v_i$ be $u_i$ clipped to $[0,T]$. Then $\sum_i v_i\ge T$ and $|T-u_i|-|u_i|=T-2v_i$. Decreasing some $v_i$ until their sum is $T$ only increases the left side. For $a,b\ge0$, $a+b\le T$,
+\[
+ \sinh(T-2a)+\sinh(T-2b)=2\sinh(T-a-b)\cosh(a-b)
+ \le \sinh T+\sinh(T-2a-2b).
+\]
+Thus merging two entries into their sum and zero never decreases the expression. The final vector $(T,0,\ldots,0)$ gives \eqref{hyp}.
+
+Multiply \eqref{hyp} by $\prod_i\sqrt{p_iq_i}$ and integrate. In the $i$th term the difference formula for $\sinh$ gives
+\[
+ \sinh |T-u_i|\cosh u_i-\cosh(T-u_i)\sinh |u_i|.
+\]
+After multiplication and integration these terms give $D_{I\setminus\{i\}}-d_i$, because each $\cosh$ gives the arithmetic mean of the two corresponding densities. The right side integrates to $(m-2)D_I$. Mixing each law with a vanishing amount of its pair average proves the general case by TV continuity of finite products.
+\end{proof}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{layers}]
+Let $L(A)=\sum_{i\in A}d_i-D_A$, the saving over the sum of the marginal distances. For $|A|=m$ the deletion lemma says
+\[
+ \sum_{i\in A} L(A\setminus\{i\})\ge(m-2)L(A).
+\]
+Delete uniformly one index at a time from $[n]$ to obtain a uniform $k$-set $A_k$. Iterating the bound gives
+\[
+ \E L(A_k)\ge\frac{k(k-1)}{n(n-1)}(S-D),\qquad 0\le k\le n .
+\]
+For $k=0,1$ both sides are zero. For a count vector, group the observations by copy number. The $r$th group has index set $B_r=\{i:N_i\ge r\}$, uniform conditional on its size $k_r$ by exchangeability. Total variation of independent products is at most the sum of the group distances, so
+\[
+ H_N\le \E\sum_{r\ge1}D_{B_r}
+ \le S-(S-D)\,\E\sum_{r\ge1}\frac{k_r(k_r-1)}{n(n-1)}.
+\]
+The last expectation is $\sum_{r\ge1}\Pr(N_1,N_2\ge r)=\E\min(N_1,N_2)=2-C$, as claimed.
+
+For sharpness take $P_1=\delta_a$, $Q_1=(1-s)\delta_a+s\delta_b$, $P_2=(1-s)\delta_c+s\delta_d$, $Q_2=\delta_c$, with $P_i=Q_i$ for $i>2$. Then $S=2s=2D$. Conditional on the counts the overlap is $(1-s)^{\max(N_1,N_2)}$. Letting $s\downarrow0$ gives $H_N/D\to C$ by dominated convergence. This is the two-source construction of \cite{EP}.
+\end{proof}
+
+\paragraph{Consequences for ordinary homogenization.}
+For the multinomial counts $N$ from $n$ uniform draws, $H_N=H_{\rm lab}$, since the order of the observed indices has no effect on the conditional TV. The same sharpness holds for $H$ by assigning disjoint supports to the sources. Write $C_n=\E\max(N_1,N_2)$. The calculation below gives $C_n\le14/9$. Consequently a counterexample to $D\ge(9/14)H$ must satisfy
+\[
+ \frac{S}{D}>2+\frac{14/9-C_n}{C_n-1}.
+\]
+For $n=4$ this requires $S/D>2+1/63$. The criterion $S\le2D$ imposes no fixed bound on the number of likelihood ratios per source. It does not always hold. For example take four copies of the same Bernoulli pair with parameters $(1+s)/2$ and $(1-s)/2$. Here $S=4s$ while $D=(3s-s^3)/2$, by counting the outcomes with three or four successes. Identical coordinates give $H=D$ in this example.
+\newpage
+\section{Sharp constants for some families}
+Let $c_n(\cF)$ be the infimum of $D/H$ over $H>0$ with every law in $\cF$, and $c(\cF)=\inf_n c_n(\cF)$. The averaged laws in $H$ are always the actual mixtures, even when these lie outside $\cF$.
+
+\begin{proposition}
+For Gaussian laws with a common positive definite covariance matrix, $c_n=1$ for every $n$. The inequality $H\le D$ also holds when the two laws within each pair have the same covariance but the covariance varies across pairs.
+\end{proposition}
+\begin{proof}
+Let $r_i$ be the squared Mahalanobis distance between the two means of pair $i$. Whitening and projecting onto the mean difference gives $D=f(\sum_i r_i)$, where $f(r)=2\Phi(\sqrt r/2)-1$ and $\Phi$ is the standard normal distribution function. This function is concave on $[0,\infty)$ since it is the composition of increasing concave functions there. For multinomial counts $N$,
+$H_{\rm lab}=\E f(\sum_i N_i r_i)\le D$ by Jensen. Identical pairs across coordinates yield equality.
+\end{proof}
+Another sufficient condition for $H\le D$ is that all $z_i$ are real and nonnegative at every frequency, by the arithmetic--geometric mean inequality under the Fourier integral. This includes uniform laws on sets of equal finite positive volume.
+
+\begin{proposition}\label{unif}
+For $\cF=\{\operatorname{Unif}[0,a]:a>0\}$ and $n\ge2$,
+\[
+ c_n(\cF)=1/\E\max(N_1,N_2),\qquad c(\cF)=9/14.
+\]
+\end{proposition}
+\begin{proof}
+We recall the erasure argument of \cite[Theorems 3.1 and 4.1]{EP}. If each pair has constant likelihood ratio on its common support, let $e^{-a_i}$ and $e^{-b_i}$ be its two probabilities of that support. A disjoint pair gives $D=1$, so assume these probabilities are positive. Put $L=\max(\sum a_i,\sum b_i)$. Then
+\[
+ D=1-e^{-L},\qquad H_{\rm lab}=\E[1-e^{-\max(N\cdot a,N\cdot b)}].
+\]
+For $L>0$ convexity of the expected maximum on the product of the simplices $\sum a_i,\sum b_i\le L$ bounds it by $L C_n$, where $C_n=\E\max(N_1,N_2)$. Indeed each extreme vector is zero or concentrated on one index. Concavity gives $H_{\rm lab}\le1-e^{-LC_n}\le C_n D$.
+
+For sharpness choose three scales $1,R,R^2$. Take the two lists of interval lengths to be
+\[
+ (1,(1-s)R,R^2,\ldots,R^2),\qquad (1-s,R,R^2,\ldots,R^2)
+\]
+for $0<s<1$. Then $D=s$ and $H_{\rm lab}=\E[1-(1-s)^{\max(N_1,N_2)}]$. The group of origin is estimated by cutting at $1,R$ with per-draw error at most $1/((1-s)R)$. Within the last group choose a uniform index. This simulates each labelled law to within $n/((1-s)R)$ in TV, by coupling. Let $R\to\infty$ and then $s\downarrow0$.
+\end{proof}
+\newpage
+\noindent To finish the numerical assertion in Proposition~\ref{unif}, write $Z=N_1-N_2$. Then $C_n=1+\E|Z|/2$. Integrating the squared modulus of the geometric sum of $|k|$ unit phases gives $\int_{-\pi}^{\pi}(1-\cos kt)/(1-\cos t)\dd t=2\pi|k|$. Hence
+\[
+ C_n=1+\frac1{4\pi}\int_{-\pi}^{\pi}
+ \frac{1-(1-2(1-\cos t)/n)^n}{1-\cos t}\dd t .
+\]
+For $0\le a\le4$, $(1-a/n)^n$ increases with $n\ge4$ by logarithmic differentiation away from the endpoint. Direct counting gives $C_2=3/2$, $C_3=14/9$ and $C_4=99/64$. This proves the asserted maximum at three.
+
+\section{Two obstructions to a constant of one}
+\paragraph{Gaussian laws with variable scales.}
+For univariate normals with unrestricted means and variances,
+\[
+ c_2\le \frac{2e}{e+\pi}.
+\]
+Take means $0,M$ under both hypotheses, with standard deviations $1,1$ under the first and $e^s,e^{-s}$ under the second. For fixed $s$, the midpoint separates the two sources with vanishing error as $M\to\infty$. The labelled and unlabelled distances therefore have the same limit. The derivative of the normal density in log scale at zero is the standard density times $x^2-1$. For independent standard normals $X,Y$ the mixed-index score has absolute mean $\E|X^2-Y^2|=4/\pi$ by rotation, while either repeated-index score has absolute mean $\E|X^2+Y^2-2|=4/e$ by exponential integration. The first-order TV coefficients are half these absolute means, by $L^1$ differentiation (a polynomial times a Gaussian dominates locally). Averaging the four words and letting $s\downarrow0$ gives the bound.
+
+\paragraph{Poisson laws.}
+Write $p_k=e^{-L}L^k/k!$ with $L=77/10$ and $b=77/27$. Use the rate lists $(0,L)$ and $(s,L-bs)$ for small $s>0$. In the original product only the slice with first count zero can contribute positive mass to the first law minus the second. Thus
+\[
+ D/s\longrightarrow A=1+\sum_{k=0}^4(b-1-bk/L)p_k<1.071008 .
+\]
+Indeed the derivative on this slice is $(1-b+bk/L)p_k$, negative for $k<5$ and zero at five. Differentiation holds in $\ell^1$ by the exponential series. Let $v_k=\mathbf1_{k=0}+p_k$ and $w_k=\mathbf1_{k=0}-\mathbf1_{k=1}+b(k/L-1)p_k$. Restrict to the event $E\subseteq\{0,\ldots,26\}^2$ consisting of $(0,0)$, the pairs with minimum zero and maximum at least six, and those with minimum at least two and sum at least sixteen. Then
+\[
+ \liminf_{s\downarrow0} H/s\ge
+ B=\tfrac14\sum_{(i,j)\in E}(w_i v_j+v_i w_j)>1.179936 .
+\]
+The rational bounds follow by enclosing $e^{-L}$ between its Taylor sums of degrees 49 and 50 and using interval arithmetic. Hence $c_2(\mathrm{Poisson})\le A/B<0.908$. Positive rates alone give the same obstruction by continuity. These two family bounds need not be sharp.
+\newpage
+\section{What remains to be proved}
+For arbitrary laws the question is whether $H_{\rm lab}\le(14/9)D$ in all dimensions. By Theorem~\ref{layers} and Appendix~A, the remaining case has $n\ge4$ and $S>2D$. The proof of Theorem~\ref{main} bounds the excess of $H_{\rm lab}$ over $D$ by the TV distance of the following experiment. Include each coordinate independently with probability $1/2$, reveal the subset, and for every included coordinate observe both the original pair and a reversed copy.
+
+This last bound alone cannot prove the proposed constant. In the two-source extremal construction, take $P_1=\delta_a$, $Q_1=(1-s)\delta_a+s\delta_b$, $P_2=(1-s)\delta_c+s\delta_d$, $Q_2=\delta_c$, and use identical laws under both hypotheses on all other coordinates. Then $D=s$. If $K$ of the two active coordinates are included in the auxiliary experiment, the conditional overlap is $(1-s)^K$. Its TV is therefore $1-(1-s/2)^2=s-s^2/4$. The ratio of this bound to $D$ tends to one. A proof of $9/14$ must recover more of the cancellation lost before this step, or use a different estimate.
+
+\paragraph{A distinction for Poisson laws.}
+Replacing every rate by the arithmetic mean rate is another problem. The sum of the original independent counts is Poisson with the total rate. Conditional on that sum, equal-rate coordinates have a common multinomial splitting law under both hypotheses. Thus for rate averaging the homogeneous TV equals the TV of the sums, which is at most $D$ by projection. Identical pairs give sharpness of one. The Poisson calculation in Section~6 instead averages the laws themselves, as required here.
+
+\newpage
+\appendix
+\section{Sharpness for three arbitrary coordinates}
+For $n=3$ let $D_{ijk}=\TV(P_i\otimes P_j\otimes P_k,Q_i\otimes Q_j\otimes Q_k)$.
+\begin{theorem}\label{thm}
+For arbitrary laws, $H\le H_{\rm lab}=\tfrac1{27}\sum_{i,j,k=1}^3 D_{ijk}\le(14/9)D$, with strict final inequality for $D>0$. Hence $\inf_{H>0}D/H=9/14$ by Theorem~\ref{layers} and its example.
+\end{theorem}
+For a pair $(P,Q)$ write $M=(P+Q)/2$ and $X=\mathrm d(P-Q)/\mathrm d(P+Q)$. Under $M$ we have $|X|\le1$, $\E X=0$, $\mathrm dP=(1+X)\dint M$, $\mathrm dQ=(1-X)\dint M$ and $\TV(P,Q)=\E|X|$. For products, take independent variables under the product of the corresponding $M$'s.
+
+\begin{lemma}\label{two}
+For independent mean-zero $Y,Z$ in $[-1,1]$ and every $t\in[-1,1]$,
+\[
+ R(t):=\E|Y+Z-t(1+YZ)|\ \ge\ \frac{\E|Y|+\E|Z|}{2}.
+\]
+\end{lemma}
+\begin{proof}
+Replace each variable by its conditional mean given its sign, grouping zero with the nonpositive values. Independence and conditional Jensen decrease $R(t)$ weakly and preserve the right side. If $Z=0$ almost surely, then $R(t)\ge\max\{|t|,\E|Y|-|t|\}$, which suffices. The same applies with the roles reversed. By scaling both variables by a factor tending to one from below we may work in $(-1,1)$.
+
+We now have two nondegenerate two-point laws. As a function on the real line, $R$ is convex and piecewise linear with a minimum at some breakpoint $t=(y+z)/(1+yz)$ for a pair of atoms. Simultaneous negation lets us take $t\ge0$. If $t=0$, conditioning on either variable gives the result.
+
+If both atoms are positive, say $b,d$, then $\E|Y|/2\le b/(1+b)$ by centering and the lower bound $Y\ge-1$, and similarly for $Z$. Consequently
+\[
+ R(t)\ge t=\frac{b+d}{1+bd}\ge\frac b{1+b}+\frac d{1+d}.
+\]
+The last difference has numerator $b^2(1-d^2)+d^2(1-b^2)$ over the common denominator.
+
+In the mixed case exchange variables if necessary, and write $y=b$, $z=-c$ with $0<c<b<1$. Put $p=\Prob(Y=b)$ and $q=\Prob(Z=-c)$. The required lower bound is $bp+cq$. We have $b-c=t(1-bc)$ and $t<b$. Conditioning first on $Y$ and then, separately, on $Z$ gives
+\[
+ R(t)\ge \E|Y-t|=t+2(b-t)p,\qquad
+ R(t)\ge \E|Z-t|\ge -t+2(c+t)q .
+\]
+Multiply these bounds by $c+2t$ and $c$, respectively, and add. The $q$ terms cancel after subtracting the target, leaving
+\[
+ 2(c+t)\bigl(R(t)-bp-cq\bigr)
+ \ \ge\ 2t^2\bigl(1-(1+bc)p\bigr)\ \ge\ 0 ,
+\]
+since $p\le 1/(1+b)$. This proves the lemma.
+\end{proof}
+
+Let $X_i$ represent $\cE_i$, and write $d_i=\E|X_i|$, $S=d_1+d_2+d_3$ and $\delta=(S-2D)_+$. For distinct $i,j,k$ put $s_i=(d_j+d_k)/2$. Expanding the two product densities gives $D=\E|X_i+X_j+X_k+X_iX_jX_k|$. Conditional on $X_i$, Lemma~\ref{two} with $t=-X_i$ bounds the inner expectation below by $s_i$, and Jensen bounds it below by $|X_i|$. Thus
+\begin{equation}\label{cut}
+ D\ \ge\ \E\max\{|X_i|,s_i\}=s_i+\E(|X_i|-s_i)_+ .
+\end{equation}
+\newpage
+\subsection*{Replacement and averaging}
+For any auxiliary pair $\mathcal A=(R,T)$ let $D(\mathcal A,i)=\TV(R\otimes P_i,T\otimes Q_i)$.
+The next estimate applies even if $\mathcal A$ contains independent copies of the original pairs.
+
+\begin{lemma}\label{swap}
+For distinct $i,j,k$ we have
+\[
+ D(\mathcal A,i)-D(\mathcal A,k)\ \le\
+ d_i-\delta\frac{d_k}{d_j+d_k},
+\]
+where a vanishing denominator gives a zero correction.
+\end{lemma}
+\begin{proof}
+Define $g_i(u)=\E|u+X_i|$. If $U$ represents $\mathcal A$ independently of $X_i$, the two product densities give $D(\mathcal A,i)=\E g_i(U)$. We prove the bound pointwise for $g_i-g_k$.
+
+The triangle inequality and Jensen give $g_i(u)-g_k(u)\le d_i$, so assume $\delta>0$. Projection gives $d_\ell\le D$ for every $\ell$, whence $0<\delta\le\min_\ell d_\ell$. For either sign $\sigma=\pm1$ the function
+\[
+ h_i(r)=g_i(\sigma r)-r=2\E(-\sigma X_i-r)_+,\qquad r\ge0,
+\]
+is convex and nonincreasing, with $h_i(0)=d_i$. By \eqref{cut},
+\[
+ h_i(s_i)\le 2\E(|X_i|-s_i)_+\le 2D-2s_i=d_i-\delta .
+\]
+The chord up to $s_i$ and monotonicity thereafter give
+$h_i(r)\le d_i-\delta\min(1,r/s_i)$.
+On the other hand $g_k(\sigma r)-r\ge(d_k-2r)_+$. Hence it suffices to show
+\[
+ \delta\min(1,r/s_i)+(d_k-2r)_+
+ \ \ge\ \delta\,\frac{d_k}{2s_i}.
+\]
+The minimum occurs at $r=d_k/2$ because $d_k/2\le s_i$ and $\delta\le 2s_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Use Lemma~\ref{swap} with the pair of products on coordinates $i,j$ as $\mathcal A$. Summing over the six permutations $(i,j,k)$ gives
+\[
+ \sum_{i\ne j} D_{iij}\le 6D+2S-3\delta ,
+\]
+since for each fixed $i$ the two fractions add to one when $\delta>0$. Also $D_{iii}\le1-(1-d_i)^3\le3d_i$ by cubing a common submeasure of mass $1-d_i$, with strict final inequality for $d_i>0$. Counting the six distinct-index words and the three orders of each repeated pair yields
+\[
+ \sum_{i,j,k}D_{ijk}=6D+3\sum_{i\ne j}D_{iij}+\sum_i D_{iii}
+ \le 24D+9(S-\delta)\le42D .
+\]
+Divide by $27$. If $D>0$, some $d_i>0$, which gives strictness.
+\end{proof}
+
+\noindent
+OpenAI's ChatGPT and Codex assisted with discovery, checks and writing. The proofs have not been formally verified.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{K} A. Kontorovich, \href{https://arxiv.org/abs/2604.03882v1}{\emph{A homogenization principle for total variation}}, arXiv:2604.03882v1 (2026).
+\bibitem{EP} \href{https://evidencepress.org/releases/resampling-homogenisation-constants/}{\emph{Resampling heterogeneous experiments: sharp amplification constants and high-signal error asymptotics}}, Evidence Press, version 0.1.0-candidate, 16 November 2026.
+\end{thebibliography}
+\end{document}
