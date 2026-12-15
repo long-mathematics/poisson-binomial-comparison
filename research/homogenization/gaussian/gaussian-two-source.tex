@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The sharp constant for homogenizing two Gaussian sources},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lab}{H_{\rm lab}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\N}{\mathcal N}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries The sharp constant for homogenizing\\[3pt] two Gaussian sources\par}
+\medskip
+{\large Christopher D. Long}\\[4pt]
+Research draft \quad$\cdot$\quad 15 December 2026
+\end{center}
+\begin{abstract}
+For two arbitrary pairs of univariate Gaussian laws, the total variation distance after averaging the laws and drawing twice is at most $(\e+\pi)/(2\e)$ times the original product distance. The constant is sharp. The main step bounds the distance between two independent copies of a Gaussian pair by $\pi/\e$ times the distance with the second copy reversed. The comparison reduces to a power series inequality. We also determine the two-source constant for every fixed-shape gamma scale family.
+\end{abstract}
+\section{The result and the two-source reduction}
+Write $\TV(P,Q)=\sup_A|P(A)-Q(A)|$. In the homogenization problem of Kontorovich \cite{K}, take two sources and set
+\[
+ D=\TV(P_1\otimes P_2,Q_1\otimes Q_2),\quad
+ H=\TV\left(\left(\tfrac{P_1+P_2}{2}\right)^{\otimes2},
+             \left(\tfrac{Q_1+Q_2}{2}\right)^{\otimes2}\right).
+\]
+\begin{theorem}\label{main}
+Over all nondegenerate normal laws $P_1,P_2,Q_1,Q_2$ on the real line,
+\[
+ \boxed{\displaystyle\inf_{H>0}\frac{D}{H}=\frac{2\e}{\e+\pi}=0.9277611105\ldots .}
+\]
+The infimum is not attained. The same constant holds with the two sampled source indices revealed.
+\end{theorem}
+The laws being averaged may have different means and variances. The averages are Gaussian mixtures. Throughout, the second parameter of $\N(\mu,v)$ is the variance.
+
+For one pair $(P,Q)$ define
+\[
+ F(P,Q)=\TV(P^{\otimes2},Q^{\otimes2}),\qquad
+ G(P,Q)=\TV(P\otimes Q,Q\otimes P).
+\]
+Write $F_i,G_i$ for these quantities for source $i$. Conditioning on the two independent uniform source indices gives
+\begin{equation}\label{H}
+ H\le\Lab=\tfrac14(F_1+2D+F_2).
+\end{equation}
+The next two lemmas give $G_1+G_2\le 2D$ and $F_i\le(\pi/\e)G_i$, respectively. Thus \eqref{H} proves the desired bound. Section~4 proves sharpness for the actual mixtures.
+
+\begin{lemma}\label{energy}
+For any two pairs of probability measures, $G_1+G_2\le 2D$.
+\end{lemma}
+\begin{proof}
+For each pair let $X_i=\mathrm d(P_i-Q_i)/\mathrm d(P_i+Q_i)$ under the law $(P_i+Q_i)/2$. Use independent $X_1,X_2$ and independent copies $X_i'$. Expanding the product densities $1\pm X_i$ gives $D=\E|X_1+X_2|$ and $G_i=\E|X_i-X_i'|$. If $U=X_1$ and $V=-X_2$ have distribution functions $A,B$, integration of the indicators separating two points at level $t$ gives
+\[
+ 2D-G_1-G_2=2\int_{\mathbb R}(A(t)-B(t))^2\dd t\ge0 .
+\]
+\end{proof}
+\newpage
+\noindent\textbf{A general reduction.}
+For a family $\mathcal F$ on the line containing at least two laws and closed under translations, let $c_2(\mathcal F)$ denote the infimum of $D/H$ for $H>0$ and pairs from $\mathcal F$. Then
+\[
+ c_2(\mathcal F)=\frac2{1+\sup_{P,Q\in\mathcal F,\,P\ne Q} F(P,Q)/G(P,Q)} .
+\]
+Indeed \eqref{H} and Lemma~\ref{energy} give the lower bound. For the other direction use $(P,Q)$ and a common translate of its reversal $(Q,P)$. Then $D=G(P,Q)$, $\Lab=(F+G)/2$ and $H\to\Lab$ as the translation tends to infinity. A cut halfway between the two origins recovers either label with vanishing error by tightness. Appending the guessed labels to both draws thus approximates each labelled product law in TV, by coupling.
+
+\begin{lemma}\label{gauss}
+For two univariate normal laws with positive variances, $F\le(\pi/\e)G$, strictly unless the laws coincide.
+\end{lemma}
+\section{The Gaussian comparison}
+If the variances agree, reflection about the midpoint of the means interchanges $P,Q$, so $F=G$. Otherwise, swap the hypotheses if necessary and apply a common affine change of variable to write
+\[
+ P=\N\left(\frac{a}{1-r},\frac1{1-r}\right),\qquad
+ Q=\N\left(\frac{a}{1+r},\frac1{1+r}\right),\qquad 0<r<1,\quad a\ge0 .
+\]
+Indeed, scale the precisions to sum to two, translate to equalize the two means times their respective precisions, and reflect if necessary. Put
+\[
+ s=\operatorname{arctanh}r,\quad b=\frac{a^2}{1-r^2},\quad h=\frac{s}{r}+b,\quad u=(1-r^2)b.
+\]
+The log likelihood ratio at $x$ is $r(x^2-h)$. In particular $F$ is the excess probability under $P^{\otimes2}$ over $Q^{\otimes2}$ outside the circle of radius $\sqrt{2h}$.
+
+For independent $X\sim P,Y\sim Q$ we have $G=\E\operatorname{sign}((X-Y)(X+Y))$ by interchanging $X,Y$. Divide $X-Y,X+Y$ by their common standard deviation $\sqrt{2/(1-r^2)}$. The resulting normals have means $r\sqrt{2b},\sqrt{2b}$, unit variances and correlation $r$. Conditioning on the second gives, with $Z$ standard normal,
+\begin{equation}\label{G}
+ G=\E\left[2\Phi\bigl(\sinh(s)|Z+\sqrt{2b}|\bigr)-1\right],
+\end{equation}
+where $\Phi$ is the standard normal distribution function.
+
+\paragraph{Concentric laws.}
+When $b=0$, exponential radial tails for $F$ and the angle between the two sign half-planes for $G$ give
+\begin{equation}\label{base}
+ F_0=2\sinh(s)\exp(-s\coth s),\qquad
+ G_0=\frac2\pi\arctan(\sinh s).
+\end{equation}
+Indeed the radial tails are $\exp(-(1\mp r)s/r)$, and the two centered unit normal projections with correlation $r$ have opposite signs with probability $\arccos(r)/\pi$ by rotational symmetry.
+\newpage
+The ratio $F_0/G_0$ tends to $\pi/\e$ as $s\downarrow0$. In fact with $v=s\coth s>1$ we have
+\[
+ F_0'(s)=\frac{2s}{\sinh s}\e^{-v},\qquad G_0'(s)=\frac{2}{\pi\cosh s},
+ \qquad \frac{F_0'(s)}{G_0'(s)}=\pi v\e^{-v}<\frac{\pi}{\e}.
+\]
+Since both distances vanish at zero, $F_0<(\pi/\e)G_0$ for every $s>0$.
+
+\paragraph{Displacing the means.}
+Fix $r$ and differentiate with respect to $b>0$. We will show that $F_b\le(\pi/\e)G_b$. From \eqref{G}, differentiation under the integral and completion of the square yield
+\begin{equation}\label{Gder}
+ G_b=\frac{r\,\e^{-r^2b}}{\sqrt{\pi b}}\erf(\sqrt u),\qquad
+ \erf(x)=\frac2{\sqrt\pi}\int_0^x\e^{-t^2}\dd t .
+\end{equation}
+Indeed with $m=\sqrt{2b}$, $\lambda=\sinh s$ and $\varphi=\Phi'$, the derivative in $m$ is $2\lambda\int\operatorname{sign}(v)\varphi(\lambda v)\varphi(v-m)\dd v$. The normalized product density is Gaussian with mean $m/(1+\lambda^2)$ and variance $1/(1+\lambda^2)$.
+
+For $F$ the moving boundary contributes zero because the densities agree there. Differentiating a translated Gaussian in $a$ gives the negative spatial derivative in the direction of its mean velocity. Integration over the exterior therefore gives the outward flux across the circle, with the normal directed away from its center. At angle $\theta$ measured from the diagonal $(1,1)$, the common density is
+\[
+ \frac{\sqrt{1-r^2}}{2\pi}\exp\bigl(-h-b+2\sqrt{uh}\cos\theta\bigr).
+\]
+The difference of the two mean velocities in $a$ has normal component $2\sqrt2\,r\cos\theta/(1-r^2)$. Multiplying by the line element $\sqrt{2h}\dd\theta$ and $\mathrm da/\mathrm db=\sqrt{1-r^2}/(2\sqrt b)$ gives
+\begin{equation}\label{Fder}
+ F_b=2r\sqrt{h/b}\,\e^{-h-b}I_1(2\sqrt{uh}),\qquad
+ I_1(x)=\frac1{2\pi}\int_0^{2\pi}\e^{x\cos\theta}\cos\theta\dd\theta .
+\end{equation}
+All differentiations on compact subintervals of $b>0$ admit polynomial times Gaussian majorants. Expanding the exponential in the circle integral gives
+\[
+ I_1(2\sqrt v)=\sqrt v\,A(v),\qquad
+ A(v)=\sum_{k\ge0}\frac{v^k}{k!(k+1)!}.
+\]
+Consequently
+\begin{equation}\label{ratio}
+ \frac{F_b}{G_b}=\pi\,\frac{h\e^{-h-u} A(uh)}{\int_0^1\e^{-ut^2}\dd t}.
+\end{equation}
+\newpage
+\section{The power series inequality}
+We claim that for $u\ge0$ and $h\ge1+u$,
+\begin{equation}\label{scalar}
+ h\e^{-h-u} A(uh)\ \le\ \e^{-1}\int_0^1\e^{-ut^2}\dd t .
+\end{equation}
+Give $K$ the probabilities proportional to $(uh)^k/(k!(k+1)!)$. Shifting the series gives $\E[K(K+1)]=uh$. Hence $(\E K)(\E K+1)\le uh\le h(h-1)$ by Jensen. The logarithmic derivative of the left side in $h$ is $(1+\E K)/h-1\le0$. It suffices to prove
+\[
+ (1+u)A(u(1+u))\le\int_0^1\e^{(2-t^2)u}\dd t .
+\]
+We compare coefficients of $u^n/n!$. They are, respectively,
+\[
+ a_n=\sum_{\substack{0\le k\le n\\2k+1\ge n}}
+ \frac{\binom nk}{(2k+1-n)!},\qquad b_n=\int_0^1(2-t^2)^n\dd t .
+\]
+Let $M_n=\binom n{\lfloor n/2\rfloor}$. By parity of the factorial index, $a_n/M_n$ is at most $\sinh 1$ for even $n$ and $\cosh 1$ for odd $n$. To bound $b_n$ from below, the arithmetic-geometric mean inequality gives
+\[
+ 2-t^2=1+(1-t^2)\ge2\sqrt{1-t^2}.
+\]
+Consequently, with $t=\sin\theta$,
+\[
+ \frac{b_n}{M_n}\ge C_n:=
+ \frac{2^n}{M_n}\int_0^{\pi/2}\cos^{n+1}\theta\dd\theta .
+\]
+The Wallis integral recurrence, obtained by integration by parts, gives
+\[
+ \frac{C_n}{C_{n-2}}=\frac{4n}{n+1}\frac{M_{n-2}}{M_n}
+ =\begin{cases}
+ n^2/(n^2-1),& n\text{ even},\\
+ 1,& n\text{ odd}
+ \end{cases}
+ \qquad(n\ge2).
+\]
+Thus for every odd $n$, $C_n=C_1=\pi/2>\cosh 1$. For every positive even $n$, $C_n\ge C_2=4/3>\sinh 1$. The numerical comparisons follow at once from the exponential series and $\pi>3.1$. Hence $b_n>a_n$ for $n\ge1$, while $b_0=a_0=1$. This proves \eqref{scalar}.
+
+Since $s/r>1$ and $b\ge u$, \eqref{ratio} now implies the desired derivative inequality. Integrating from zero by continuity and using the strict concentric comparison proves Lemma~\ref{gauss}.
+\newpage
+\section{Sharpness and scope}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+By Lemmas~\ref{energy} and \ref{gauss},
+\[
+ H\le\Lab\le\frac{D}{2}+\frac{\pi}{4\e}(G_1+G_2)
+ \le\frac{\e+\pi}{2\e}\,D .
+\]
+If $D>0$ at least one pair is distinct and the middle inequality is strict. To approach the bound take $s>0$ and
+\[
+ P_1=\N(0,1),\qquad Q_1=\N(0,\e^{2s}),\qquad
+ P_2=\N(M,\e^{2s}),\qquad Q_2=\N(M,1).
+\]
+After translating the second source, the pairs are reversals. Consequently $D=G_0(s)$ and $F_1=F_2=F_0(s)$ from \eqref{base}. For fixed $s$ the threshold $M/2$ guesses the source of each observation with error at most $\Phi(-M/(2\e^s))$ under either law. Appending these guessed labels changes either labelled product law by at most twice this error in TV, by coupling. Thus $H\to\Lab$ as $M\to\infty$, and
+\[
+ \lim_{s\downarrow0}\lim_{M\to\infty}\frac{D}{H}
+ =\lim_{s\downarrow0}\frac{2G_0(s)}{G_0(s)+F_0(s)}
+ =\frac{2\e}{\e+\pi}.
+\]
+\end{proof}
+
+\paragraph{Why the two constants occur.}
+For independent standard normals $X,Y$, the local log-scale score is $X^2-1$. The two derivatives at zero in \eqref{base} are
+\[
+ F_0'(0+)=\tfrac12\E|X^2+Y^2-2|=\frac2\e,\qquad
+ G_0'(0+)=\tfrac12\E|X^2-Y^2|=\frac2\pi .
+\]
+The sum of squares is exponential with mean two, while $X-Y$ and $X+Y$ are independent centered normals of variance two.
+
+\paragraph{The parameter in the extremal family.}
+For concentric laws the ratio $F_0/G_0$ decreases strictly with $s$. Indeed $s\coth s$ increases strictly, so the derivative ratio on page~3 decreases. Its weighted average over $(0,s)$ with weight $G_0'$ is $F_0/G_0$ and therefore decreases as well. Among reversed concentric pairs, the worst amplification is approached in the small-scale-change limit.
+\newpage
+\section{A continuum of sharp constants}
+The Gaussian factor has a second interpretation. Squaring a centered normal variable gives a gamma variable of shape $1/2$. In that family the same constant is part of a formula valid at every positive shape.
+
+\begin{theorem}\label{gamma}
+Let $\mathcal F_\alpha$ be the gamma laws with density $\lambda^\alpha x^{\alpha-1}\e^{-\lambda x}/\Gamma(\alpha)$ on $x>0$, with fixed $\alpha>0$ and arbitrary rate $\lambda>0$. For two sources the sharp constant is
+\[
+ c_2(\mathcal F_\alpha)=\frac{2}{1+R_\alpha},\qquad
+ R_\alpha=\frac{2\pi}{\Gamma(\alpha+1/2)^2}
+             \left(\frac{\alpha}{\e}\right)^{2\alpha}.
+\]
+It increases strictly from $2/3$ to $1$ as $\alpha$ ranges from zero to infinity. In particular
+\[
+ c_2(\mathcal F_{1/2})=\frac{2\e}{\e+\pi},\qquad
+ c_2(\mathcal F_1)=\frac{2\e^2}{\e^2+8}.
+\]
+\end{theorem}
+\begin{proof}
+The logarithm turns changes of scale into translations. It acts on all four laws by the same measurable bijection and commutes with mixing. Thus the two-source reduction on page~2 applies. By common rescaling and exchange of the hypotheses the two rates may be taken as $\e^{-s},\e^s$ with $s>0$. Put $k=2\alpha$. The likelihood ratio of the product of two copies crosses one when the sum equals $ks/\sinh s$. The sum has shape $k$, so
+\[
+ F(s)=\frac1{\Gamma(k)}\int_L^U x^{k-1}\e^{-x}\dd x,\qquad
+ L=ks(\coth s-1),\quad U=ks(\coth s+1).
+\]
+Here $U/L=\e^{2s}$ and $U-L=2ks$, so $U^k\e^{-U}=L^k\e^{-L}$. Differentiation gives $F'(s)=2L^k\e^{-L}/\Gamma(k)$.
+
+For the reversed comparison let $X,Y$ be independent gamma variables of shape $\alpha$ and unit rate. Then $G(s)=2\Pr(\e^sX>\e^{-s}Y)-1$. The change of variables to $X+Y$ and $X/(X+Y)$ gives the latter fraction the beta law with parameters $(\alpha,\alpha)$. At threshold $t=1/(1+\e^{2s})$ we have $t'=-2t(1-t)$, so
+\[
+ G'(s)=\frac{4[t(1-t)]^\alpha}{\mathrm B(\alpha,\alpha)}
+       =\frac{2^{2-k}}{\mathrm B(\alpha,\alpha)\cosh^k s}.
+\]
+Writing $v=s\coth s$ and using the gamma duplication formula yields
+\[
+ \frac{F'(s)}{G'(s)}=R_\alpha\bigl(v\e^{1-v}\bigr)^k<R_\alpha .
+\]
+Both distances vanish at zero, and the derivative ratio tends to $R_\alpha$ there. This proves the sharp comparison and the asserted formula for $c_2$.
+\newpage
+Finally $(\log R_\alpha)'=2(\log\alpha-\psi(\alpha+1/2))$ with $\psi=(\log\Gamma)'$. The function $\psi$ is strictly concave on the positive axis, since the Euler product gives $\psi''(x)=-2\sum_{j\ge0}(x+j)^{-3}$. Therefore
+\[
+ \psi(\alpha+1/2)>\int_\alpha^{\alpha+1}\psi(t)\dd t=\log\alpha .
+\]
+Thus $R_\alpha$ decreases strictly. Its limits are $2$ at zero by $\Gamma(1/2)=\sqrt\pi$, and $1$ at infinity by Stirling's formula.
+\end{proof}
+
+\paragraph{A consequence for normal scale families.}
+For centered isotropic normal laws on $\mathbb R^d$ with covariance $\sigma^2 I_d$, passing to squared radius preserves both distances. The conditional direction is uniform and independent of the radius for each law and each mixture. Hence the exact two-source constant is $c_2(\mathcal F_{d/2})$. In dimension one Theorem~\ref{main} shows that allowing arbitrary means leaves this scale-family constant unchanged.
+
+\paragraph{A local inequality.}
+For independent standard normals $X,Y$ let $f(x)=A(x^2-1)+Bx$ for real $A,B$. Then
+\[
+ \E|f(X)+f(Y)|\le\frac{\pi}{\e}\,\E|f(X)-f(Y)|.
+\]
+Indeed apply Lemma~\ref{gauss} to $\N(0,1)$ and $\N(tB,\e^{2tA})$ and divide both distances by $t/2$ as $t\downarrow0$. The density derivative is $f$ times the standard normal density, and the differentiation holds in $L^1$ by Gaussian domination. The pure quadratic case $B=0$, $A\ne0$ realizes equality.
+
+\paragraph{More sources.}
+For arbitrary $n$, the Gaussian infimum is the same with or without source labels. Indeed one may translate each pair together to place the source means arbitrarily far apart, without changing either $D$ or the labelled distance. For fixed $n$ the same coupling argument recovers the labelled distance in the limit. Whether the two-source constant is valid uniformly in $n$ for univariate normal laws with unrestricted variances remains a separate question. The argument above uses the exact four-word expansion \eqref{H}.
+
+\smallskip\small
+\noindent OpenAI's ChatGPT and Codex assisted with proof discovery, checking and writing. This draft has not been formally verified.
+\begin{thebibliography}{1}
+\bibitem{K} A. Kontorovich, \href{https://arxiv.org/abs/2604.03882v1}{\emph{A homogenization principle for total variation}}, arXiv:2604.03882v1 (2026), Theorems 3--4.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1801 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathcal A}
+
+\hypersetup{pdftitle={The sharp total variation bound for Bernoulli homogenization},pdfauthor={Christopher D. Long}}
+\title{The sharp total variation bound\\for Bernoulli homogenization}
+\author{Christopher D. Long}
+\date{15 December 2026}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+Replacing the parameters of each of two Bernoulli products by their
+respective averages increases total variation by a factor of at most
+$9/8$. This proves a conjecture of Kontorovich. The factor is sharp
+in dimension two and is never attained at positive distance.
+For the first and last count thresholds we find the exact constant
+in every dimension. This gives the sharp three-coordinate constant
+in terms of the tribonacci constant. For interior thresholds we
+delete a random coordinate and compare two adjacent atoms of the
+remaining count with those of just two binomial laws.
+A test supported on the empty set and singletons yields stability
+at the extreme thresholds. Given a lower law and a larger mean count
+at most one, we identify the unique closest product with that count.
+\end{abstract}
+
+\section{Homogenization}
+Let $P_p=\bigotimes_{i=1}^n\Ber(p_i)$ for $p\in[0,1]^n$.
+We normalize total variation by $\TV(P,Q)=\sup_A|P(A)-Q(A)|$.
+Equivalently, it is the largest difference of expectations of a
+test with values in $[0,1]$. Given two parameter vectors $p,q$, write
+\[
+ V=\TV(P_p,P_q),\qquad
+ d_n(a,b)=\TV(\Bin(n,a),\Bin(n,b)),\qquad
+ H=d_n(\bar p,\bar q),
+\]
+where bars denote arithmetic means. The count is sufficient within
+a homogeneous product, so $H$ is the total variation after replacing
+the entries of each vector by their average. The ratio $H/V$ can
+exceed one. How large can it be?
+
+\begin{theorem}[Sharp product comparison]\label{P}
+For every $n\ge1$ and $p,q\in[0,1]^n$,
+\[
+                       V\ge\tfrac89 H .
+\]
+The inequality is strict when $H>0$. The constant $8/9$ is optimal
+already in dimension two. In dimension three the optimal lower
+bound for $V/H$ is
+\[
+ c_*=\frac{(1-\tau)^2}{(1-2\tau^2)(1-2\tau/3)^2}
+     =0.92495234653856\ldots,\qquad
+ \tau=\frac{1-\mathcal T^{-1}}2 ,
+\]
+where $\mathcal T>1$ is the root of $\mathcal T^3=\mathcal T^2+\mathcal T+1$.
+\end{theorem}
+
+Kontorovich \cite[Theorem~1.5 and the remarks on pp.~3--4]{K}
+proved that $V/H$ has a positive universal lower bound and gave
+the two-coordinate example forcing the constant to be at most
+$8/9$. He conjectured that this example is sharp. His subsequent
+work gives a constant greater than $.1489$ on arbitrary measurable
+spaces \cite[Theorem~4]{Kgeneral} and places total variation in a
+general theory of $f$-divergence homogenization \cite[Section~7.3]{Klocal}.
+For comparison, a five-outcome construction in
+\cite[Theorem~4.1]{EP} gives a ratio approaching $9/14$.
+
+In a related problem, Kontorovich and Roberts
+\cite[Theorem~1.1 and Corollary~1.2]{KR} prove that the overlap
+$1-H$ after pooling homogeneous blocks is at least the product of
+the block overlaps. Their theorem settles the pooling question on
+p.~4 of \cite{K}. Our proof of Theorem~\ref{P} is independent of
+that comparison.
+
+Earlier work on ordered Bernoulli products \cite{L} minimizes
+the distance at fixed total gap. Here the comparison law depends on
+both means. At the first threshold the key is to generate the upper
+sample by adding an independent set of successes to the lower one.
+A test supported on the empty set and singletons then gives a
+one-variable minimization. The sparse tests and the infinitesimal
+optimization go back to \cite{M}. For a different use of singleton
+probabilities when all parameters are at most $1/(2n)$, see
+Avital, Kontorovich and Salafatinos \cite[Theorem~1.2]{AKS}.
+
+For interior thresholds, differentiation along the line from $q$ to
+$p$ replaces a tail difference by an average of atom probabilities
+after a random deletion. The count after deletion is again a sum
+of independent Bernoullis in distribution. Lemma~\ref{adj} reduces
+the optimization of a weighted pair of adjacent atoms to two
+explicit candidates. The weight must work along the whole line,
+since the test is fixed before observing the data.
+
+The proof of Theorem~\ref{P} occupies Sections~\ref{outer}--\ref{second}.
+We deal with the extreme thresholds first, develop tests for interior
+thresholds and then treat the central ranks and the second rank
+separately. Section~\ref{stability} returns to the sparse test.
+It describes near equality at the extreme thresholds and reduces
+minimization at two prescribed mean counts $0\le y<x\le1$ to a
+finite list of $O(n^2)$ candidates.
+
+\paragraph{Arithmetic conventions.}
+Finite decimals in inequalities are rationals. All numerical
+bounds below use elementary inequalities and polynomial expansions.
+For example, on $0\le u\le5$ the degree-$26$ Taylor sum for
+$\exp u$ has error at most $5u^{27}/(4\cdot27!)$ by the geometric
+series. We give the substitutions for the longer sign checks.
+
+\subsection{Reductions}
+
+Exchange the laws so that $x=\sum p_i\ge y=\sum q_i$ and put
+$\Delta=x-y$. When $\Delta>0$, let $r$ be a threshold at which the event
+of at least $r$ successes realizes $H$. Write $k=r-1$, $j=n-r$.
+
+Let $b_{m,i}(u)=\binom mi u^i(1-u)^{m-i}$ and
+$T_{m,r}(u)=\Prob\{\Bin(m,u)\ge r\}$. By the monotone likelihood ratio property,
+an optimal threshold exists. With $m=n-1=k+j$,
+\begin{equation}\label{kernel}
+ H=T_{n,r}(x/n)-T_{n,r}(y/n)=\int_y^x\chi(s)\dd s,
+ \qquad \chi(s)=b_{m,k}(s/n),\quad \gamma=H/\Delta .
+\end{equation}
+For the threshold formula see also \cite[Proposition~2.3, (2.17)]{AJ}.
+Optimality implies $b_{n,k}(x/n)\le b_{n,k}(y/n)$ and
+$b_{n,k+1}(x/n)\ge b_{n,k+1}(y/n)$. At an interior threshold
+these imply $x>k$ and $y<k+1$.
+
+Zero total gap is immediate. For the product bound assume $p_i\ge q_i$.
+Indeed use independent channels with success probabilities
+$t_i X_i+(1-t_i)q_i$, where $t_i=0$ on nonpositive gaps and a
+common $t_i\in[0,1]$ on positive gaps gives $\sum t_i(p_i-q_i)=\Delta$.
+This preserves both means and cannot increase $V$.
+
+We use Hoeffding's comparison \cite[Theorem~4]{Hoeffding}, also stated in \cite[Theorem~2.1(1)]{TT}. A sum of independent
+Bernoullis of mean $s$ has CDF at integer $i$ at most the matching
+binomial CDF for $i\le s-1$, and at least that CDF for $i\ge s$.
+Hence $y\le k$, $x\ge k+1$ give $V\ge H$.
+
+In the remaining interior cases, reflection (complement and exchange)
+interchanges $k,j$ and allows us to assume
+\begin{equation}\label{strip}
+                             k<y<k+1 .
+\end{equation}
+Indeed if $x<k+1$, the reflected lower mean is $n-x\in(j,j+1)$.
+
+\section{The two extreme thresholds}\label{outer}
+By reflection it suffices to treat at least one success. Write
+\[
+ A_m(x)=(1-x/m)_+^m,\qquad D_m(x,y)=A_m(y)-A_m(x)\qquad (x\ge y\ge0).
+\]
+The case $n=1$ is immediate.
+
+\subsection{The optimal extreme threshold bound}\label{twoext}
+In this subsection only, let $k=n-1\ge1$. For $0\le z<1$ put
+\[
+ R_n(z)=\frac{(1-z/k)^k}{(1-z^2/k)(1-z/n)^k},
+ \qquad \rho_n=\min_{0\le z<1}R_n(z).
+\]
+\begin{theorem}\label{exact}
+For $n\ge2$ and $x>y$,
+\[
+ V>\rho_n\max\{D_n(x,y),D_n(n-y,n-x)\}.
+\]
+The bound is sharp even when the maximizing tail gives $H$.
+The constants increase strictly to one, with $\rho_2=8/9$
+and $\rho_3=c_*$.
+\end{theorem}
+
+Assume coordinatewise order and first let $y<1$.
+Let $a=\min q_i$, $s_i=(q_i-a)/(1-a)$,
+$z=\sum s_i\le y$ and $\delta=\Delta/(1-a)$.
+Put $D=1-\sum q_i s_i>0$, $T=\prod(1-q_i)$.
+We want the same first-order response to every coordinate increase.
+Use the sparse test of \cite{M} at the lower parameters. It takes
+value one on the empty set, $(1-q_i)s_i/D$ on singleton $i$,
+and zero elsewhere. Its values lie in $[0,1]$ since $D-(1-q_i)s_i\ge1-z$.
+
+Generate the upper sample by adding an independent set $J$ to the lower sample,
+including each $i$ independently with probability
+$(p_i-q_i)/(1-q_i)$. The expected test value given $J$,
+divided by its lower expectation $T/D$, is one for $J=\varnothing$,
+$s_i$ for $J=\{i\}$ and zero otherwise. Indeed, if $J=\{i\}$ the test can contribute only when the
+lower sample is contained in $\{i\}$, with probability $T/(1-q_i)$. Thus the conditional ratio is at most
+$\prod_{i\in J}s_i$. Since $(1-s_i)/(1-q_i)=1/(1-a)$, we obtain
+\[
+ V\ge\frac TD\left(1-\prod_i
+ \left(1-\frac{p_i-q_i}{1-a}\right)\right)
+ \ge\frac TD\big[1-(1-\delta/n)^n\big]
+\]
+by independence and AM--GM. The bracket is $\delta g(\delta/n)$, whereas
+\[
+ D_n(x,y)=\Delta(1-y/n)^k g(\delta/(n-z)),\qquad
+ g(v)=\int_0^1(1-tv)^k\dd t .
+\]
+We have $n-y=(1-a)(n-z)$, $\delta\le n-z$ and $D=1-az-(1-a)\sum s_i^2\le1-\sum s_i^2$. Hence by monotonicity of $g$ on $[0,1]$,
+\[
+ \frac{V}{D_n(x,y)}\ge
+ \frac{g(\delta/n)}{g(\delta/(n-z))}
+ \frac{T}{(1-a)D(1-y/n)^k}
+ \ge \frac{\prod(1-s_i)}{(1-\sum s_i^2)(1-z/n)^k}
+ \ge R_n(z).
+\]
+For the last step fix one zero and average the remaining coordinates.
+For a pair $v\pm w$ the variable factor is
+$((1-v)^2-w^2)/(D_0-2w^2)$ with $D_0\le1-2v^2$.
+It increases strictly in $w^2$, since
+$2(1-v)^2-D_0\ge(1-2v)^2>0$.
+
+The ratio of $g$ values exceeds one if $z>0$, and $R_n(0)=1>\rho_n$
+by the derivative below. For $y\ge1$, thin all successes with a common
+probability $t$ maximizing $D_n(tx,ty)$ on $[0,1]$. The derivative
+$x(1-tx/n)^k-y(1-ty/n)^k$ is negative when $ty\ge1$, since
+$s(1-s/n)^k$ decreases above one. Thus $0<t<1$ and $ty<1$.
+Thinning cannot increase $V$, so the same conclusion holds.
+
+\paragraph{The constants.}
+The sign of
+\[
+ \partial_z\log R_n=\frac{2z}{k-z^2}
+ -\frac{k}{(k-z)(k+1-z)}
+\]
+is that of $P=(2z-1)k^2+z(2-3z)k-2z^2(1-z)$.
+For $k=1$, $R_2(z)=[(1+z)(1-z/2)]^{-1}$ has minimum $8/9$
+at $z=1/2$. For real $k\ge2$, $P''<0$ on $[0,1]$, so
+$P'(z)\ge P'(1)=2(k-1)^2$. Also $P(1/2)=(k-1)/4$.
+Thus the unique minimizer $z_n$ lies in $(0,1/2]$.
+For $k\ge2$ the minimizing root is simple. Differentiate there in $k$,
+using $\partial_z R_n=0$ and $\log t>1-1/t$ at
+$t=(1-z_n/k)/(1-z_n/(k+1))$, to get
+\[
+ \frac{\dd}{\dd k}\log \rho_{k+1}>
+ \frac{k z_n}{(k+1)(k-z_n)(k+1-z_n)}
+ -\frac{z_n^2}{k(k-z_n^2)}
+ =\frac{(k-1)z_n^2}{k(k+1)(k-z_n^2)}\ge0.
+\]
+
+For a uniform lower bound, Bernoulli's inequality gives
+$1-z^2/k\le(1-z^2/k^2)^k$, whence
+\[
+ R_n(z)\ge\left(1+\frac{z(1-z)}{nk}\right)^{-k}
+ \ge \e^{-1/(4n)} .
+\]
+In particular $\rho_3>8/9$, and
+$\rho_n>37/40$ for $n\ge4$, whereas
+$c_*\le R_3(16/35)=8037225/8689337<37/40$.
+
+\paragraph{Sharpness and the tribonacci constant.}
+Take $t=z_n/k$ and consider
+\[
+ q=(0,t,\ldots,t),\qquad p=q+\eps\lambda,\qquad
+ \lambda=\frac{(1-kt,t(1-t),\ldots,t(1-t))}{1-kt^2}.
+\]
+The components of $\lambda$ sum to one. Only the empty set loses
+mass to first order. Indeed a nonempty set of $a$ successes
+avoiding the first coordinate has logarithmic derivative
+$(a-1)/(1-kt^2)$ at $\eps=0$, and sets containing the first
+coordinate start at zero. The empty set loses mass at rate
+$(1-t)^k/(1-kt^2)$. Since $kt<1$, threshold one is optimal
+for small $\eps$ and the pooled loss rate is $(1-kt/n)^k$.
+Their ratio is precisely $R_n(z_n)$.
+
+The quantity $v=1-kt$ measures how far the lower mean is below one.
+It is also the numerator of the perturbation of the zero coordinate.
+In this variable the stationarity equation $P=0$ reads
+\[
+ 2v^3+(3k-4)v^2+2(k-1)^2v=k(k-1).
+\]
+At $k=2$ all three coefficients on the left and the constant on the right equal two. Hence $v^3+v^2+v=1$,
+so $v=1/\mathcal T$, $t=\tau$, and $\rho_3=c_*$. In particular
+the reciprocal sharp constant has the simple form
+\[
+                  \frac1{c_*}=\frac{12-2v-4v^2}{9},
+\]
+by reducing powers modulo $v^3+v^2+v-1$.
+
+\paragraph{The three-coordinate interior threshold.}
+It remains to show that the middle threshold in dimension three cannot give a smaller ratio.
+Put $r_i=(p_i+q_i)/2$, $S=\sum r_i$, $z_i=1-2r_i$, $z=\sum z_i$,
+$\lambda_i=(p_i-q_i)/\Delta$, $u=\Delta/2$. At an optimal second
+threshold, $(1-S/3)(1-S)+u^2/9\le0$ by subtracting the two
+binomial masses at one and dividing by $\Delta$. Thus $S\ge1$,
+and reflection gives $S\le2$, so $|z|\le1$.
+The event of at least two successes gives
+\[
+ \frac{V}{\Delta}\ge
+ \frac12\left(1-\sum_{i=1}^3\lambda_i z_jz_k\right)
+ -2u^2\lambda_1\lambda_2\lambda_3,\qquad
+ \frac{H}{\Delta}=\frac12(1-z^2/9)-2u^2/27,
+\]
+where $j,k$ are the indices other than $i$.
+Projection gives $V/\Delta\ge\max_i\lambda_i$. Thus assume
+$\lambda_i<\gamma=H/\Delta$ for all $i$. Set $a_i=1-2\lambda_i$
+and $\eta=1-2\gamma$. Then $\sum a_i=1$ and
+$0\le z^2/9\le\eta<a_i$. The identity
+\[
+ \sum_i\lambda_i z_jz_k
+   =\frac{z^2}8-\frac12\sum_i a_i(z_i-z/2)^2
+\]
+settles $z=0$ by AM--GM. Otherwise Cauchy--Schwarz and convexity give
+\[
+ \sum_i a_i(z_i-z/2)^2\ge\frac{z^2}{4\sum_i 1/a_i},\qquad
+ \sum_i 1/a_i\le2/\eta+1/(1-2\eta).
+\]
+Indeed the maximum on the closed simplex $a_i\ge\eta$ is at a
+permutation of $(\eta,\eta,1-2\eta)$. Hence by AM--GM
+\[
+ \frac VH\ge1-\frac{z^2(1-3\eta)^2}{36(1-\eta)(2-3\eta)}
+ \ge\frac{119}{120}.
+\]
+Use $z^2\le\min(9\eta,1)$. The bound on the loss is largest at
+$\eta=1/9$, since $\eta(1-3\eta)^2$ increases up to that point
+and $(1-3\eta)^2/((1-\eta)(2-3\eta))$ then decreases.
+
+Some loss really occurs here. Take $q=(1/3,1/3,1/3)$ and
+$p=(1/2,1/2,1/2-d)$ with $0<d\le5/54$. The largest singleton mass
+under $p$ is $1/8+d/4\le4/27$, and the smallest doubleton mass
+is $1/8-d/4>2/27$. Hence the event of at least two successes is
+optimal, as it also is after homogenization. Its probabilities give
+\[
+ V=1/2-d/2-7/27,\qquad H=V+2d^3/27.
+\]
+At $d=5/54$ this gives $V/H=413343/413468$.
+
+\section{Tests at interior thresholds}
+We now assume $k,j\ge1$ and $n\ge4$. We refer to threshold $r$
+as rank $r$, reflecting to put the smaller of $k,j$ first when
+convenient. The orientation used in \eqref{strip} will be specified
+separately.
+
+\subsection{Adding a common bit}
+
+For positive integers $a,b$ put
+\[
+ \M_{a,b}=b_{a+b,a}(a/(a+b)),\qquad
+ E_a=(1+1/a)^a,\quad C_a=1-\frac{1}{2(a+1)} .
+\]
+We have $\M_{a+1,b}/\M_{a,b}=E_a/E_{a+b}$, $E_a\uparrow\e$
+and $C_a\ge E_a/\e$. Indeed
+\[
+ F(a):=\log(\e/E_a)=\int_0^1\frac{u}{a+u}\dd u
+ \ge\int_{1/2}^1\frac{1}{a+u}\dd u=-\log C_a ,
+\]
+by moving the weight to the right. We write $M=\M_{k,j}$ and $\psi_a(s)=\e^{-s}s^a/a!$.
+
+Assume \eqref{strip}. If $\Delta\ge1$, adjoin a common
+independent Bernoulli of mean $t=k+1-y$. The lower mean is now
+$k+1$ and the upper mean at least $k+2$. Hoeffding at threshold
+$k+2$ gives
+\[
+ V\ge\int_y^x b_{n,k+1}((s+t)/(n+1))\dd s .
+\]
+The ratio of this integrand to $\chi(s)$ is increasing, with
+logarithmic derivative
+\[
+ \frac{s-kt}{s(s+t)}+
+ \frac{j(1-t)}{(n-s)(n+1-s-t)}\ge0 .
+\]
+At $s=y$ the numerator equals $\M_{k+1,j+1}$, while
+$\chi(y)\le\M_{k,j}$. Hence $V/H\ge E_kE_j/(E_m E_n)$.
+
+\subsection{Random deletion}
+
+For any $\Delta>0$ put $w_i=(p_i-q_i)/\Delta$ and
+$p_i(t)=q_i+t\Delta w_i$. Delete a random index $i$ with probabilities
+$w_i$, independently of the observations, writing $Y_t$ for the
+remaining count under $P_{p(t)}$. For each integer $\ell$, the
+full count $N$ satisfies
+\begin{equation}\label{deriv}
+ \Prob_p\{N>\ell\}-\Prob_q\{N>\ell\}
+ =\Delta\int_0^1\Prob\{Y_t=\ell\}\dd t
+\end{equation}
+by differentiation. The identity persists on adding the same
+independent bit to $N$ and $Y_t$.
+
+For each $t$, $Y_t$ is itself Poisson--binomial of degree $m$.
+Indeed its generating polynomial is
+$\prod_i L_i(z)\sum_i w_i/L_i(z)$ with
+$L_i(z)=1-p_i(t)+p_i(t)z$. For distinct interior parameters and
+positive weights the decreasing rational sum has one zero between
+successive negative poles. The other cases follow by approximation
+and compactness. This is the random-deletion argument of
+\cite[proof of Lemma 2.2]{L}.
+
+In particular $V/\Delta$ dominates the average response
+$\int_0^1\E\pi_{Y_t}\dd t$ of any probability vector $\pi$ on
+$\{0,\ldots,m\}$, by mixing the corresponding thresholds. Write
+\[
+ r_i=(p_i+q_i)/2,\quad S=(x+y)/2,\quad
+ \alpha=\sum_i w_i r_i,\quad U=S-\alpha .
+\]
+The mean of $Y_t$ runs affinely over $[\ell,h]$ with
+\[
+ \ell=y-\sum_iw_iq_i,\quad h=x-\sum_iw_ip_i,\quad
+ (\ell+h)/2=U,\quad \lambda=h-\ell=\Delta(1-\sum_iw_i^2)
+ \le m\Delta/n.
+\]
+Projection on coordinate $i$ gives $w_i\le V/\Delta$. If $\lambda=0$,
+one $w_i$ equals one and $V\ge\Delta\ge H$. Henceforth $\lambda>0$.
+
+\paragraph{Fixed-mean reduction.}
+For a given mean, the largest and smallest expectations of
+an arbitrary function of a Bernoulli sum are attained by a
+shifted binomial, possibly padded with zero parameters.
+
+This is the fixed-mean reduction of Hoeffding \cite{Hoeffding}. Among minimizers, choose one with the fewest interior parameters.
+For a pair of interior parameters with fixed sum, the expectation is
+a constant plus a multiple of their product, by symmetry and
+multiaffinity. At unequal interior parameters a minimum would require
+this multiple to vanish, allowing one coordinate to be pushed to
+the boundary. So all interior parameters are equal. The same proof applies to a maximum.
+We will repeatedly compare two such laws of different degrees by
+padding the shorter one with zeros and using Hoeffding.
+
+\begin{lemma}[Two adjacent atoms]\label{adj}
+Let $Z$ be a sum of $k+j$ independent Bernoulli variables with mean
+$k+s$, where $k,j\ge1$ and $0\le s\le1$. Put
+$Z_v\sim\Bin(k+v,(k+s)/(k+v))$. If $0\le t\le1/2$ and
+$F(Z)=(1-t)\Prob(Z=k)+t\Prob(Z=k+1)$, then
+\[
+                    F(Z)\ge\min\{F(Z_1),F(Z_j)\}.
+\]
+Both candidates are feasible, by padding with zeros.
+For $1/2\le t\le1$ and $j\ge2$, reflection gives the same
+conclusion with $Z_1$ replaced by $k+\Bin(j,s/j)$ in distribution.
+\end{lemma}
+\begin{proof}
+Take $0<s<1$ by continuity. The fixed-mean reduction gives a
+minimizer of the form $k-u+\Bin(u+v,(u+s)/(u+v))$, with
+$0\le u\le k$, $1\le v\le j$. At fixed $v$ the mass at $k$ equals
+\[
+ A_{u,v}=\M_{u,v}(1+s/u)^u(1-s/v)^v
+\]
+with the limiting convention for $u=0$. This decreases in $u$ since
+\[
+ \log\frac{A_{u+1,v}}{A_{u,v}}=
+ \int_0^s\frac{z\dd z}{(u+z)(u+1+z)}
+ -\int_0^1\frac{vz\dd z}{(u+z)(u+v+z)}\le0.
+\]
+The sum of the two masses is minimized at $u=k$ by Hoeffding,
+applied in degree $k+v$. The test is $(1-2t)$ times the first
+mass plus $t$ times their sum. Thus it suffices to take $u=k$.
+
+Put $L_v=(v-s)/A_{k,v}$. Then
+\[
+       F(Z_v)=\frac{(1-t)(v-s)+tv(k+s)/(k+1)}{L_v}.
+\]
+Since the numerator is affine, it suffices to prove discrete
+convexity of $L_v$. Up to a constant independent of $v$,
+\[
+ L_v=\frac{(v+1)^v}{(v-s)^{v-1}}\prod_{i=1}^{k-1} E_{v+i},
+ \qquad E_x=(1+1/x)^x .
+\]
+First take $k=1$ and extend the formula to real $v>1$. For $v\ge2$ we prove convexity. Write
+\[
+ X=\partial_v\log L_v=\frac{1-s}{v-s}
+   +\log\frac{v+1}{v-s}-\frac1{v+1}.
+\]
+The derivative of $L_v''/L_v=X^2+\partial_v X$ with respect to
+$s$ is $2(1-s)(X-1/(v-s))/(v-s)^2$. The bracket decreases in $s$
+with derivative $-s/(v-s)^2$, so it suffices to check the endpoints.
+At $s=0$, use $X=1/v+I$ with $I=\int_0^1 z/(v+z)^2\dd z$ and $\partial_v I\ge-2I/v$.
+At $s=1$ use
+\[
+ X\ge 2/v+2/(3v^3)-1/(v+1)
+ \ge\sqrt{2/(v^2-1)-1/(v+1)^2}=\sqrt{-\partial_v X}.
+\]
+For the second inequality, squaring and clearing denominators gives
+$3w^5+27w^4+94w^3+151w^2+99w+9\ge0$ for $w=v-2$.
+At the remaining integer step,
+\[
+ L_1+L_3-2L_2=2+64/(3-s)^2-18/(2-s)
+     =\frac{2(1-s)(1+s)^2}{(2-s)(3-s)^2}\ge0
+\]
+in the displayed normalization.
+
+Finally $L_v/v$ increases, since $X\ge X|_{s=0}\ge 1/v$ and
+the $E$ factors increase. Multiplication by any $B_v=E_{v+i}$,
+$i\ge1$, preserves discrete convexity here. Indeed
+$E'_x=E_x\int_0^1 z/(x+z)^2\dd z$ gives
+\[
+ \frac{B_{v+1}-B_v}{B_v-B_{v-1}}\ge
+ \left(\frac{v}{v+1}\right)^2\ge
+ \frac{v-1}{v+1}\ge\frac{L_{v-1}}{L_{v+1}} .
+\]
+Multiply out and use $L_{v-1}+L_{v+1}\ge2L_v$ to finish.
+\end{proof}
+
+\section{The central ranks}
+Reflect to arrange $2\le k\le j$. We first prove the bound for
+$k\ge4$. The short-gap argument will also dispose of much of
+$k=2,3$. When $\Delta\ge1$ the comparison after adding a common
+bit works in either orientation, so we will state explicitly
+which of the two indices occurs first.
+
+\subsection{Rank five and higher}
+
+Assume $j\ge k\ge4$.
+For $\Delta\ge1$ the common-bit bound above suffices. Indeed
+\[
+ \frac{E_kE_j}{E_mE_n}\ge (E_k/\e)\exp(-1/(8k^2))>8/9
+\]
+since $1/(j+u)-2/(m+1/2+u)\le1/(4k^2)$.
+
+\paragraph{Short gaps, $\Delta\le1$.} We use a half-unit extension of Hoeffding's central atom comparison.
+If a Poisson--binomial of degree $a+b$, $a,b\ge1$, has mean $a+z$ with
+$|z|\le 1/2$, its atom at $a$ is at least the matching binomial
+atom. By fixed-mean reduction, it suffices to show that
+$R_{a,b}(z)=b_{a+b,a}((a+z)/(a+b))$ decreases when $a$ or $b$
+is increased by one at fixed $z$ with the other index positive.
+If an initial index is zero, increase it first (two zeros give
+the trivial deterministic case). By symmetry only increasing $a$
+with $b\ge1$ matters. The ratio is
+\[
+ \frac{R_{a+1,b}(z)}{R_{a,b}(z)}
+ =\frac{(1+z/(a+1))(1+1/(a+z))^a}{E_{a+b}} .
+\]
+For $a=0$ this is at most $3/4$, with $z=0$ interpreted by continuity. Otherwise the log numerator has
+derivative $z/((a+z)(a+1+z))$ and is largest at $-1/2$.
+For $a=1$ that numerator equals $E_2$. For $a\ge2$ its log
+excess over $\log E_a$ is at most $1/(8(a^2-1/4))$, whereas
+\[
+ \log(E_{a+1}/E_a)=\int_0^1 \frac{u\dd u}{(a+u)(a+1+u)}
+ \ge\frac{1}{2(a+1)(a+2)}\ge\frac1{8(a^2-1/4)}.
+\]
+This proves the comparison. Its radius $1/2$ is sharp. For mean
+$1+s$ the atom at one of two equal trials padded by zero falls
+below the matching three-trial atom as soon as $1/2<s<1$.
+
+Let $S=(x+y)/2$, $U=(\ell+h)/2$, and
+$\lambda=h-\ell\le m\Delta/n$. Activity implies $S\ge k$ since
+$b_{n,k}((k+z)/n)\ge b_{n,k}((k-z)/n)$ for $0\le z\le k$ by the series for $\operatorname{arctanh}$
+and monotonicity on the left of the mode. Also,
+putting $a=k+1$, if $S\ge a$ then
+\[
+ 1\le\frac{a}{\Delta}\log(x/y)
+ \le \frac a S\left(1+\frac{\Delta^2}{12(S^2-\Delta^2/4)}\right),
+ \qquad S-a\le\frac{\Delta^2}{11a}.
+\]
+Here the first inequality follows from activity at $a$ and
+$\log((n-y)/(n-x))\ge\Delta/(n-S)$, and the second from the
+series for $\operatorname{arctanh}$.
+
+Now $S-1\le U\le S$. Also $\alpha\ge(\Delta/2)\sum w_i^2\ge\Delta/(2n)$. If $U>a$ first thin all observations with
+retention probability $\rho=a/U$, otherwise take $\rho=1$.
+The deletion means now have midpoint $\rho U\in[k-1,k+1]$ and
+width $\rho\lambda$. Set $A=k$ if $U\le k$ and $A=k+1$ otherwise. Add a common
+bit of mean $A-\rho U$ and put $B=n-A$. The half-unit comparison, the
+deletion identity and the arithmetic-geometric mean bound
+\[
+ \frac{R_{A,B}(z)+R_{A,B}(-z)}{2\mathcal M_{A,B}}
+ \ge (1-z^2/A^2)^{A/2}(1-z^2/B^2)^{B/2}
+ \ge1-\frac{z^2}2(1/A+1/B)
+\]
+give
+\[
+ V/\Delta\ge \rho\,\mathcal M_{A,B}
+ \bigl(1-(1/A+1/B)\lambda^2/24\bigr).
+\]
+If $A=k$, then $\rho=1$ and this is at least
+$M(E_2/E_4)(1-5/144)>8M/9$ even for $k\ge2$, since
+$F(j)-F(m)\le F(j)-F(2j)\le F(2)-F(4)$.
+
+For $A=k+1$ put $D=1/(k+1)+1/j$. We claim
+$\gamma/M\le1-D\lambda^2/24$. Indeed $\gamma/M$ averages
+$f(z)=(1+z/k)^k(1-z/j)^j$ on an interval of length $m\Delta/n$.
+For $0\le z\le1/2$ we have $f(-z)\le f(z)$ and by Jensen
+\[
+ -\log f(z)=\int_0^z u\left(\frac1{k+u}+\frac1{j-u}\right)\dd u
+ \ge \frac{z^2}2 D',\qquad D'=1/(k+1/3)+1/j.
+\]
+Since $D'-D\ge (D')^2/16$ for $j\ge k\ge2$,
+$f(\pm z)\le 1-Dz^2/2$. Outside $[-1/2,1/2]$ keep the
+endpoint bound by unimodality. The average of this majorant is
+largest on the centered interval, proving the claim. Consequently
+\[
+ V/H\ge\rho E_k/E_m\quad(k\ge2),\qquad
+ \rho E_k/E_m\ge (1-1/275)E_4/\e>8/9\quad(k\ge4).
+\]
+
+\paragraph{A comparison for the next two ranks.}
+For $k=2,3$ and $j\ge k$ with $\Delta\ge1$,
+suppose \eqref{strip} holds and write $y=k+h$. At gap one the
+common bit gives numerator $A$ and denominator $H_h$ where
+\[
+ A=\int_0^1 b_{n,k+1}((k+1+t)/(n+1))\dd t,\qquad
+ H_h=\int_0^1\chi(k+h+t)\dd t .
+\]
+By the common-bit calculation the ratio of the integrands increases with $t$, so $A/H_h$
+is a lower bound for $V/H$ at every gap at least one.
+Also $H_h$ decreases with $h\ge0$ on its domain, by log concavity
+and $\chi(k)/M=E_j/E_m\ge E_k/E_m=\chi(k+1)/M$.
+
+For $n\ge9$ we can bound this ratio by its Poisson limit. Put
+$K_r(t,N)=b_{N-1,r}((r+t)/N)/\psi_r(r+t)$. Then
+$(\log K_r)'=(1-t)/(N-r-t)$, so $K_k(h+t,n)\le K_k(1,n)$ and
+\[
+ K_{k+1}(t,n+1)\ge K_{k+1}(0,n+1)
+ \left(1+\frac{t-t^2/2}{n-k}\right),\qquad 0\le t\le1.
+\]
+Since $K_{k+1}(0,n+1)/K_k(1,n)=E_{n-k-1}/E_n$ and
+$\psi_{k+1}(k+2)/\psi_{k+1}(k+1)>.872$, integration gives
+\begin{equation}\label{poisson}
+ \frac A{H_h}\ge
+ \underbrace{\left(1-\frac{k+1}{2n(n-k-1)}\right)
+ \left(1+\frac{.872}{3(n-k)}\right)}_{>1}
+ \frac{\int_0^1\psi_{k+1}(k+1+t)\dd t}
+      {\int_0^1\psi_k(k+h+t)\dd t}.
+\end{equation}
+Here we used the integral formula for $F$ to bound the ratio of the
+$E$'s. After subtraction of one the prefactor has a numerator
+with positive coefficients in $n-9$ for both $k=2,3$.
+The integrals can be evaluated by
+$-\frac{\dd}{\dd u}\sum_{i=0}^r\psi_i(u)=\psi_r(u)$.
+
+\subsection{Rank four}
+Let $k=3$, $j\ge3$. The same analytic argument works with a few
+refinements. We use
+\[
+ E_3/\e>.872,\quad E_3/E_{25}>8/9,\quad E_3/E_{25}<.89,
+ \qquad E_j/E_m\ge1-3/(2jm)
+\]
+by the integral formula for $F$. Also $M\ge 3^3/(6\e^3)>.224$.
+
+\paragraph{An exact atom envelope.}
+For a Poisson--binomial of degree $k+j$ and mean $k+s$ with
+$0\le s\le1$, its atom at $k$ is at least
+\[
+ \min\left\{R_{k,j}(s),
+       (1-s)\left(1-\frac{1-s}{k+1}\right)^k\right\}.
+\]
+This is Lemma~\ref{adj} with $t=0$.
+
+\paragraph{Short gaps.}
+Suppose $\Delta\le1$ and $U>3$ (the case $U\le3$ was covered
+above). For $U\le4$, $m\le25$ the previous centered bound suffices.
+If $m\ge26$, $U=3+\delta$ with $0<\delta\le.4$, use the
+atom envelope directly. For $-.5\le z\le.9$ we have
+\[
+ \frac{\Prob(Y_t=3)}M\ge 1-.235 z^2-4(z-.74)_+,
+ \qquad z=\E Y_t-3 .
+\]
+Indeed $R_{3,j}(z)/M\ge1-(1/2.5+1/(j-.9))z^2/2$ by integration.
+For $z\le0$ use the half-unit comparison. For $z\ge0$ the second
+candidate $q=(1-z)(1-(1-z)/4)^3$ satisfies
+$q/M\ge q/.24$ since $M\le\mathcal M_{3,23}<.24$.
+On $[0,.74]$, $q/.24-1+.235z^2$ is decreasing with positive
+endpoint value since $q'=-z(1-(1-z)/4)^2$. Beyond $.74$ its derivative
+is at least $-1/.24+.47\cdot.74>-4$. Averaging yields
+\[
+ V/(M\Delta)\ge1-.235(.4^2+1/12)-2(.16)^2>8/9
+\]
+since the average of the convex positive part is largest at
+$\delta=.4$, $\lambda=1$.
+
+For $U\ge3.4$ and $m\ge26$ use the centered bit at $4$.
+Set $w=m\Delta/n\ge\lambda$. Now $f(z)\le1-z^2/8$ on
+$[-1,1]$ by the previous Jensen argument with
+$D'=1/(3+2/3)$. Cap this bound at $|z|=1$ outside that interval.
+The midpoint $mS/n-3$ of the target interval is at least
+$r=.4-3.4/n$. Thus $\gamma/M\le1-(r^2+w^2/12)/8$.
+If $U\le4$, the asserted inequality follows from
+\[
+ .872\left(1+\frac1{2n}\right)
+ \left(1-\frac{w^2}{24}(1/4+1/j)\right)
+ >\frac89\left(1-\frac{r^2+w^2/12}{8}\right).
+\]
+Indeed $\e/E_m\ge1+1/(2n)$, and the displayed inequality follows
+by expansion at $w=0,1$ using $j=n-4$, $n\ge27$.
+If $U>4$, then $S-U\ge\Delta/(2n)$ and $S-4\le\Delta^2/44$
+force $n\ge22$. For this case (including $m\le25$) take $r=1/2$
+and replace the left side above by the smaller bound
+$.872(1-1/176)(1-(1/4+1/18)w^2/24)$, still sufficient
+at $w=0,1$.
+
+\paragraph{Long gaps.}
+Let $\Delta\ge1$. Use the strip and add the bit of mean
+$1-h$ if the lower mean on the chosen side is $K+h$, $0<h<1$,
+where $(K,J)$ is $(3,j)$ or $(j,3)$ after reflection.
+For this comparison it suffices to take $\Delta=1$ since the
+integrand ratio increases. In the reflected case $(K,J)=(j,3)$
+the numerator per unit gap is at least
+\[
+ M\frac{E_j}{E_m}\int_0^1
+ (1+z/(j+1))^{j+1}(1-z/3)^3\dd t,
+ \qquad z=\frac{nt-j-1}{n+1}.
+\]
+The integrand is at least $1-(1/j+(n+1)/(3n))z^2/2$ by
+integration. Hence the ratio is at least
+\[
+ \left(1-\frac{3}{2jm}\right)
+ \left(1-\left(\frac1j+\frac{n+1}{3n}\right)
+ \frac{(j+1)^3+27}{6n(n+1)^2}\right)>8/9.
+\]
+After clearing denominators the difference has positive
+coefficients in $j-3$.
+
+Suppose $(K,J)=(3,j)$. Use the notation of \eqref{poisson}.
+At $h=0$ the integrand ratio starts at $E_3/E_n$ and increases.
+As $H_h\le H_0$, this settles $n\le25$. Take $n\ge26$.
+For $h\ge.1$ use monotonicity of $H_h$ and the Poisson ratio at $.1$, which exceeds $.894$.
+We will also use $\chi(3)=\mathcal M_{3,n-3}>.224$ and
+$\chi(3+t)\ge\chi(3)(1-.2t^2)$ for $0\le t\le1.1$.
+Indeed $(\log\chi)'(3)>0$ and
+$(\log\chi)''(3+t)\ge-1/3-j/(j-.1)^2>-.4$.
+
+Finally let $0<h<.1$ and return to the actual gap $\Delta\ge1$.
+Hoeffding applies to the upper-law tail at four. The lower-law tail
+exceeds the homogeneous one by at most $.0224$. Indeed an extremal
+candidate has tail at $a+1$ in $\Bin(a+b,(a+h)/(a+b))$ with
+$0\le a\le3$, $b\ge1$. For $a\ge2,b\ge2$ its derivative is
+at most $\mathcal M_{2,1}=4/9$. At $h=0$ it is no larger than
+the homogeneous tail by Hoeffding, and the latter has derivative
+$\chi(3+h)\ge.224(1-.002)>.222$. For $b=1$ the candidate is
+at most $(3.1/4)^4<.361$. For $a=0$ use Markov, and for
+$a=1,b\ge2$ its value at zero is at most $1-2/\e$ (add zeros
+and apply Hoeffding), with derivative at most $1/2$.
+In these remaining cases compare with the homogeneous tail
+at $h=0$, at least $11/32$ by padding six trials of mean $1/2$.
+As $H\ge H_{.1}\ge.224\int_0^1(1-.2(t+.1)^2)\dd t>.204$,
+the claimed bound follows.
+
+\subsection{Rank three, long gaps}
+Let $k=2$, $j\ge2$ and $\Delta\ge1$. Use the strip and notation of the preceding subsection. In the reflected case $K=j\ge3$, $J=2$
+the same argument gives
+\[
+ \left(1-\frac1{jm}\right)
+ \left(1-\left(\frac1j+\frac{n+1}{2n}\right)
+ \frac{(j+1)^3+8}{6n(n+1)^2}\right)>8/9
+\]
+by clearing denominators and expanding in $j-3$.
+
+Suppose $K=2$ (including $j=2$) and write $h=y-2$.
+Use the same $A,H_h$ as in \eqref{poisson}. For $5\le n\le8$,
+substitution gives $A/H_0>.893$. Take $n\ge9$.
+The Poisson ratio in \eqref{poisson} exceeds $.8825$
+at $h=.21$ and $.8915$ at $h=.25$. This proves the claim
+for $h\ge.25$.
+
+For $.21\le h\le.25$ improve the common-bit bound by $.0027$.
+The lower augmented law has mean $3$ with one fixed bit of
+parameter $p=1-h$. Its tail at four is below the matching
+binomial tail by at least $.0027$. To see this, fix the bit
+and maximize the tail on the remaining trials. Fixed-mean
+reduction leaves $2-u$ certain successes and $u+b$ equal
+trials of parameter $r=(u+1-p)/(u+b)$, $0\le u\le2$, $b\ge1$.
+For $b\le4$, there are at most seven trials including the bit,
+and Hoeffding gives the claim since the matching tail in degree
+nine exceeds that in degree seven by more than $.0027$.
+
+For $b\ge5$ vary the fixed parameter $p$ while holding the total
+mean fixed. If $L(p)$ is the resulting tail, differentiation gives
+\[
+ -L'(p)=(p-r)\frac{(u+b)p}{(u+1)(b-1+p)}
+ b_{u+b-1,u}(r).
+\]
+On $1/2\le p\le.74$, $r\le3/8$ and the binomial mean is
+$u+1-p-r$, within half a unit of $u$. Thus its atom at $u$ is
+at least $1/4$ by the half-unit argument, increasing the two
+indices to $2$ and infinity and using
+$\min_{|z|\le.5}\psi_2(2+z)>1/4$.
+The derivative $L^{\prime}(p)$ remains nonpositive up to the actual $p$. Apply
+Hoeffding at $p=1/2$ and integrate to get the required deficit
+since $\int_{.5}^{.74}(p-3/8)p\dd p/12>.003$.
+At gap one this proves the desired comparison since
+$.8825H_h+.0027>8H_h/9$ by $H_h\le M\le.375$.
+For larger gaps the integrand ratio is increasing, and at
+$t=1$ it is already above $8/9$ since
+$K_3(1,n+1)\ge K_2(1,n)$ by the preceding estimates and
+$\psi_3(4)/\psi_2(3.21)>.93$.
+
+Finally suppose $0<h<.21$. Here $K_2(t,n)\ge1$ on $[0,1.21]$.
+Indeed $\log K_2(0,n)\ge2/n-1/(n-1)>0$ by
+$\log(1-x)\ge-x-x^2/(2(1-x))$ and $\log(K_2(1.21,n)/K_2(0,n))\ge 1/(2(n-2))-.21^2/(2(n-3.21))>0$.
+Thus $H\ge H_{.21}>.24$ by the Poisson integral and
+$\chi(2+h)\ge \psi_2(2.21)>.267$.
+Hoeffding applies at the upper endpoint. The lower homogeneous
+tail at three is at least $.320+.267h$ by padding seven trials
+and integrating. The lower-law tail exceeds this homogeneous
+tail by at most $.025$. Indeed the fixed-mean candidate is the
+tail at $a+1$ in $\Bin(a+b,(a+h)/(a+b))$, $0\le a\le2$,
+$b\ge1$. At $a=2,b\ge3$ its derivative is at most
+$\mathcal M_{2,2}=.375$ and at $h=0$ Hoeffding applies.
+For $a=2,b=1,2$ the derivatives are at least $.375$ and
+the values at $h=.21$ are below $.4$. For $a=1,b\ge2$ the
+tail is at most $1-2/\e+h/2$ by padding at zero and bounding
+the derivative. For $a=1,b=1$ it equals $(1+h)^2/4$, and for
+$a=0$ use Markov. Since $.025<.24/9$, this proves the claim.
+
+\subsection{Rank three, short gaps}
+
+\begin{lemma}
+Let $j\ge5$, $m=j+2$ and $P(u)=b_{m,2}(u/m)$.
+For a Poisson--binomial $Y$ of degree $m$ and mean
+$3/2\le u\le19/6$,
+\[
+ 6\Prob(Y=2)+3\Prob(Y=3)\ge8P(u)-uP'(u).
+\]
+\end{lemma}
+\begin{proof}
+The right side is the matching binomial expression. Take nonintegral
+$u$ by continuity. By fixed-mean reduction a minimizer consists
+of $a$ certain successes and $b$ fractional trials, each of mean
+$t/b$, $t=u-a$, with the rest zero. Averaging an unequal pair decreases $2\Prob(Y=2)+\Prob(Y=3)$
+if $2R_0+R_3<3R_1$, where $R_i$ are the count probabilities
+on the remaining coordinates. This follows by expansion in the
+two parameters at fixed sum.
+
+Suppose $a=0$, $6\le b<m$, and pair a fractional parameter
+with zero. Or suppose $a=1$, $u>2$, and pair a fractional
+parameter with the certain success. In either case
+\[
+ \frac{2R_0+R_3}{R_1}
+ =\frac{2(b-t)}{(b-1)t}+\frac{(b-2)(b-3)t^2}{6(b-t)^2}<3 .
+\]
+Indeed this is convex in $t$. Check $t=3/2,19/6$ at $b\ge6$
+in the first case and $t=1,13/6$ at $b\ge4$ in the second by
+clearing denominators and expanding in $b-6,b-4$ respectively.
+For $b=2,3$ in the second case the last term vanishes and the first is below two.
+
+For $a=0$ and $2\le b\le5$ simply increase $b$ by one.
+Directly,
+\[
+ D_b(u)=2b_{b,2}(u/b)+b_{b,3}(u/b)
+ > D_{b+1}(u).
+\]
+Here $b_{2,3}=0$. Substitute $u=(9+19x)/(6+6x)$ to get
+positive coefficients after clearing denominators in each case.
+At the other extreme, $a=3$ gives response at least
+$4-u\ge5/6$ by Markov, larger than $D_5(u)\le.8064$
+for $3\le u\le19/6$.
+
+If $a=2$, pair a certain success and a fractional parameter.
+If $a=1$, $u<2$ and $b<m-1$, pair a zero and a fractional
+parameter. In both cases $R_0=0$ and the other coordinates
+include a certain success, with $t\le7/6$. Thus
+$R_3/R_1=\binom{b-1}2(t/(b-t))^2<3$.
+Only $a=1$, $u<2$, $b=m-1$ remains. Here the ratio to the
+matching binomial response equals, with $z=u-2$,
+\[
+ \frac{3E_{j+1}(1+z)((5+z)j-4z)}
+        {(2+z)^2((8+z)j-6z)}\ge1.
+\]
+Use $E_{j+1}\ge5/2$, clear denominators, and substitute
+$z=-1/(2+x)$, $j=5+w$ to obtain nonnegative coefficients.
+\end{proof}
+
+Return to $k=2$, $\Delta\le1$. If $U\le2$ the centered bit
+already suffices. For $U\le3$, $n\le7$ the same holds since
+$E_2/E_6>8/9$. If $U>3$, then $\Delta/(2n)\le S-U<\Delta^2/33$,
+so $n\ge17$. Thus take $n\ge8$ and $U=2+\delta$, $\delta>0$.
+Write $b=m/n$, $w=b\Delta\ge\lambda$.
+
+If $\delta\le.05$, the single atom at two suffices.
+For $-.5\le z\le.55$ the atom envelope and half-unit bound give
+$\Prob(Y_t=2)\ge M(1-.45z^2)$ for $z=\E Y_t-2$.
+Indeed $1/1.5+1/(5-.55)<.9$ and the other candidate at
+$.55$ exceeds $\mathcal M_{2,5}$. Average to obtain
+$V/(M\Delta)\ge1-.45(.05^2+1/12)>8/9$.
+
+Suppose $.05\le\delta\le2/3$. Write an overline for the average
+over the deletion interval of midpoint $U$, width $\lambda$.
+The function $P$ is concave on $[5/4,19/6]$ since
+$(m-1)(u-2)^2\le2j$ there. Its average on every interval centered
+at $U$ of width at most one decreases as the midpoint moves right.
+Indeed for $0<s\le1/2$,
+\[
+ \frac{P(U+s)}{P(U-s)}
+ \le\left(\frac{2.05+s}{2.05-s}\right)^2\e^{-2s}\le1
+\]
+by monotonicity of $\operatorname{arctanh}(t)/t$ and
+$2\log(51/31)<1$, and use log concavity for larger midpoints.
+In particular $\overline{P'}\le0$.
+
+Set $c=\max(0,U-bS)\le U/n$. The target $\gamma$ averages
+$P$ over width $w$ at $bS$. Moving its midpoint left to $U-c$
+if necessary and then decreasing the width to $\lambda$ gives
+\[
+ \gamma\le\overline{P(u-c)}\le\overline P-c\overline{P'}.
+\]
+The translation uses global log concavity. After translation the intervals used for width reduction and the tangent bound lie in
+$[5/4,19/6]$ since $U-c\ge bU$. The preceding lemma and
+the strict opposite monotonicity of $u,P'$ now give
+\[
+ 9V/\Delta\ge 8\overline P-\overline{uP'}
+ >8\overline P-U\overline{P'}
+ \ge8\overline P-8c\overline{P'}\ge8\gamma.
+\]
+
+Finally if $\delta\ge2/3$, apply the centered bit at three.
+For $U\le3$ take $(d,D_0,\rho_0)=(2/3,.315,1)$.
+For $U>3$ take $(d,D_0,\rho_0)=(4/5,.295,98/99)$, so
+$\rho_0\le\rho$. Put $r=d-(2+d)/n$ and
+$D=D_0+1/(2j)$. On $|z|\le d+1/2$,
+$f(z)\le1-Dz^2/2$ by the Jensen argument above since
+\[
+ D'=(2+2(d+1/2)/3)^{-1}+1/j,\qquad
+ D'-\tfrac14(d+1/2)^2(D')^2\ge D.
+\]
+The target midpoint $bS-2$ is at least $r$. Capping the
+majorant outside this interval and comparing with the average
+centered at $r$, we find $\gamma/M\le1-D(r^2+w^2/12)/2$.
+Thus the centered estimate suffices by
+\[
+ .8277\left(1+\frac1{2n}\right)\rho_0
+ \left(1-\frac{w^2}{24}(1/3+1/j)\right)
+ >\frac89\left(1-\frac D2(r^2+w^2/12)\right).
+\]
+Here $E_2/\e>.8277$. At $w=0,1$ clear denominators and
+expand in $n-8$ or $n-17$, respectively by case. All
+coefficients are positive.
+
+\section{The second threshold}\label{second}
+We may reflect to assume $k=1$, $j=n-2$ and $n\ge4$, regardless
+of the orientation in \eqref{strip}.
+
+\subsection{A midpoint test}
+First bound the separation per unit gap of an arbitrary
+ordered pair with midpoint sum $S\le1$. Put $b=\min r_i$ and test
+\[
+ f(X)=\prod_i\left(1-\frac{X_i}{1+r_i-b}\right).
+\]
+In $\E_q f-\E_p f$ the even terms of the midpoint expansion cancel
+and all odd terms are nonnegative. Keeping just the linear terms
+and omitting one unit factor in AM--GM gives
+\[
+ \frac V\Delta\ge\frac{(1-b)^{n-1}}{\prod(1+r_i-b)}
+ \ge\left(\frac{1-b}{1+(S-nb)/(n-1)}\right)^{n-1}
+ \ge(1+S/(n-1))^{1-n},
+\]
+since the middle base is nondecreasing in $b$. We may apply this
+test after retaining each success independently with a prescribed
+probability. The midpoint sum and gap then refer to the retained
+observations, whose distance is at most $V$.
+
+\subsection{Lower mean at most one}
+
+\begin{proposition}
+Suppose $n\ge4$ and threshold two is optimal. If
+$y\le1$ and $x\le5/3$, then $V>(8/9)H$.
+\end{proposition}
+\begin{proof}
+Put $m=n-1$, $b=m/n$ and
+\[
+ P(z)=b_{m,1}(z/m),\qquad
+ P_t(z)=(1-t)P(z)+t b_{m,2}(z/m),\qquad
+ Q_t(z)=(1-t)z(1-z/2)+tz^2/4.
+\]
+For $0\le t\le1/2$ the two-atom test at deletion mean $z\in[0,2]$
+gives at least $\min(P_t(z),Q_t(z))$. For $z\ge1$ this is Lemma~\ref{adj}. For $0<z<1$ it suffices to consider $\Bin(v,z/v)$.
+Their response
+\[
+ z(1-z/v)^{v-1}\left(1-t+t\frac{(v-1)z}{2(v-z)}\right)
+\]
+decreases with $v$. Indeed for $v\ge2$ the negative log derivative
+of the first factor is
+$\int_0^z(1-u)/(v-u)^2\dd u\ge z(1-z)/(v(v-z))$,
+and the log derivative of the bracket is at most
+$z(1-z)/(2(v-z)^2)$. The step from one to two is immediate. Use continuity at zero.
+
+For clarity, the ranges where we use just $P_t$ are
+\[
+ \begin{array}{c|ccc}
+ t&0&0&1/8\\
+ m\ge &3&5&5\\
+ z\le &3/2&23/15&5/3 .
+ \end{array}
+\]
+Indeed $(Q_t-P_t)/z$ is concave and vanishes at zero, by
+differentiating. At the right endpoint it suffices to check the
+least degree displayed. For the first column there is equality at
+$m=3$ and strict inequality at $m=4$. Each strict comparison
+persists in all higher degrees by applying Lemma~\ref{adj}
+with the smaller binomial padded by zeros. Also $P_t$ is concave on
+$[0,2]$, since $2P_t=(2-t)P-tzP'$ and $P''\le0\le P'''$ there.
+
+Assume failure. Then $V/\Delta\le (8/9)\max P\le32/81<2/5$,
+so $w_i=(p_i-q_i)/\Delta<2/5$. Write $S=(x+y)/2$,
+$r_i=(p_i+q_i)/2$ and $\alpha=\sum w_i r_i$.
+We have $\alpha>2/(3n)$. Indeed retaining success $i$ with
+probability $(1-nr_i/2)_+$ gives a midpoint sum at most $1/2$
+and gap fraction at least $1-n\alpha/2$. The midpoint test
+would otherwise give $V/\Delta\ge(2/3)\e^{-1/2}>2/5$.
+
+Take $s$ uniform on $[y,x]$, and write $z=bs$. Then
+$\gamma=\E P(z)$. Under weighting by $P(z)$, denoted by $\E_*$,
+\[
+ \E_*[1/z]\le 1/b,\qquad \E_*z\ge b,
+\]
+since the ratio of the first kernel to the second is $1/z-1/m$ and threshold two is optimal. Then use Jensen. Also $y\ge1/3$.
+Indeed $x(1-x/n)^m\le y(1-y/n)^m$ implies $S\ge1$ since for
+$0<v<1$ we have
+$\log((1+v)/(1-v))\ge m\log((1+v/m)/(1-v/m))$.
+
+The actual deletion interval starts at $\ell\ge3y/5$ and has
+slope $1-\sum w_i^2\in[3/5,b]$ as a function of $s$. Its center
+is $bS+c$ with $c=S/n-\alpha\le2/(3n)$.
+Put $D=b-3/5$. First suppose $c\ge-Dy$. Enlarge its slope
+to $b$ about the same center. By concavity, it suffices to
+prove $\E P_t(z+c)>(8/9)\gamma$, with $t$ valid on this
+enlarged interval.
+
+If $c=-d\le0$ and $bx-d\le3/2$, use $t=0$. The two
+factors in
+\[
+ \frac{P(z-d)}{P(z)}=(1-d/z)(1+d/(m-z))^{m-1}
+\]
+are nonnegative and increasing. Chebyshev's inequality and Jensen
+give a weighted average at least
+\[
+ \frac{P(b-d)}{P(b)}\ge\frac{P(3/5)}{P(b)}
+ =\frac{3(m+1)}{5m}\left(1+\frac{2m-3}{5m^2}\right)^{m-1}
+ >\frac89 .
+\]
+For the last step truncate the binomial expansion through the
+cubic term. After subtracting $8/9$ and clearing denominators
+all coefficients in $m-3$ are positive.
+
+If $c=-d\le0$ and $bx-d>3/2$, then $m\ge10$ and $a=d/b<1/6-3/(2m)$.
+Use $t=1/8$. The additional factor in the ratio is
+$7/8+R(z-d)/8$ with $R(u)=(m-1)u/(2(m-u))$, increasing and convex.
+Hence the weighted average is at least
+\[
+ (1-a)(1+a/m)^{m-1}\left(7/8+R(b-d)/8\right)
+ \ge\frac{35}{36}\cdot\frac{11}{12}>\frac89 ,
+\]
+since $a+1/m<1/6$ and $R(b-d)\ge1/3$.
+
+If $c>0$, put $u=z+c$ and $g(u)=-P'(u)/P(u)=
+m(u-1)/(u(m-u))$. Concavity gives $P(z)\le P(u)(1+cg(u))$.
+For $m=3,4$ take $t=0$, since $u\le 5/3-1/n<3/2$ and
+$cg(u)\le (1/6)(2/3)<1/8$. For $m\ge5$ take $t=1/8$.
+Weight by $P(u)$ on the translated interval and denote the
+resulting mean by $\nu$. Truncation to a rightward translate
+increases the mean, so $\nu\ge b$. On $(0,5/3]$, $g$ is concave
+and $R$ convex. Thus by Jensen it suffices that
+$7/8+R(\nu)/8>(8/9)(1+cg(\nu))$, or
+\[
+ 7/16+(9\nu/16-8c)g(\nu)>0.
+\]
+This follows from $\nu\ge b$, $c\le1/9$, and
+$-6/25\le g(\nu)\le3/5$, separating $\nu\le1$ and $\nu\ge1$.
+
+Finally, suppose $c<-Dy$. At fixed center enlarge the slope
+until the left endpoint is $3y/5$. The right endpoint is then
+at most $bx-Dy\le23/15-4/(3n)$, so $t=0$ applies.
+By concavity in the slope about this left endpoint we need
+only check slopes $b$ and $3/5$. The former was handled with $d=Dy$
+(the same proof works up to $23/15$ for $m\ge5$).
+For the latter $P(3s/5)/P(bs)$ is increasing and convex in $s$,
+as a constant times a positive integral power of
+$(1-3s/(5m))/(1-s/n)$. Hence its weighted mean is at least
+$P(3/5)/P(b)$ by $\E_*s\ge1$. This finishes the proof.
+\end{proof}
+
+\subsection{Intervals that reach the second threshold}
+Assume $n\ge4$, $r=2$, and write $S=(x+y)/2$. We next prove $V>(8/9)H$ if $y\le1$, $x\ge5/3$, or if $y\le6/5$, $x\ge2$.
+Write $B_b(s)=(1-s/b)^{b-1}(1+s-s/b)$ for the binomial probability
+of at most one success, with $B_\infty(s)=(1+s)\e^{-s}$.
+On $1\le s\le2$, $-B_b'$ decreases in $b$ and is at least
+$(1+1/(2b))\psi_1(s)$, since
+\[
+ \log\frac{-B_b'(s)}{\psi_1(s)}
+ =\sum_{i\ge1}b^{-i}\left(\frac{2s^i-1}{i}-\frac{s^{i+1}}{i+1}\right)
+\]
+has coefficients increasing in $s$. Also $B_b(s)$ increases in $b\ge2$
+for $6/5\le s\le2$. Indeed for $z=s/b$ the sign of
+$\partial_b\log B_b$ is that of
+\[
+ (1+s-z)\sum_{i\ge0}\frac{z^i}{(i+1)(i+2)}-1
+ =\frac{s-1}2+\frac{s-2}6z+\sum_{i\ge2}\frac{(is-2)z^i}{i(i+1)(i+2)}>0,
+\]
+using $z\le s/2$. Endpoint cases follow by continuity.
+
+For $x\ge2$ Hoeffding gives the correct upper tail at $x$.
+For $1\le y\le6/5$ the fixed-mean reduction bounds the opposite
+tail loss by $\max_{2\le b\le n}(B_n(y)-B_b(y))$,
+since one certain success gives failure probability at least
+$2-y\ge B_2(y)$. This maximum is at most
+$B_\infty(6/5)-B_2(6/5)<.023$, whereas
+$H\ge B_\infty(6/5)-B_\infty(2)>.25$.
+For $y\le1$ Hoeffding applies at $y$. When $5/3\le x\le2$ the
+only possible upper loss comes from one certain success. By AM--GM
+it is at most
+\[
+ (1-x/n)^{n-1}[E_{n-1}-1-(1-1/n)x]_+
+ \le \e^{-5/3+5/(18n)}
+ [\e-8/3+(5/3-\e/2)/n].
+\]
+Here $E_{n-1}\le\e(1-1/(2n))$, and the logarithmic series for
+$(1-5/(3n))^{n-1}$ has nonpositive terms beyond the linear term
+in $1/n$. Dividing by $1+1/(2n)$, the right side is largest at
+$n=4$, where the quotient is less than
+$[B_\infty(1)-B_\infty(5/3)]/9$. Thus the loss is less than $H/9$.
+
+\subsection{Large midpoints and four coordinates}
+
+\paragraph{The second threshold with large midpoint and gap.}
+We claim $V>(8/9)H$ if $S\ge1.9$, $y\ge1.2$, $\Delta\ge1$.
+For $x\le3$ adjoin a common bit of mean $3-x$ and use Hoeffding at
+threshold three. Then
+\[
+ V\ge\int_0^\Delta b_{n,2}((3-t)/(n+1))\dd t .
+\]
+For $x\ge3$ Hoeffding already gives the pooled third threshold.
+Its ratio to $H$ increases with the endpoints, so we may bound the
+ratio at $[1.2,3]$, where the preceding argument still applies.
+
+First take $1\le\Delta\le1.4$. With $K=(1-1/n)\e^2(1-2/n)^{n-2}$
+we have $\chi\le K\psi_1$ by maximizing the ratio. Thus
+$H\le KJ(\Delta)$, where
+$J(u)=\int_{1.9-u/2}^{1.9+u/2}\psi_1(s)\dd s$. For $z=1/(n-2)$,
+\begin{align*}
+ \frac{b_{n,2}((3-t)/(n+1))}{K\psi_2(3-t)}
+ &=\e(n/(n+1))^n\e^{-t}(1+tz)^{1/z}\\
+ &\ge1+\frac{z/2}{1+8z/3}-\frac{zt^2}2
+ +\frac{z^2t^3/3}{1+21z/20}=:P_z(t).
+\end{align*}
+Indeed the logarithm equals
+$\int_0^1 uz/(1+(2+u)z)\dd u-zt^2/2+
+z^2\int_0^t u^2/(1+uz)\dd u$. Apply Jensen to the two reciprocals,
+using $3t/4\le21/20$.
+
+It remains to show
+$D_z(u)=\int_0^u\psi_2(3-t)P_z(t)\dd t-(8/9)J(u)>0$.
+This is concave in $0\le z\le1/2$, since the weighted mean of
+$t^3$ is at most $.72$ by integration at $u=1.4$, and
+$\frac23(.72)((1+8z/3)/(1+21z/20))^3<8/3$.
+On $[1,1.4]$ we have $-.02\le J''\le0$, $J'\le.282$,
+$\psi_2(3-u)\ge.258$ and $P'_{1/2}(u)\le-.33$.
+Thus $D_0$ increases and $D_{1/2}$ is concave, since
+$\psi_2(3-u)$ decreases and $P_{1/2}(u)>0$.
+Direct integration gives $D_0(1)>.001$, $D_{1/2}(1)>.01$,
+$D_{1/2}(1.4)>.0006$.
+
+Finally for $1.4\le\Delta\le1.8$ bound $H$ by shifting the interval
+to $[1.2,1.2+\Delta]$. This increases the integral since the
+right endpoint kernel is smaller than the left one. Indeed $\chi(2.6)/\chi(1.2)\le(13/6)\e^{-1}<1$.
+Starting from $\Delta=1.4$, the ratio of the incremental integrands is
+\[
+ \left(\frac n{n+1}\right)^n\frac{(3-t)^2}{2(1.2+t)}
+ \left(\frac{n-2+t}{n-1.2-t}\right)^{n-2}
+ \ge\frac{(3-t)^2}{2(1.2+t)}\e^{(5/6)(2t-.8)-1}>8/9,
+\]
+using $\log(1+w)\ge2w/(2+w)$ and log concavity in $t$ on $[1.4,1.8]$.
+
+For $n=4$ and $w_i\le1/2$ we use a second estimate.
+
+\begin{equation}\label{fourcut}
+ V/\Delta\ge3/8-u^2/8+v^2/2-\Delta^2/128,\qquad
+ u=2-S,\quad v=1/2-\alpha.
+\end{equation}
+Indeed take $Y=Y_z$ at a uniform time $z$. Averaging ranks two
+and three in \eqref{deriv} gives $[9/4-\E(Y-3/2)^2]/4$ since
+$Y\in\{0,1,2,3\}$. On expanding the square, each pair $i,j$
+survives deletion with probability $1-w_i-w_j$. Hence
+\[
+ \E(Y-3/2)^2=3/4+u^2-2uv-\sum_i(1-2w_i)(r_i-1/2)^2
+             +\tfrac12\Delta^2\sum_{i<j<k}w_iw_jw_k .
+\]
+Since $\sum(1-2w_i)=2$, the subtracted sum is at least
+$(2v-u)^2/2$ by Cauchy--Schwarz.
+The last sum is at most $1/16$ by pairwise averaging.
+
+\paragraph{Four coordinates.}
+Suppose $r=2$, $n=4$. Write $S=(x+y)/2$, $d=\Delta/2$,
+$u=2-S$, $v=1/2-\sum w_i r_i$, and $\eta=u-v$, so the deletion
+mean runs uniformly over $[\mu-\delta,\mu+\delta]$ with
+$\mu=1.5-\eta$, $\delta=d(1-\sum w_i^2)\le.75d$. We have $0\le u\le1$
+by activity (the second mass is symmetric about two and the first
+mass at $1+t$ exceeds that at $1-t$ for $0<t\le1$).
+The preceding reductions give $d\le.7$.
+The target is
+\[
+ C=\tfrac89\gamma=\tfrac13+u/6-u^2/12-u^3/24-(2+3u)d^2/72
+ \le32/81-d^2/18+d^4/320.
+\]
+Indeed at $d=0$ the deficit from $32/81$ is at least
+$5(u-2/3)^2/36$, so complete the square.
+
+Suppose $V/\Delta\le C$. Then $w_i\le32/81<1/2$ and \eqref{fourcut} gives
+\[
+ u^3+11u^2-4u+1-24u\eta+12\eta^2+(u-1/12)d^2\le0 .
+\]
+Necessarily $u>.23$ by completing the square in $\eta$, and
+$\eta>.145+d^2/20$. Indeed otherwise replace $u^3$ by $.23u^2$
+and $\eta$ by $.145+d^2/20<u$, decreasing the left side. The
+result is positive, since
+$44.92[1+12(.145+d^2/20)^2-d^2/12]>(7.48+.2d^2)^2$.
+
+For a deletion sum of mean $z$, the probability of at least two
+successes is at most $z^2/3$ by counting pairs. Thus averaging
+indices zero and one gives $V/\Delta\ge1/2-\mu^2/6-d^2/32$,
+enough if $\mu\le.79$. Otherwise the probability of one success
+is at least
+\[
+ \min\{z(1-z/3)^2,z(1-z/2)\}
+ =z(1-z/3)^2-z^2(z-1.5)_+/9
+\]
+by the fixed-mean reduction, since $0\le z\le1.88$.
+This is concave, so it suffices to average at $\delta=.75d$
+and $\mu=.79$ or $1.355-d^2/20$.
+The average equals
+\[
+ \mu(1-\mu/3)^2-(2-\mu)d^2/16
+ -\frac{b^2(9+8b+2b^2)}{108d},\quad b=(\mu+.75d-1.5)_+ .
+\]
+At the first endpoint $b=0$. At the second,
+$b\le(.7d-.1325)_+$ by tangency and $b\le.356$. Hence
+$b^2/d^3\le4(.7)^3/(27\cdot.1325)<.384$ and the last term costs at
+most $.0431d^2$. Since $\mu(1-\mu/3)^2\ge.407+.009d^2$ at both
+endpoints, the average is at least $.407-.076d^2>C$, a contradiction.
+
+\subsection{Both means between one and two}
+
+\begin{proposition}
+Suppose $n\ge5$ and threshold two is optimal. If
+$1\le y<x\le2$, then $V>(8/9)H$.
+\end{proposition}
+\begin{proof}
+As in the proof for $y\le1$, write $b=m/n$, $c=S/n-\alpha$,
+use $P,P_t,Q_t,g,R$ from that proof, and suppose
+$V/\Delta\le (8/9)\gamma$. In particular $w_i<2/5$.
+We need two more ranges where the mixed test gives at least $P_t$.
+\[
+ \begin{array}{c|cc}
+ t&2/9&2/7\\
+ m\ge &4&4\\
+ z\le &9/5&2 .
+ \end{array}
+\]
+Check $(Q_t-P_t)/z$ at the indicated endpoint for degree four,
+with equality in the second column there and strict inequality
+at degree five. Again concavity and Lemma~\ref{adj} suffice.
+
+In fact $n\alpha>A$, where $A=4/5$ for $m=4$ and $A=17/20$
+for $m\ge5$. Retaining success $i$ with probability
+$(1-5nr_i/12)_+$ gives a midpoint sum at most $3/5$, so
+\[
+ 1-5n\alpha/12 \le (8/9)\gamma(1+3/(5m))^m
+ \le(8/9)(1-1/m)^{m-1}(1+3/(5m))^m .
+\]
+Check directly for $4\le m\le6$ and use
+$(1-1/m)^{m-1}\le(6/7)^6$ and $(1+3/(5m))^m\le\e^{3/5}$
+thereafter.
+
+Write $\mu=bS+c$ and $[l,h]=[by+c,bx+c]$ for the interval
+enlarged to slope $b$, so $mc=\mu-n\alpha$.
+For $c\le0$ and $h\le8/5$, the pure test suffices.
+Indeed enlarge the slope only until the left endpoint reaches
+$3y/5$ or the slope reaches $b$, whichever comes first.
+In the former case the new right endpoint is at most
+$3y/5+b(x-y)\le3/5+b\le8/5$.
+The enlarged path $u=u(s)$ then satisfies $3s/5\le u\le bs$
+in either case. Thus $P(u)>(8/9)P(bs)$ by concavity and the
+increasing ratio $P(3s/5)/P(bs)$ for $s\ge1$.
+For $3/2\le u\le8/5$ one also has
+$Q_0(u)\ge(25/27)P(u)>(8/9)P(bs)$ since $P$ is decreasing there.
+Indeed $P(u)\le u(1-u/4)^3$ by differentiating in $m$
+and using $\log(1-z)\le-2z/(2-z)$.
+This proves the claim by concavity of $\min(P,Q_0)$.
+
+For the rest use the full enlarged interval. Some helpful bounds
+for $m=4$ are $h\le9/5$ and $8c\le\mu$. To see this,
+if $\mu>8/5$, then $S>44/25$ and
+$\gamma\le P(bS)\le P(7/5)$ by concavity. The thinning inequality
+above gives $n\alpha>9/10$. If $h>9/5$, then $c>1/5$ and
+$S>9/5$, so $\mu>8/5$. Hence $S=nc+n\alpha>19/10$,
+whence $\gamma\le P(3/2)$ and $n\alpha>1$, a contradiction.
+Now $8c=2(\mu-n\alpha)\le\mu$ as claimed.
+For $m\ge5$, $8c\le\mu$ follows from $mc\le\mu-17/20$, $\mu\le2$.
+
+For $c>0$ and $h\le3/2$, take $t=0$.
+Here $c\le(3/2-4/5)/4$ and $g(u)\le 8/15$, so $cg(u)<1/8$.
+For $3/2\le h\le9/5$, take $t=2/9$. Write bars for uniform
+averages in $u\in[l,h]$. We have $\overline{P'}\le0$.
+Indeed $l\ge4/5$ if $c\ge0$ and $P(4/5)\ge P(3/2)$.
+If $c<0$ then $h>8/5$, $l\ge h-1$ and
+$P(3/5)\ge P(8/5)$. Both comparisons follow from
+$\log(1-z)\le-2z/(2-z)$.
+Since $P'$ decreases, $\overline{uP'}<\mu\overline{P'}$.
+Consequently
+\[
+ 9\overline{P_{2/9}}=8\overline P-\overline{uP'}
+ >8(\overline P-c\overline{P'})\ge8\gamma
+\]
+by concavity.
+
+Finally let $h>9/5$, so $m\ge5$, and take $t=2/7$.
+Weight the interval $[l,h]$ by $P$ and denote its mean by $\nu$.
+Since $g(u)\le K=m/(2(m-2))$, the mean is at least that for
+density proportional to $\e^{-Ku}$ on the same interval by
+monotone likelihood ratio. Thus
+\[
+ \nu\ge\mu-K(h-l)^2/12\ge\mu-1/20
+ \ge5/4+1/(2n)
+\]
+by $\coth z\le1/z+z/3$ for $z>0$ (multiply by $z\sinh z$
+and compare series) and $h-l\le b$.
+For $c\le0$ the argument using $\overline{P'}\le0$ gives $\gamma\le\overline P$,
+so replace $c$ by zero below. For $c>0$ use the tangent bound
+$\gamma\le\overline P-c\overline{P'}$.
+Since $0\le c\le2/5$, the function
+$(9u-56c)g(u)=18R(u)-9-56cg(u)$ is convex. Indeed the variable terms
+are $(m-1)(9m-56c)/(m-u)+56c/u$. Thus Jensen reduces
+the claim to
+\[
+ (9\nu-56c)g(\nu)>2.
+\]
+Since $mc\le\nu-4/5$, it suffices to check
+\[
+ m\nu(9\nu-11)-54\nu^2+504\nu/5-224/5>0 .
+\]
+This increases in $\nu$ over $[5/4,2]$. At
+$\nu=5/4+1/(2n)$ the left side times $80n^2$ is
+$25w^3+631w^2+3224w+768$ with $w=m-5$.
+\end{proof}
+
+\subsection{The remaining intervals}
+
+\paragraph{A concave two-index response.}
+Let $m=n-1\ge4$. Define $W_m(u)=u(1-u/m)^{m-2}(5+u-6u/m)/7$.
+For a sum $Z$ of $m$ independent Bernoulli variables with
+mean $u\in[0,3]$,
+\[
+ \frac{5\Prob(Z=1)+2\Prob(Z=2)}7\ge L_m(u):=
+ \begin{cases}
+ W_m(u),&0\le u\le2,\\
+ W_m(2)(3-u),&2\le u\le3,
+ \end{cases}
+\]
+For $u\le2$ this is the preceding $t=2/7$ comparison, since $W_m=P_{2/7}$.
+For $2\le u\le3$ minimize the difference from the affine bound over
+this whole slab. A fractional parameter at an interior mean can
+move to an endpoint of its feasible interval without increasing
+the difference by multiaffinity. Thus it suffices to check the
+two integer means. Finally $L_m$ is concave. Indeed $W_m''$ has the
+sign of $(m-6)u^2+(m+14)u-8m<0$ on $[0,2]$, and
+$W_m'(2)\ge-W_m(2)$.
+
+\paragraph{The remaining second thresholds.}
+Suppose $n\ge5$, $y\ge1.2$, $x\ge2$, $d=\Delta/2$.
+We may assume $1.6\le S\le2.05$, $d\le S-1.2$ with $d\le.5$
+if $S\ge1.9$. Indeed the preceding reductions suffice except for
+the upper endpoint in $S$. If $S\ge2$, rank-two activity implies
+$\log((S+d)/(S-d))\ge d$, so
+$S\le d\coth(d/2)\le2+d^2/6$.
+Suppose $V/\Delta\le C=(8/9)\gamma$. Recall $K=(1-1/n)\e^2(1-2/n)^{n-2}$.
+Write $\mu=S-\alpha$, $\alpha=\sum w_i r_i$. Then
+\[
+ \begin{array}{ll}
+ .645S\le\mu\le S-.96/n &(n=5,6),\\
+ .66S\le\mu\le S-1/n &(n\ge7).
+ \end{array}
+\]
+Indeed $w_i\le C$, and retaining successes with probabilities
+$(1-nr_i/2)_+$ keeps gap fraction at least $1-n\alpha/2$ and
+midpoint sum at most $(n-1)/(2n)$. For the latter, each retained
+mean is at most $1/(2n)$, and if none is discarded the sum is at
+most $S-S^2/2$. Thus the midpoint test gives
+$1-n\alpha/2\le C(1+1/(2n))^{n-1}$.
+For $5\le n\le8$ the average defining $C$ is largest at
+$[1.2,2]$, since $\chi$ is unimodal and both its average on this interval and
+$\chi(2)$ are smaller than $\chi(1.2)$.
+Here $C(1+1/(2n))^{n-1}$ is bounded respectively by
+$.5156,.5044,.4975,.4928$. For $n\ge9$ use
+$C\le.2867K$ as proved below. The product
+$K(1+1/(2n))^{n-1}$ decreases with $n$ by logarithmic differentiation
+in $1/n$ (the contributions are at least $1$ and $-5/8$ respectively),
+so check $n=9$, giving less than $.4997$.
+
+By concavity of $L_m$ the deletion bound gives
+\[
+ V/\Delta\ge B(\mu,d):=\tfrac12\int_{-1}^1L_m(\mu+tmd/n)\dd t,
+\]
+since the actual half-width is at most $md/n$.
+Consider first $n=5,6$. Then
+\[
+ C\le T:=c-.119(S-1.6)-.016(d-.4),\qquad
+ c=.356\ (n=5),\quad c=.343\ (n=6).
+\]
+Indeed $C$ is concave on the convex hull of
+$(1.6,.4),(1.9,.7),(2.05,.5),(2.05,0),(2,0)$, which contains
+the region. Its second directional derivatives have the sign of
+the mean of $S+td-2n/(n-1)$ weighted by
+$(a+bt)^2(1-(S+td)/n)^{n-4}$ for a direction $(a,b)\ne(0,0)$. The weighted mean of $t$ is at most
+$1/\sqrt3$ by removing the decreasing factor and integration.
+Now $S+d/\sqrt3<2.4$. At $(1.77,.29)$ the tangent plane to $C$
+lies below $T$ by more than $.0003$ at the five vertices.
+Since $B$ is concave, compare $B$ with $T$ at the same vertices
+and the two endpoints for $\mu$. Direct polynomial integration
+gives $B-T>.0008$ for $n=5$ and $B-T>.0023$ for $n=6$.
+The smallest values occur at $(1.6,.4)$ with the lower endpoint
+and $(2.05,.5)$ with the upper endpoint, respectively.
+
+For $n\ge7$ we have
+\[
+ C/K\le T:=.2867-.1115(S-1.6).
+\]
+Indeed $\chi\le K\psi_1$ as above. Averaging $\psi_1$ and expanding
+in $d$ gives $C/K\le(8/9)\e^{-S}(S+(S-2)d^2/6)$, since all higher
+terms are negative. For $S\le2$ put $d=2-S$ in this upper bound.
+The result is concave with tangent at $1.76$ below $T$. For $S\ge2$
+put $d=.5$ and compare values and slopes at two.
+As $B$ decreases in $d$, use $d=S-1.2$ up to $S=1.9$ and $d=.5$
+thereafter. Concavity reduces $B/K>T$ to
+$(S,d)=(1.6,.4),(1.9,.7),(2.05,.5)$ and both endpoints of $\mu$.
+
+Here are algebraic details of these six endpoint comparisons.
+Set $z=1/m$, $u=(a+bz)/(1+z)$, $R=2-a-bz$, and
+$G(u)=\e^{-2}(1+Rz/(1-z))^{(1-z)/z}$. A decreasing primitive
+$A'=-L_m/K$ is given by
+\begin{align*}
+ A(u)&=G(u)\big((1-zu)^2+(1+z)u(1-zu)+(1+z)u^2/7\big)
+ &&(u\le2),\\
+ A(u)&=A(2)-G(2)\frac{(1+z)(7-12z)}{7(1-2z)}
+                    [1-(3-u)^2] &&(u\ge2).
+\end{align*}
+Here $G(2)$ uses $a=b=2$.
+\paragraph{Polynomial bounds.} We bound only the exponential factor by polynomials. In the following table $l,h$ are
+the lower and upper endpoints of the interval in $B$, and
+$h_*=\min(h,2)$. Each pair in a column headed $l$ or $h_*$
+gives $(a,b)$ in $u=(a+bz)/(1+z)$. The columns headed $c$ and
+$(C,D)$ give lower and upper bounds respectively.
+\[
+\begin{array}{c|c|cc|cc|c}
+ S&\mu& l& c & h_* &(C,D)&\eta\\ \hline
+ 1.6&.66S&(.656,1.056)&2.576&(1.456,1.056)&(1.205,.9)&.0018\\
+ 1.6&S-1/n&(1.2,.6)&.665&(2,.6)&(.18,.216)&.00011\\
+ 1.9&.66S&(.554,1.254)&3.402&(1.954,1.254)&(.845,.9)&.047\\
+ 1.9&S-1/n&(1.2,.9)&1.122&(2,2)&(2,3)&.00037\\
+ 2.05&.66S&(.853,1.353)&2.701&(1.853,1.353)&(1.12,.9)&.059\\
+ 2.05&S-1/n&(1.55,1.05)&.908&(2,2)&(2,3)&.0021
+\end{array}
+\]
+Specifically, for $L=-b-(2-a)^2/2$ the bounds are
+\[
+ G(l)\ge\e^{-a}(1+Lz+cz^2),\qquad
+ G(h_*)\le\e^{-a}(1+Lz+Cz^2-Dz^3),
+\]
+where $a,b,L$ are evaluated at the endpoint in question.
+Here is a sign check for these interpolants. Put
+$J=1+(1-a)z-bz^2$, let $f$ be the polynomial in parentheses,
+and write
+\[
+ H_0=z\log(\e^aG/f)=(1-z)\log(J/(1-z))+(a-2)z-z\log f.
+\]
+Both $J,f$ are positive on $[0,1/6]$ by inspection.
+We have $H_0(0)=H_0'(0)=0$. At $z=1/6$ the required signs
+follow by substituting
+$\e^a G=\e^{a-2}(6J/5)^5$ (the absolute differences from $f$
+exceed $5\cdot10^{-6}$).
+For the interior, the numerator $(1-z)J^2 f^2 H_0''$ is
+\[
+ f^2\big[(1-z)^2(JJ''-J'^2)-2(1-z)JJ'-J^2\big]
+ -(1-z)J^2\big[2ff'+z(ff''-f'^2)\big].
+\]
+Substitute $z=1/(6+w)$ and clear powers of $6+w$.
+In descending order and ignoring zeros, the coefficients for
+each lower bound consist of four positive then four negative
+ones. For the upper bounds they are all negative except when
+$(a,b)=(2,2)$, when five negatives are followed by four
+positives. These signs follow by multiplying the displayed
+quadratics and cubics. Thus as $z$ increases, $H_0''$ can change
+sign at most once, from the required sign to the opposite sign.
+The initial conditions and the value at $1/6$ imply the required
+sign of $H_0$ throughout.
+
+Finally use these bounds in $A(l)-A(h)-2dT/(1+z)$, rounding
+$\e^{-a}$ down for $l$ and up for $h_*$ to multiples of $10^{-6}$.
+For $h>2$ combine the two terms multiplying $G(2)$ first.
+Their combined coefficient is positive, since $h\le2.6$ and
+$(1+z)(7-12z)/(7(1-2z))\le5/4$ while
+$(1-2z)^2+2(1+z)(1-2z)+4(1+z)/7>2$.
+Multiply the resulting lower bound by $(1+z)^2$, and also
+by $1-2z$ if $h>2$. The polynomial $P$ has degree at most
+$N=6$ or $7$, respectively. In each row the final column
+$\eta$ is a strict lower bound for all the coefficients
+\[
+ \sum_{i=0}^q [z^i]P\,
+ \frac{\binom qi}{6^i\binom Ni},\qquad 0\le q\le N.
+\]
+This is direct multiplication. Equivalently these are the
+coefficients of $(6+w)^NP(1/(6+w))$ at $w^{N-q}$ divided by
+$6^q\binom Nq$. They prove positivity throughout the interval
+and finish the contradiction.
+
+We have covered both extreme thresholds, all interior ranks with
+$\min(k,j)\ge2$, and the second threshold and its reflection.
+This proves Theorem~\ref{P}.
+
+\section{Stability and exact minimization at small means}\label{stability}
+
+The test supported on the empty set and singletons has two further
+uses. At the lower law it identifies all nearly extremal pairs for
+the first threshold. At a suitable upper law it gives the unique
+closest product with a prescribed larger mean count.
+
+\subsection{Stability at the extreme thresholds}
+
+Fix $n\ge2$ and suppose $x>y$ with $y<1$. Order the coordinates so that
+$q_1\le\cdots\le q_n$. Return to the notation of Section~\ref{outer},
+with $k=n-1$, $a=q_1$, $s_i=(q_i-a)/(1-a)$, $z=\sum_i s_i$ and
+$D=1-\sum_i q_i s_i$. Write $T_w=\prod_i(1-w_i)$ and set
+\[
+ t=z_n/k,\qquad q^*=(0,t,\ldots,t),\qquad
+ \lambda=(p-q)/\Delta,
+\]
+\[
+ L(q)=\frac{\big((1-a)(1-y+a),q_2(1-q_2),\ldots,q_n(1-q_n)\big)}
+ {(1-a)D}.
+\]
+
+\begin{proposition}\label{stabletail}
+Suppose threshold one is optimal. Then $E=V/H-\rho_n$ tends to zero
+if and only if $(\Delta,q,\lambda)\to(0,q^*,L(q^*))$.
+More precisely, near this limit,
+\[
+ E\asymp_n\Delta+a+\|q-q^*\|^2+\|\lambda-L(q)\|.
+\]
+The last threshold has the reflected description.
+\end{proposition}
+\begin{proof}
+Optimality implies $y<1$ since $s(1-s/n)^k$ decreases above one.
+First suppose $p\ge q$ coordinatewise and $E$ is small.
+The unique nondegenerate minimum of $R_n$ gives $(z-z_n)^2=O_n(E)$.
+Each multiplicative gain in the proof of Theorem~\ref{exact}
+is at most $1+E/\rho_n$. With $\delta=\Delta/(1-a)$, we have
+\[
+ \frac{g(\delta/n)}{g(\delta/(n-z))}-1
+ \ge\frac{\delta z}{n^2(n-z)},\qquad
+ \frac{1-\sum_i s_i^2}{D}-1\ge a z(1-z).
+\]
+Indeed $-g'(v)\ge k\int_0^1 u(1-u)^{k-1}\dd u=1/n$ for $0\le v\le1$,
+and $z-\sum_i s_i^2\ge z(1-z)$. In the pair averaging step the
+logarithmic derivative in $w^2$ is at least $(1-z)^2$. Averaging
+$v\pm w$ decreases the sum of squares by $2w^2$. Repeatedly averaging
+the largest and smallest entries among $s_2,\ldots,s_n$ brings them
+to their common mean. Thus the logarithm of the gain from unequal
+entries is at least $(1-z)^2\sum_{i>1}(s_i-z/k)^2/2$.
+Since $z_n\in(0,1)$, this proves
+$\Delta+a+\|q-q^*\|^2=O_n(E)$.
+
+Write $\beta=\sum_i\lambda_i/(1-q_i)$. On each singleton $i>1$
+the test stays bounded away from zero and one. Its slack from
+optimality is at most $EH\le E\Delta$, so the absolute difference
+of the two masses at that singleton is $O_n(E\Delta)$.
+Dividing by $\Delta$ and expanding at $q$ gives
+\[
+ \frac{T_q}{(1-q_i)^2}
+ \big[\lambda_i-q_i(1-q_i)\beta\big]=O_n(E).
+\]
+Substitution in the definition of $\beta$ gives
+$\lambda_1=(1-a)(1-y+a)\beta+O_n(E)$, and summing the coordinates
+now gives $\lambda=L(q)+O_n(E)$. For unordered pairs the channel
+reduction preserves $q,\Delta,H$ and cannot increase $E$. Since all
+entries of $L(q^*)$ are positive, the reduced gap fractions must
+all be positive for small $E$. This forces the channel to be the identity.
+
+Conversely, in direction $L(q)$ one has $\beta=1/[(1-a)D]$.
+The singleton derivatives vanish except for the first, which is
+positive since $1-y>0$. Adding a success increases the logarithmic
+derivative of an atom, so only the empty mass decreases to first
+order (use continuity at $a=0$). Taylor expansion of the finitely
+many masses gives
+\[
+ V/H=\frac{T_q}{(1-a)D(1-y/n)^k}
+      +O_n(\Delta+\|\lambda-L(q)\|).
+\]
+On the face $q_1=0$ the smooth main term has a stationary minimum
+$\rho_n$ at $q^*$ by the averaging argument. Varying $q_1$ costs
+$O_n(a)$, proving the reverse estimate.
+\end{proof}
+
+\subsection{Prescribing the lower law}
+
+\begin{proposition}\label{opt}
+Fix $q\in[0,1]^n$ with $y=\sum_iq_i<x\le1$. Among all
+$w\in[0,1]^n$ with $\sum_i w_i=x$, the unique minimizer of
+$\TV(P_w,P_q)$ is given by
+\[
+ p_i=\max\{h,u_i(c)\},\qquad
+ u_i(c)=\frac{cq_i}{1+(c-1)q_i},\qquad
+ \sum_i p_i=x,\qquad cT_p=T_q,
+\]
+where $c>1$ and $h>\min_i u_i(c)$. The minimum is $T_q(1-1/c)$.
+\end{proposition}
+\begin{proof}
+Starting at $c=1$, while $\sum_i u_i(c)<x$, the sum constraint
+determines $h$ uniquely and continuously. Initially $T_p<T_q$.
+At the first $c$ with $\sum_i u_i(c)=x$ the limiting vector is
+$u(c)$, and
+\[
+ \frac{cT_p}{T_q}=\frac c{\prod_i(1+(c-1)q_i)}>1,
+\]
+since the logarithm of the right side has derivative
+$(1-\sum_i u_i(c))/c>0$ before that point.
+If there is no finite endpoint, either $q=0$, giving
+$cT_p/T_q\to\infty$, or $x=1$ and only one $q_i$ is positive,
+giving $cT_p/T_q\to1/y>1$. Thus a solution exists.
+
+Every nonempty atom gains mass or ties, since positive odds
+increase by a factor at least $c$ and $T_p=T_q/c$.
+Singletons with $p_i>h$ tie. Hence the sparse test $f$ of
+Section~\ref{outer}, now built at $p$, attains
+$\E_q f-\E_p f=T_q-T_p$. To show it certifies optimality against
+every competitor, put $F(w)=\E_w f$, $f_i=f(\{i\})$ and here set
+$s_i=(p_i-h)/(1-h)$, $D=1-\sum_i p_i s_i$. Then
+\[
+ b=1-\sum_i f_i=(1-\sum_i s_i)/D>0
+\]
+since $x\le1$ and $h>0$. With $v_i=\sqrt{f_i/b}$ we have
+\[
+ F(w)=b\det\big(\operatorname{diag}(1-w_i)+vv^{\mathsf T}\big),
+ \qquad \partial_i F(p)=-\frac{T_p}{(1-h)D}.
+\]
+Both identities follow from $F(w)=T_w(1+\sum_i f_iw_i/(1-w_i))$
+in the interior by expanding the determinant and differentiating.
+The determinant formula extends to the boundary by continuity.
+Where the matrix is positive definite, $\log F$ is strictly concave
+by strict concavity of $\log\det$ on positive definite matrices.
+Indeed along a nonconstant line a congruence reduces the latter
+function to a constant plus a sum of logarithms of positive affine
+functions, at least one nonconstant. The equal partial derivatives
+therefore give a unique maximum at $p$ on the simplex, since
+singular matrices give zero. Thus
+\[
+ \TV(P_w,P_q)\ge F(q)-F(w)\ge F(q)-F(p)=T_q-T_p
+\]
+with equality only for $w=p$. This also determines $h=\min_i p_i$
+and $c=T_q/T_p$ uniquely.
+\end{proof}
+
+\subsection{Prescribing both means}
+
+\begin{corollary}\label{both}
+Fix $0\le y<x\le1$. Among all pairs with mean counts $y,x$,
+every minimizer of $V$ has, up to simultaneous permutation,
+\[
+ q=(\underbrace{b,\ldots,b}_{\ell},a,0,\ldots,0),\qquad
+ 0\le\ell<n,\quad 0\le a\le b,\quad \ell b+a=y .
+\]
+The upper law is given by Proposition~\ref{opt}.
+\end{corollary}
+\begin{proof}
+Fix $x$ and let $m(q)$ be the preceding minimum on $\sum_i q_i<x$.
+Write $F_q$ for the corresponding test expectation.
+The optimizer varies continuously by compactness and uniqueness,
+and so does the test by its formula. The inequalities
+\[
+ F_q(q')-F_q(q)\le m(q')-m(q)\le F_{q'}(q')-F_{q'}(q)
+\]
+follow by using each test at the other lower law. Thus on positive
+coordinates $\nabla m(q)=\nabla F_q(q)$, differentiating the right
+side with the test held fixed. At a minimum on $\sum_i q_i=y$
+all these partial derivatives agree.
+
+Write $r=c-1$ and $d=(1-h)D$, with $D$ evaluated at $p$.
+If $u_i(c),u_j(c)\ge h$, then $1-q_i=c(1-p_i)/(c-rp_i)$ and
+similarly for $j$. Using $F_q(q)=T_p(r+1/D)$ in
+$\partial_i F_q(q)=-F_q(q)/(1-q_i)+T_q f_i/(1-q_i)^2$ gives
+\[
+ \partial_i m-\partial_j m=\frac{T_p r(p_i-p_j)}{cd}
+ \left[2+r(1+h-p_i-p_j)-\frac{d}{(1-p_i)(1-p_j)}\right].
+\]
+The bracket is positive since
+$d=1-\sum_i p_i^2-h(1-x)\le1-p_i^2-p_j^2\le2(1-p_i)(1-p_j)$
+and $p_i+p_j\le1$. Thus the $\ell$ coordinates with $u_i(c)\ge h$
+all have the same $q_i=b$.
+
+At most one positive $q_i$ has $u_i(c)<h$. Otherwise move two
+such entries slightly farther apart at fixed sum, decreasing $T_q$
+while keeping $p$ fixed. Their singleton inequalities were strict.
+All other singleton masses under $q$ can only decrease, and all
+larger atoms had strict slack by the odds comparison.
+Thus the distance $T_q-T_p$ decreases, a contradiction.
+\end{proof}
+
+\begin{corollary}[Finite list]\label{finite}
+Besides lower laws constant on their support, at most $3n$ values
+of $b$ per multiplicity $\ell$ need be considered in
+Corollary~\ref{both}. They are roots of explicit univariate
+polynomials.
+\end{corollary}
+\begin{proof}
+Suppose $\ell\ge1$ and $b>a>0$. Put $k=n-\ell$.
+The upper parameters are $\ell$ copies of $r$ and $k$ copies
+of $h=(x-\ell r)/k$. In fact $r>h$, since otherwise the test
+is the empty-set indicator and the equal partial derivatives
+$-T_q/(1-q_i)$ on positive coordinates force $a=b$.
+Thus the two groups persist locally as $b$ varies, with
+$a=y-\ell b$. Put
+\[
+ G(r)=(1-r)^{\ell-1}(1-h)^k,\qquad
+ B(b)=(1-b)^{\ell-1}(1-a).
+\]
+The singleton tie and the attained minimum give
+\[
+ rG(r)=bB(b),\qquad m(q)=B(b)-G(r).
+\]
+Both derivatives $G',B'$ are positive since
+$G'/G=(1-\ell r+(\ell-1)h)/((1-r)(1-h))$ and similarly for $B$.
+Differentiating along the tie, stationarity of $m$ gives
+$r+G/G'=b+B/B'$, or
+\[
+ \frac{(1-r)(r-h)}{1-\ell r+(\ell-1)h}
+ =\frac{(1-b)(b-a)}{1-\ell b+(\ell-1)a}.
+\]
+If $\ell=k=1$, then $r-b=h-a=(x-y)/2=:d$,
+contradicting $r(1-h)-b(1-a)=d(1-y-d)>0$.
+
+Otherwise denote by $P,Q$ the tie and cross-multiplied stationarity
+polynomials. Take the determinant of the coefficient rows in $r$
+of $P,rP$ and $Q,rQ,\ldots,r^{n-1}Q$. It vanishes at a common root.
+Its degree in $b$ is at most the sum of the row total degrees
+minus the sum of the column exponents,
+\[
+ n+(n+1)+\sum_{i=0}^{n-1}(3+i)-\sum_{i=0}^{n+1}i=3n.
+\]
+Each candidate $b$ determines at most one admissible $r$ by strict
+increase of $rG(r)$.
+
+To see that the determinant is nonzero as a polynomial, suppose
+it vanishes for arbitrarily large real $b$. Then $P,Q$ have degrees
+$n,2$ in $r$ and have a common complex root. Indeed otherwise a
+row dependence $AP+B_0Q=0$ would imply $P\mid B_0$ with
+$\deg B_0<n$. The tie forces $|r|\asymp b^{(\ell+1)/n}$.
+Both fractions in the stationarity equation grow linearly
+in their respective variables, forcing $n=\ell+1$. Now $k=1$,
+and expansion of the left fraction gives
+\[
+ \frac{\ell+1}{\ell^2}r-\frac{(\ell+1)(\ell^2-1)+x}{\ell^4}+O(1/r).
+\]
+The right fraction has $b,y$ in place of $r,x$, so
+$r-b\to(x-y)/(\ell^2(\ell+1))$. But
+\[
+ (-1)^{\ell-1}rG(r)=\ell r^{\ell+1}
+   +[1-x-\ell(\ell-1)]r^\ell+O(r^{\ell-1}),
+\]
+and the analogous expansion for $bB(b)$ gives
+$r-b\to(x-y)/(\ell(\ell+1))$. These limits are incompatible
+since $\ell>1$.
+\end{proof}
+
+\paragraph{Acknowledgment.}
+I thank Aryeh Kontorovich for sharing the manuscript \cite{KR}.
+\mbox{OpenAI}'s ChatGPT and Codex assisted substantially with proof
+discovery, algebraic checks, auditing and writing. The arguments
+use explicit inequalities and polynomial identities. No numerical
+search or subdivision certificate is needed.
+
+\clearpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{AJ} J.~A.~Adell and P.~Jodr\'a,
+\href{https://doi.org/10.1155/JIA/2006/64307}{Exact Kolmogorov and total variation distances between some familiar discrete distributions},
+\emph{J. Inequal. Appl.} \textbf{2006} (2006), Article ID 64307.
+\bibitem{AKS} A.~Avital, A.~Kontorovich and G.~Salafatinos,
+\emph{TV over Bernoulli products: the small parameter regime},
+\href{https://arxiv.org/abs/2602.21828v1}{arXiv:2602.21828v1} (2026).
+\bibitem{EP} \href{https://evidencepress.org/releases/resampling-homogenisation-constants/}{\emph{Resampling heterogeneous experiments: sharp amplification constants and high-signal error asymptotics}},
+Evidence Press, version 0.1.0-candidate, 16 November 2026, Theorem~4.1.
+\bibitem{Hoeffding} W.~Hoeffding, \href{https://doi.org/10.1214/aoms/1177728178}{On the distribution of the number of successes in independent trials},
+\emph{Ann. Math. Statist.} \textbf{27} (1956), no.~3, 713--721.
+\bibitem{K} A.~Kontorovich, \emph{TV homogenization inequalities},
+\href{https://arxiv.org/abs/2601.04079v3}{arXiv:2601.04079v3} (2026), pp.~3--4.
+\bibitem{Kgeneral} A.~Kontorovich, \emph{A homogenization principle for total variation},
+\href{https://arxiv.org/abs/2604.03882v1}{arXiv:2604.03882v1} (2026).
+\bibitem{Klocal} A.~Kontorovich, \emph{A local-to-global principle for $f$-divergence homogenization},
+\href{https://arxiv.org/abs/2610.31164v1}{arXiv:2610.31164v1} (2026).
+\bibitem{KR} A.~Kontorovich and J.~Roberts, \emph{Sharp binomial overlap},
+privately circulated manuscript, 15 December 2026, 28~pp.
+\bibitem{L} C.~D.~Long, \emph{The exact Poisson--binomial comparison in
+every dimension}, \href{https://hexagonmath.org/2611.00708v1}{Hexagon 2611.00708v1}
+(2026), Lemma~2.2 and its proof.
+\bibitem{M} Long Mathematics, \href{https://github.com/long-mathematics/poisson-binomial-comparison/blob/e3d68bb5d2f20844c04761dbeb7613790ae0f5f3/research/2026-10/middle-layer-tests/sparse-and-three-coordinate.md}{\texttt{sparse-and-three-coordinate.md}},
+repository note on sparse Boolean tests and the three-coordinate case,
+October 2026, proof, steps 1--3.
+\bibitem{TT} W.~Tang and F.~Tang, \href{https://doi.org/10.1214/22-STS852}{The Poisson binomial distribution---Old \& new},
+\emph{Statist. Sci.} \textbf{38} (2023), no.~1, 108--119, Theorem~2.1(1).
+\end{thebibliography}
+\endgroup
+\end{document}

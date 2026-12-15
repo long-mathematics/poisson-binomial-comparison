@@ -11,6 +11,14 @@ This repository contains the current preprint and LaTeX source for a sharp Poiss
 
 The current manuscript is dated September 13, 2026.
 
+## Total variation after homogenization
+
+[The sharp total variation bound for Bernoulli homogenization](https://hexagonmath.org/2612.02359v1) proves the $8/9$ conjecture for Bernoulli products in every dimension. The original product distance is at least $8/9$ of the distance after averaging the parameters. Two coordinates suffice to approach equality.
+
+The [homogenization papers and checks](research/homogenization/) also cover arbitrary probability laws and the [sharp two-source Gaussian and gamma constants](research/homogenization/gaussian/gaussian-two-source.pdf). For univariate Gaussian laws with arbitrary means and variances the two-source constant is $2e/(e+\pi)$. The extension to all source counts remains open.
+
+The Lean development below covers the original Poisson–binomial comparison. The homogenization papers have separate analytic proofs.
+
 ## Abstract
 
 For coordinatewise ordered Bernoulli parameters with a prescribed total mean gap, the maximum difference of count tails is minimized by homogeneous parameters. For a nondegenerate gap $0<\Delta<n$, in odd dimension $n=2m+1\ge3$ the two minimizers are the homogeneous pairs whose likelihood ratios equal one at count $m$ or $m+1$; in even dimension $n\ge4$ the unique minimizer is the complementary homogeneous pair. We prove the comparison and these equality statements by a global stationary-point reduction, with all boundary faces included. A normalized switch-mass identity orders the homogeneous switching values. The same extremizers give the exact product total-variation minimum. The exceptional two-dimensional equality families are classified in the appendix.
@@ -114,7 +122,9 @@ positive-plus-zero lower-block exclusion first adjoins variables at the original
 parameter and then increases the entire block. These alternatives preserve the
 stated conclusions and allow deterministic background parameters.
 
-[November Kontorovich investigations, singleton pooling proofs and finite pivotality checks](research/kontorovich/). The unrestricted 8/9 conjecture remains open in this work.
+## Earlier research
+
+[November Kontorovich investigations, singleton pooling proofs and finite pivotality checks](research/kontorovich/). These notes predate the Bernoulli proof linked above.
 
 [November product experiments, binary reductions and tied-cylinder calculations](research/product-experiments/). These are working extensions of the benchmark.
 
