@@ -15,11 +15,11 @@ The current manuscript is dated September 13, 2026.
 
 [The sharp total variation bound for Bernoulli homogenization](https://hexagonmath.org/2612.02359v1) proves the $8/9$ conjecture for Bernoulli products in every dimension. The original product distance is at least $8/9$ of the distance after averaging the parameters. Two coordinates suffice to approach equality.
 
-The [homogenization papers and checks](research/homogenization/) also cover arbitrary probability laws and the [sharp two-source Gaussian and gamma constants](research/homogenization/gaussian/gaussian-two-source.pdf). For univariate Gaussian laws with arbitrary means and variances the two-source constant is $2e/(e+\pi)$.
+[The sharp Gaussian homogenization constant](research/homogenization/gaussian/all/gaussian-all.pdf) gives the sharp lower bound $2e/(e+\pi)$ for the ratio of the original distance to the homogenized distance over all finite lists of univariate Gaussian pairs. Two sources approach this value. With at least three sources the ratio is at least $5000/5389$, even when the sampled source indices are revealed. This stronger bound also holds for Gaussian vectors in any finite dimension with at least five sources.
 
-[Gaussian homogenization with many sources](research/homogenization/gaussian/many/gaussian-many.pdf) proves that two sources remain extremal when the informative sources come in reversed pairs. It also gives a stronger bound for unpaired lists in which no source contributes more than one eighth of the total logarithmic attenuation at any frequency. The unrestricted Gaussian conjecture remains open.
+The [two-source proof](research/homogenization/gaussian/gaussian-two-source.pdf) is analytic. The [three-source](research/homogenization/gaussian/three/) and [four-or-more-source](research/homogenization/gaussian/all/) proofs use computer-assisted checks and await independent review. The Lean development below covers the original Poisson–binomial comparison.
 
-The Lean development below covers the original Poisson–binomial comparison. The many-source Gaussian proof uses separate [computer-assisted checks](research/homogenization/gaussian/many/).
+See the [homogenization papers and checks](research/homogenization/) for the results on arbitrary laws, gamma scale families and Gaussian sources with diffuse attenuation.
 
 ## Abstract
 

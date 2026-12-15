@@ -7,7 +7,7 @@ Write $D$ for the original product total variation and $H$ for the distance afte
 * **Reversed pairs.** Ignore uninformative sources when forming pairs. Match each $(P,Q)$ with $(Q,P)$, allowing an invertible affine map applied to both laws of the second source. For $n\ge3$ counting all sources, $H_{\rm lab}\le1.0778D$. Since $1.0778<(1+\pi/e)/2$, the sharp infimum of $D/H$ over paired lists of all lengths with $H>0$ is the two-source value $2e/(e+\pi)$.
 * **Diffuse attenuation.** If $8\max_i x_i(t)\le\sum_i x_i(t)$ for all $t\ge0$, then $H_{\rm lab}\le1.076D$. Section 2 defines the logarithmic attenuations $x_i$. For example, this holds if each experiment occurs at least eight times, allowing affine changes and reversals.
 
-The unrestricted Gaussian conjecture remains open. The constants for the two classes above need not be sharp for any fixed $n\ge3$. The proof uses the checks below and has not been formally verified or independently reviewed.
+The later [all-source paper](../all/) treats arbitrary univariate Gaussian lists. The constants for the two classes above need not be sharp for any fixed $n\ge3$. The proof uses the checks below and has not been formally verified or independently reviewed.
 
 ## Reproducing the checks
 
