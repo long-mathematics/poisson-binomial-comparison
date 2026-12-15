@@ -17,6 +17,7 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | The sharp total variation bound for Bernoulli homogenization | [Hexagon 2612.02359v1](https://hexagonmath.org/2612.02359v1) | [PDF](bernoulli/bernoulli-homogenization.pdf) · [TeX](bernoulli/bernoulli-homogenization.tex) |
 | A factor of two for total variation homogenization | Research draft | [PDF](general/homogenization-bounds.pdf) · [TeX](general/homogenization-bounds.tex) · [Checks](general/) |
 | The sharp constant for homogenizing two Gaussian sources | Research draft | [PDF](gaussian/gaussian-two-source.pdf) · [TeX](gaussian/gaussian-two-source.tex) · [Checks](gaussian/) |
+| Gaussian homogenization with many sources | Research note, computer-assisted | [PDF](gaussian/many/gaussian-many.pdf) · [TeX](gaussian/many/gaussian-many.tex) · [Certificates](gaussian/many/) |
 
 ## Results and open questions
 
@@ -27,11 +28,16 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | Arbitrary probability laws | All | $1/2\le\inf_n c_n\le9/14$ |
 | Gaussian location family with fixed covariance | All | $c_n=1$ |
 | Univariate Gaussian, arbitrary means and variances | Two | $c_2=2e/(e+\pi)$ |
+| Univariate Gaussian, reversed pairs | All | $\inf_n c_n=c_2=2e/(e+\pi)$ |
+| Univariate Gaussian, reversed pairs | At least three | $H\le 1.0778D$ |
+| Univariate Gaussian, diffuse attenuation | Any satisfying the condition below | $H\le 1.076D$ |
 | Exponential, arbitrary rates | Two | $c_2=2e^2/(e^2+8)$ |
 
-The Gaussian draft proves the matching lower bound for the two-source example in Section 6 of the general draft. Its key comparison bounds the distance between two copies of one experiment by $\pi/e$ times the distance with one copy reversed. Opposite small changes in scale at widely separated means approach equality in the homogenization bound.
+The two-source Gaussian draft proves the matching lower bound for the example in Section 6 of the general draft. Its key comparison bounds the distance between two copies of one experiment by $\pi/e$ times the distance with one copy reversed. Opposite small changes in scale at widely separated means approach equality in the homogenization bound.
 
-For gamma laws with fixed shape $\alpha>0$ and arbitrary rates the Gaussian draft also gives
+The [many-source note](gaussian/many/) allows the reversed pairs to differ from one another. The diffuse bound requires no pairing. At every frequency, each source must contribute at most one eighth of the total logarithmic attenuation defined in Section 2. Both bounds hold even when each sampled source index is revealed.
+
+For gamma laws with fixed shape $\alpha>0$ and arbitrary rates the two-source draft also gives
 
 $$
 c_2(\alpha)=\frac{2}{1+R_\alpha},\qquad
@@ -55,6 +61,6 @@ python general/checkweights.py
 python general/checkdel.py
 ```
 
-The [Gaussian checks](gaussian/README.md) and [general checks](general/README.md) distinguish exact finite calculations from numerical tests. The Bernoulli proof is analytic and requires no scripts. The repository's [Lean formalization](../../FORMALIZATION_STATUS.md) concerns the original comparison theorem only.
+The [many-source certificates](gaussian/many/) require a separate C++17 and Python 3 run. The [two-source Gaussian checks](gaussian/README.md) and [general checks](general/README.md) distinguish exact finite calculations from numerical tests. The Bernoulli proof is analytic and requires no scripts. The repository's [Lean formalization](../../FORMALIZATION_STATUS.md) concerns the original comparison theorem only.
 
 For earlier approaches see the [Kontorovich investigations](../kontorovich/) and [product experiments](../product-experiments/).

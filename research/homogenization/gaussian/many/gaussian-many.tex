@@ -1,0 +1,264 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Gaussian homogenization with many sources},pdfauthor={Christopher D. Long}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\lab}{H_{\rm lab}}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{center}
+{\LARGE\bfseries Gaussian homogenization with many sources\par}
+\medskip
+{\large Christopher D. Long}\\[4pt]
+Research note $\cdot$ 15 December 2026
+\end{center}
+\begin{abstract}
+The sharp two-source Gaussian constant $2\e/(\e+\pi)$ remains sharp over all source counts when the informative sources come in reversed pairs. Distinct pairs may have unrelated means and variances. We prove the result by integrating a differential inequality with a computer-checked three-variable certificate. A separate estimate covers unpaired sources when each contributes at most an eighth of the total logarithmic attenuation at every frequency. The general conjecture remains open.
+\end{abstract}
+\section{Statements}
+Let $(P_i,Q_i)$, $1\le i\le n$, be pairs of univariate normal laws with positive variances. Write
+\[
+ D=\TV\Big(\bigotimes_iP_i,\bigotimes_iQ_i\Big),\qquad
+ H=\TV(\bar P^{\otimes n},\bar Q^{\otimes n}),\qquad
+ \bar P=\tfrac1n\sum_iP_i,\quad \bar Q=\tfrac1n\sum_i Q_i.
+\]
+Here $\TV(P,Q)=\sup_A|P(A)-Q(A)|$. In the labelled version $\lab$ each observation includes its independently chosen uniform source index. Thus $H\le\lab$.
+Call a list \emph{paired} if after removing sources with $P_i=Q_i$, the rest split into pairs of experiments $(P,Q)$ and $(Q,P)$ up to applying a common invertible affine map to both laws of the second experiment.
+\begin{theorem}\label{paired}
+For every paired list of length $n\ge3$,
+\[
+ \lab\le 1.0778\,D.
+\]
+Consequently over paired lists of all lengths the sharp infimum of $D/H$ with $H>0$ is $2\e/(\e+\pi)$. The same holds with $H$ replaced by $\lab$.
+\end{theorem}
+The factor for $n\ge3$ is deliberately rounded below $(1+\pi/\e)/2=1.077863\ldots$. We make no claim of sharpness for a fixed $n\ge3$. The conclusion across all lengths uses the two-source result of \cite{two}. For sharpness take $(N(0,1),N(0,\e^{2s}))$ and $(N(M,\e^{2s}),N(M,1))$ with variance in the second slot. Let $M\to\infty$ and then $s\downarrow0$. The midpoint test recovers the labels in the first limit. In the second, the repeated-source and reversed-source TV derivatives are $2/\e$ and $2/\pi$ respectively, giving the claimed ratio.
+
+\newpage
+\section{The Gaussian transform}
+Use the overlap representation of \cite{K}, in the notation of \cite{general}. For densities $p_i,q_i$ define
+\[
+ z_i(t)=\int_{\mathbb R}\sqrt{p_i q_i}\exp\left(\tfrac{it}{2}\log(p_i/q_i)\right)\dd x,
+ \quad m=\tfrac1n\sum_i z_i,\qquad
+ \dd\nu(t)=\frac{\dd t}{\pi(1+t^2)} .
+\]
+In the exponent $i$ denotes the imaginary unit. The Cauchy characteristic function gives $\int z_i\dd\nu=\int\min(p_i,q_i)\dd x$. Independence multiplies transforms, and labelling the draws averages the transforms before taking the power. Hence
+\[
+ D=\int(1-\Re\textstyle\prod_i z_i)\dd\nu,\qquad
+ \lab=\int(1-\Re m^n)\dd\nu .
+\]
+Use $t\ge0$ by conjugation. Write $z_i=\exp(-x_i+i\theta_i)$ with phase continuous from zero. Set $X=\sum_i x_i$, $R=\e^{-X}$ and $q=t^2/(1+t^2)$.
+\begin{theorem}\label{diffuse}
+If $8\max_i x_i(t)\le X(t)$ for all $t\ge0$, then $\lab\le1.076 D$. This statement requires no matching. For example it applies if each experiment occurs at least eight times, allowing common affine transformations and reversals.
+\end{theorem}
+For a single experiment let $\sigma,\tau$ be the standard deviations, $s=|\log(\sigma/\tau)|$ and $\Delta$ the difference of the means. Completing the square gives
+\[
+ \begin{gathered}p=\tfrac14\log(1+(1+t^2)\sinh^2s),\qquad
+ x=p+\frac{\Delta^2(1+t^2)\cosh s}{8\sigma\tau\,\e^{4p}},\\
+ |\theta|=\tfrac12(ts-\arctan(t\tanh s))+(x-p)t\tanh s .\end{gathered}
+\]
+Indeed the complex variance in the mean term is $a\tau^2+(1-a)\sigma^2$ with $a=(1+it)/2$, and that term in the exponent is $-a(1-a)\Delta^2$ divided by twice this variance. Write
+\[
+ r_q(v)=\frac{\sqrt{q(\e^{4v}-1)}}{\sqrt{1+(1-q)(\e^{4v}-1)}},\qquad
+ G_q(x)=\int_0^x r_q(v)\dd v .
+\]
+Then $r_q(p)=t\tanh s$, and differentiating the first phase term in $s$ at fixed $t$ gives $r_q(p)\,\partial_s p$. Thus
+\begin{align}
+ |\theta|&=G_q(p)+(x-p)r_q(p)\le G_q(x)\le G_1(x),\label{phase}\\
+ t x'&=q L(x,p),\qquad
+ L(x,p)=\tfrac12(1-\e^{-4p})+2(x-p)\e^{-4p}.\label{vel}
+\end{align}
+The phase magnitude increases with $q,p,x$ separately on $0\le p\le x$. At fixed $x$, $L$ decreases with $p$ and lies between $(1-\e^{-4x})/2$ and $2x$.
+
+\newpage
+\section{An integrated certificate for paired lists}
+For a paired list $m$ is real and $\prod_i z_i=R$. Define $U=\sum_i L(x_i,p_i)$, so $t X'=qU$, and put $k=0.0778$. For a bounded continuously differentiable function $W(X,q)$ set
+\[
+ \mathcal B=(1-2q)W+2q(1-q)W_q+qUW_X+k(1-R).
+\]
+The useful inequality is
+\begin{equation}\label{bar}
+ \mathcal B+m^n-R\ge0 .
+\end{equation}
+Indeed the first three terms of $\mathcal B$ equal
+\[
+ (1+t^2)\frac{\mathrm d}{\mathrm dt}\left[\frac{t W(X(t),q(t))}{1+t^2}\right].
+\]
+This term integrates to zero against $\nu$ on the half-line by the endpoint limits. Integrating \eqref{bar} proves Theorem~\ref{paired}. Simply dropping the derivative need not work, even for a reversed pair.
+
+\paragraph{Reduction to three variables.}
+Let $c(x)=\e^{-x}\cos(\min\{\pi,G_q(x)\})$, a lower bound for $\Re z_i$ when $x_i=x$. In particular $c(x)\ge-0.42$. Indeed $G_1(x)=(v-\arctan v)/2$ with $v=\sqrt{\e^{4x}-1}$. For $x\le0.69$ the cosine is positive, for $0.69\le x\le0.87$ we have $G_1(x)<2.14$ and $\e^{-x}<0.502$, and beyond $0.87$ the modulus is less than $0.42$. The quoted numerical bounds follow by Taylor expansion, using $\arctan v=\pi/2-\arctan(1/v)$ at the positive endpoints.
+
+\paragraph{Three sources.}
+There is one reversed pair and one uninformative experiment, allowing trivial pairs. Use $x=X/2$, $p=bx$, $0\le b\le1$. Then $U=2L(x,p)$, and
+\[
+ m^3\ge \left(\frac{1+2\e^{-x}\cos(\min\{\pi,G_q(p)+(x-p)r_q(p)\})}{3}\right)^3 .
+\]
+\paragraph{Four or five sources.}
+Pad with trivial pairs as needed. The two pairs have attenuations $x=bX/2$, $y=(1-b)X/2$ with $1/2\le b\le1$. Therefore
+\[
+ 2-\e^{-4x}-\e^{-4y}\le U\le2X,\qquad a=(c(x)+c(y))/2 .
+\]
+For four sources $m^4\ge (a_+)^4$. For five, $m\ge(1+4a)/5$, giving $m^5\ge a^4$ for $a\ge0$ by AM--GM. For $a<0$ the lower bound $-0.001$ suffices since $a\ge-0.42$. Here $a_+=\max(a,0)$.
+
+\newpage
+\paragraph{Six or more sources.}
+Every $x_i\le X/2$, so concavity on $[0,X/2]$ gives
+\[
+ 1-\e^{-2X}\le U\le2X.
+\]
+At $X>0$ choose $x=bX/2$, $0\le b\le1$, maximizing $a=(1-c(x))/x$, continuously extended at zero by $1$. Thus $m\ge 1-Xa/n$. When $1-Xa/6\ge0$,
+\[
+ m^n\ge (1-Xa/6)^6
+\]
+by monotonicity in $n$ at fixed $Xa$. Otherwise $m^n\ge-0.003$ since an odd exponent is at least seven and $m\ge-0.42$. It suffices to check the bound for every $b$. This step needs only reality of $m$, the stated interval for $U$, the upper bound $\Re\prod z_i\le R$ and the cost bound $1-\Re z_i\le a x_i$. In particular for $n\ge6$ we may also append or substitute any number of individual Gaussian location experiments with equal variances within each such experiment, leaving the other experiments paired. These have real positive transforms, cost ratio at most one and velocity $2x_i$. The lower bound for $U$ still follows by applying the chord bound to the paired sources and using $2x_i$ for the others.
+
+\paragraph{Certificate functions.}
+For each of the three ranges take
+\[
+ W=-0.06(1-R)+V_0(X)+qV_1(X)+q(1-q)V_2(X).
+\]
+The three $V_j$ are piecewise cubic Hermite interpolants on $[0,4.5]$. The file \texttt{params.h} gives their exact decimal data. Each row lists three values and then three derivatives. Extend by $(0,0.06,0)$ above $4.5$, agreeing to first order. The coefficients were found by linear optimization. The checks use only the displayed certificate and its data.
+
+For $X\ge4.5$ we have $\mathcal B\ge0.0178(1-R)$, because the remaining term is
+\[
+ q\{0.12(1-R)+0.18-0.24q-0.06RU\}\ge0
+\]
+by $U\le2X$. Thus $\mathcal B-R-0.003>0$. For $X\le1/1024$, the first polynomial pieces give $|V_j|\le0.32X^2$, $|V'_j|\le0.64X$, checked in the program. The contribution of the $V_j$ to $\mathcal B$ is bounded in absolute value by $6X^2$, and the remaining term is at least $0.0178(1-R)$ since $XR\le1-R$. For $x\le0.04$ we have $1-c(x)\le x$. Indeed $r_1(v)\le 3\sqrt v$ there, so $1-\cos G_1(x)\le 2x^3$ and $1-\e^{-x}\le x-x^2/2+x^3/6$. Hence $m^n\ge1-X$ and \eqref{bar} follows.
+
+On the intermediate interval, the finite verification in Section~\ref{cert} proves \eqref{bar}. This completes the paired argument.
+\newpage
+\section{Unpaired experiments with diffuse attenuation}
+\begin{proof}[Proof of Theorem~\ref{diffuse}]
+Work at a fixed frequency. Let $h=\max_i x_i$, so $X\ge8h$. The case $h=0$ is immediate. Put $s=1-\e^{-h}$. By the chord bound,
+\[
+ |m|\le1-\frac{sX}{nh}.
+\]
+If $h\ge0.47$, the normalized error satisfies
+\[
+ \frac{|m^n-\prod_i z_i|}{1-R}
+ \le \frac{\e^{-8s}+\e^{-8h}}{1-\e^{-8h}}<0.076
+\]
+by evaluation at $0.47$. Now let $0<h\le0.47$. Set
+\[
+ u=1+h\left(\tfrac43+\tfrac45 h+\tfrac{24}{35}h^2\right)^2,
+ \quad d=h/6-h^2/24,\quad t_0=X/(nh).
+\]
+We have $u<2.63$, $d<0.07$. For $0\le v\le h$,
+\[
+ \sqrt{\e^{4v}-1}\le 2\sqrt v(1+v+6v^2/5).
+\]
+Indeed the series for $(1+v+6v^2/5)^2-(\e^{4v}-1)/(4v)$ starts with a positive quadratic term and all later coefficients are negative, so it suffices to check $v=0.47$ after dividing by $v^2$. Integration and \eqref{phase} yield $|w_i|^2\le u x_i^2$ for $w_i=-x_i+i\theta_i$.
+
+Let $w=n^{-1}\sum w_i$, $Y=\e^w$. Taylor expansion with integral remainder about $w$ cancels the linear terms. Since $\Re w\le0$,
+\[
+ n|m-Y|\le\sum_i |w_i-w|^2\int_0^1(1-v)\e^{-vx_i}\dd v
+ \le \sum_i |w_i-w|^2(1/2-d x_i/h).
+\]
+The second inequality uses $\e^{-a}\le1-a+a^2/2$ for $a\ge0$. Define $b=\sum_i |w_i|^2/(Xh)\le u$ and $p=|w|/h\ge t_0$. Cauchy--Schwarz gives
+\[
+ \sum_i x_i|w_i|^2\ge\frac{(\sum_i |w_i|^2)^2}{uX},
+\]
+using $\sum_{x_i>0}|w_i|^2/x_i\le uX$. Thus the weighted reverse triangle inequality bounds $\sum_i x_i|w_i-w|^2$ below by $Xh^2(b/\sqrt u-p)_+^2$. We obtain
+\[
+ \frac{n|m-Y|}{Xh}\le \tfrac12(b-p^2/t_0)-d(b/\sqrt u-p)_+^2
+ \le F(t_0):=\tfrac12(u-t_0)-d(\sqrt u-t_0)^2 .
+\]
+Indeed the first bound increases in $b$ and decreases in $p$ on the specified ranges, as $2d\sqrt u<1$.
+
+\newpage
+Set $a=s/h$ and $c=a+t_0h a^2/2\le1$, using $s+s^2/2\le h$. Then $|m|\le\exp(-c X/n)$ by $\log(1-y)\le-y-y^2/2$ and $|Y|=\exp(-X/n)$. In the geometric sum for the difference of powers, for $0\le j<n$ and $j/n\le v\le(j+1)/n$ we have
+\[
+ |m|^{n-1-j}|Y|^j\le\e^{t_0h}\exp(-X[(1-v)c+v]).
+\]
+The difference of the exponents is controlled by $X/n=t_0h$. Integrating over these intervals and bounding the convex integrand by its chord gives
+\[
+ \frac{|m^n-\prod_i z_i|}{1-R}\le
+ \frac{Xh F(t_0)\e^{t_0h}}{2(1-\e^{-X})}
+ (\e^{-cX}+\e^{-X}).
+\]
+With $h,t_0$ fixed this decreases in $X$, since $X\e^{-a'X}/(1-\e^{-X})$ decreases for $a'\ge1/2$, as seen by writing the denominator using $\sinh(X/2)$. Set $X=8h$ in the bound.
+
+It now decreases in $t_0$. Indeed the logarithmic derivative of $\e^{t_0h}(\e^{-8c h}+\e^{-8h})$ is at most $h-2s^2<0.19$ since $c\le1$ and $h-2s^2$ has derivative $(1-2\e^{-h})^2$. On the other hand $F$ is positive on $[0,1]$, and
+\[
+ -F'/F\ge (1/2-2d\sqrt u)/(u/2)>0.20.
+\]
+At $t_0=0$ the desired estimate reduces to
+\begin{equation}\label{one}
+ 4h^2 u(1/2-d)\frac{\e^{-8s}+\e^{-8h}}{1-\e^{-8h}}<0.076
+ \qquad(0<h\le0.47).
+\end{equation}
+For $h\le0.01$ use $1-\e^{-8h}\ge8h/(1+8h)$. The accompanying \texttt{diffuse.py} verifies the remainder with exact rational arithmetic. On each interval of length $10^{-4}$ it evaluates $h^2u$ at the right endpoint and every decreasing factor at the left. The degree-24 Taylor polynomial of $\e^{-x}$ is an upper bound for $x\ge0$. For the nested exponential we round a lower bound for $8s$ down to a multiple of $10^{-9}$. The largest resulting upper bound is below $0.074885$. The same script checks the endpoint estimates used above.
+
+Finally $1-R\le1-\Re\prod z_i$. Integrating the pointwise estimate completes the proof.
+\end{proof}
+
+\paragraph{A parameter test.}
+Suppose all absolute log ratios of the standard deviations are equal and $n\ge8$. Then $x_i=p+\lambda(t)\Delta_i^2/(\sigma_i\tau_i)$ with common $p,\lambda(t)\ge0$. Hence the diffuse theorem applies if no standardized squared shift exceeds one eighth of their sum. This covers lists with unequal means and variances and no reversal symmetry.
+
+\paragraph{A limitation of pointwise comparison.}
+For a reversed centered pair with $s\downarrow0$ and $t=4/s$, the Gaussian transform tends up to conjugation to $z=\exp(-2i)(1-4i)^{-1/2}$. For two sources the excess divided by $1-|z|^2$ tends to $(\Im z)^2/(1-|z|^2)>0.30$. Even after adjoining a trivial third source, the corresponding fraction exceeds $0.22$. This is why the paired proof uses the integrated inequality.
+
+\newpage
+\section{Verification of the integrated certificate}\label{cert}
+The C++17 verifier covers $1/1024\le X\le4.5$, $0\le q\le1$, and the third parameter $b$ in each of the three cases. It splits the $X$ range at the interpolation knots and checks a rectangular cover by recursive bisection. The table gives the counts of all visited boxes including internal nodes. Each box accepted as a leaf has a computed lower margin greater than $10^{-8}$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Sources & Boxes visited & Maximum depth\\
+\midrule
+Three & 1,731,206 & 34\\
+Four or five & 12,914,940 & 32\\
+At least six & 2,069,210 & 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For a fixed $X$, $\mathcal B$ is affine in $U$ and cubic in $q$. Writing $A,B,C$ for the three Bernstein coefficients of $q,q^2,q^3$ at the same index, the corresponding coefficient of $\mathcal B$ is
+\begin{align*}
+ &(0.0178+0.12A)(1-R)-0.06RUA+(1-2A)V_0\\
+ &\quad +(3A-4B)V_1+(3A-9B+6C)V_2+
+ U\{A V_0'+B V_1'+(B-C)V_2'\}.
+\end{align*}
+We take the minimum over both endpoints of the enclosing interval for $U$ and all four Bernstein indices. All spline evaluations here are intervals in $X$.
+
+The angular loss $1-\cos(\min\{\pi,|\theta|\})$ is bounded at the upper endpoints of the phase parameters by monotonicity. In the four-source comparison the minimum radial sum $\e^{-x}+\e^{-y}$ occurs at the upper $X$ and lower $b$. For three and four sources a second lower bound on $m^n-R$ is minus the sum of the radial factors times the angular losses, by AM--GM for the radial mean and the Lipschitz constant $n$ of the power on $[-1,1]$. For five sources use the four-source bound with the indicated penalty. For six or more sources we bound $(1-c(x))/x$ by one below $0.04$. Above that threshold we bound the decreasing term $(1-\e^{-x})/x$ separately from the product of $\e^{-x}/x$ and the increasing angular loss.
+
+\paragraph{Scope.}
+For $n\ge3$ outside these classes it remains to control
+\[
+ \int\left((1+k)R\cos\Big(\sum_i\theta_i\Big)-\Re m^n-k\right)\dd\nu .
+\]
+With $k=(\pi/\e-1)/2$, a nonpositive answer for every Gaussian list would settle the conjecture. A bound on $\Re m$ alone cannot replace one on $\Re m^n$. The estimates here leave the case of a few dominant unpaired experiments unresolved.
+
+\newpage
+\section{Arithmetic and reproducibility}
+The files \texttt{certificate.cpp} and \texttt{params.h} constitute the paired certificate. They require IEEE binary64 arithmetic, round to nearest, ordinary correctly rounded square root and no contraction or fast-math transformations. Each elementary interval endpoint is expanded by $10^{-13}$ times one plus the larger absolute endpoint. This exceeds the single-operation rounding error. The grid and decimal Hermite data are enclosed by adding and subtracting $10^{-13}$, as are the coefficients computed from the dyadic endpoints of each $q$ interval. The latter use fewer than ten operations on values of modulus at most three. Small decimal constants in products are covered by the same padding. The last comparison uses a $10^{-8}$ margin, larger than the rounding error of the final scalar additions.
+
+For clarity, all transcendental enclosures except square roots use the following elementary formulas.
+\begin{itemize}
+\item The program evaluates $\exp(z)-1$ on $|z|\le0.29$ through degree 16 with an absolute remainder bound $10^{-20}$, then uses five doublings via $y\mapsto y(2+y)$. Reciprocation gives negative exponentials.
+\item For $c=\sqrt{1-q}$ and $v=\sqrt{\e^{4p}-1}$ the first phase term is
+\[
+ G_q(p)=\tfrac12\left(\sqrt q\,\frac{\arsh(cv)}c-\arctan r_q(p)\right),
+\]
+with the quotient interpreted continuously. Five half-angle steps for the hyperbolic sine reduce $v$ to $w=\sinh(\arsh(cv)/32)/c$. With $z=w/\sqrt{1+c^2w^2}$, the quotient equals $32\operatorname{arctanh}(cz)/c$. Three ordinary half-angle steps reduce the arctangent argument to $t$.
+\item The verifier checks $c^2z^2\le0.041$ and $t\le0.201$. It sums the arctangent and hyperbolic arctangent series after factoring out the linear argument, through degree 12 in the squared argument. The remainder is bounded by $0.041^{13}/(27(1-0.041))<10^{-17}$. The phase loss uses twice the squared sine of half the angle. The degree-25 sine polynomial on $[0,\pi/2]$ has error below $10^{-19}$.
+\end{itemize}
+This is a computer-assisted proof. No formal verification or independent review is claimed. OpenAI's ChatGPT and Codex assisted with discovery, testing and writing.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{K} A. Kontorovich, \href{https://arxiv.org/abs/2604.03882v1}{\emph{A homogenization principle for total variation}}, arXiv:2604.03882v1 (2026).
+\bibitem{two} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/blob/3b1ba138a808a64f6ae94935bb4839309f08d82c/research/homogenization/gaussian/gaussian-two-source.pdf}{\emph{The sharp constant for homogenizing two Gaussian sources}}, research draft, 15 December 2026.
+\bibitem{general} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/blob/3b1ba138a808a64f6ae94935bb4839309f08d82c/research/homogenization/general/homogenization-bounds.pdf}{\emph{A factor of two for total variation homogenization}}, research draft, 15 December 2026.
+\end{thebibliography}
+\end{document}
