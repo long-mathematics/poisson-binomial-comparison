@@ -1,0 +1,8 @@
+Three-slot coefficients and tail passed
+signs certified, twice truncated B second derivative below -0.1
+independent sign, curvature and witness tests passed
+occupancy recurrence passed
+labelled tangent cells and unlabelled chord cells [684012, 8222]
+upper bounds on chord slope, A -0.537122059602566 0.38120319508614053
+midpoint minima [0.01287307080915061, 0.0046817751467338456, 0.0033417405167727892]
+small 18894 labelled 690532 witness 0.907678204172905

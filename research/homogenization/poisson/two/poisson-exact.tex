@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,lmodern,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{174865}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}TOTAL VARIATION \quad / \quad RESEARCH NOTES}\rhead{\small 21 December 2026}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\E}{\mathbb E}\newcommand{\TV}{\operatorname{TV}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\lab}{H_{\rm lab}}\newtheorem{thm}{Theorem}
+\begin{document}
+{\color{ink}\LARGE\bfseries The Poisson boundary constant is transcendental\par}
+\medskip
+{\large An exact formula for the two-source candidate\par}
+\bigskip
+
+Consider the rate lists $(0,x)$ and $(sd,x-sb)$, where $x>0$, $d\ge0$ and $(d,b)\ne(0,0)$. Write $D$ for the total variation distance of the products and $H$ for that of the product squares of the two equally weighted mixtures. Put $c_*=\inf\lim_{s\downarrow0}D/H$ over these data. This note uses the localization and sign classification in Appendix B of \emph{How much can pooling increase total variation?} (21 December 2026). The identification of $c_*$ with the unrestricted Poisson infimum remains conjectural.
+
+\begin{thm}
+The optimizing rate $x_*$ and the value $c_*$ are both transcendental.
+\end{thm}
+\paragraph{Finite formula.}
+Set $d=x-5$, $b=x$, $y=e^{-x}$, $u_j=x^j/j!$ and $E_j=\sum_{i=0}^j u_i$. Define three rational-coefficient polynomials
+\begin{align*}
+ a&=xu_5-dE_5=5+4x+3x^2/2+x^3/3+x^4/24,\\
+ f&=a-5+dE_{801},\\
+ g&=x(E_5+u_5-1)+x\big((x-1)E_{801}+xu_{801}\big)-x^2(1+x)\\
+ &\hspace{1cm}-\sum_{\ell=4}^{15}(\ell/2-x)(2^\ell-2-2\ell)u_\ell .
+\end{align*}
+Write $A=d+ay$, $C=d+fy+gy^2$, treating $x,y$ as independent indeterminates, and let $\mathcal D=\partial_x-y\partial_y$. Then
+\[
+ \boxed{\displaystyle c_*=\frac{2A(x_*,e^{-x_*})}{C(x_*,e^{-x_*})}},\qquad
+ ((\mathcal DA)C-A\mathcal DC)(x_*,e^{-x_*})=0 .
+\]
+Take the unique root in $[7.7128,7.7136]$. Numerically,
+\[
+ x_*\approx7.71316429921742106243,\qquad
+ c_*\approx0.90767820416784839877 .
+\]
+The displayed digits are numerical evaluations. The certified bounds are $.9076782041678483<c_*<.9076782041678485$.
+
+\paragraph{Derivation.}
+Let $p_i=yu_i$, $T_j=1-yE_{j-1}$ for $j\ge1$, $v_i=p_i+{\bf1}_{i=0}$ and $w_i=(i-x)p_i+d({\bf1}_{i=0}-{\bf1}_{i=1})$. The original distance derivative is $\E(Y-5)_+=x p_5+dT_6=A$ for $Y\sim\Poi(x)$. The pooled derivative is $\sum_{i,j}|w_i v_j+v_i w_j|/8$. This tensor has sum zero, so twice the pooled derivative is the sum of $w_i v_j$ over the positive entries of the symmetric tensor.
+\newpage
+The positive entries are $(0,0)$, $(0,j)$ for $j\ge6$, $(1,j)$ for $j\ge802$, their transposes and the pairs $i,j\ge2$ with $i+j\ge16$. Thus twice the pooled derivative equals
+\[
+ w_0v_0+w_0T_6+v_0xp_5+w_1T_{802}+v_1xp_{801}
+ +xp_1T_2-\sum_{\substack{i,j\ge2\\i+j\le15}}(i-x)p_ip_j .
+\]
+Here $\sum_{i\ge j}(i-x)p_i=xp_{j-1}$ for $j\ge1$. Group the last sum by $\ell=i+j$. Its binomial weights total $2^\ell-2-2\ell$ and have weighted average index $\ell/2$. Collecting powers of $y$ now gives $C$. In particular the cutoff 802 is retained exactly. Differentiation along $y=e^{-x}$ gives the stated equation. Uniqueness follows from the earlier strict curvature test.
+
+\paragraph{Proof of transcendence of the rate.}
+Put $W=(\mathcal DA)C-A\mathcal DC$. The constant term in $y$ cancels and the coefficient of $y$ is
+\[
+ (f-a)-d((f-a)'-(f-a))=-5(1+d)+d^2 u_{801}.
+\]
+It is negative throughout the isolating interval since $d^2<9$ and $u_{801}\le(8e/801)^{801}$. If $x_*$ were algebraic, $W(x_*,y)$ would be a nonzero polynomial with algebraic coefficients vanishing at $e^{-x_*}$. This contradicts the Hermite--Lindemann theorem.
+
+\paragraph{Proof of transcendence of the value.}
+Suppose $c_*$ algebraic. Over $K=\overline{\mathbb Q}(x)$ consider
+\[
+ F=2A-c_*C.
+\]
+At $(x_*,e^{-x_*})$ both $F$ and $\mathcal DF$ vanish, by stationarity and $C>0$. Evaluation at $x_*$ embeds $K$ in $\mathbb C$ by the preceding paragraph. The constant coefficient of $F$ in $y$ is $(2-c_*)d\ne0$. Also $F$ is square-free in $K[y]$. Indeed it has degree at most two, and at $x=0$ its quadratic coefficient vanishes while its linear coefficient is $10+5c_*\ne0$. Thus its discriminant is not identically zero.
+
+Let $P$ be the monic minimal polynomial of $e^{-x_*}$ over this embedded field, viewed in $K[y]$. Then $P$ divides $F$ and $\mathcal DF$. Writing $F=PQ$ with $P\nmid Q$ gives $P\mid\mathcal DP$. If $m=\deg_yP\ge1$, comparison of leading coefficients yields $\mathcal DP=-mP$. Its nonzero constant coefficient $r(x)$ would satisfy $r'/r=-m$. This is impossible since the logarithmic derivative of a nonzero rational function tends to zero at infinity. \hfill$\square$
+
+\smallskip
+The argument excludes algebraic values. It leaves open expressions using transcendental constants or special functions. For the classical input see \href{https://encyclopediaofmath.org/wiki/Lindemann_theorem}{\emph{Encyclopedia of Mathematics}, Lindemann theorem}.
+\end{document}

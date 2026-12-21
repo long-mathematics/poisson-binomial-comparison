@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,lmodern,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{174865}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}TOTAL VARIATION \quad / \quad RESEARCH NOTES}\rhead{\small 21 December 2026}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\E}{\mathbb E}\newcommand{\TV}{\operatorname{TV}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\lab}{H_{\rm lab}}\newtheorem{thm}{Theorem}
+\begin{document}
+{\color{ink}\LARGE\bfseries How much can pooling increase total variation?\par}
+\medskip
+{\large Symmetric scores and the two-source Poisson problem\par}
+\bigskip
+\textbf{Research report and computational audit.} We prove a dimension-free comparison under symmetry and localize any two-source Poisson counterexample away from two limiting regimes. Both unrestricted problems remain open in this report. The appendix includes the preceding results used here so that the checks can be reproduced in isolation.
+
+For pairs $P_i,Q_i$ on a common measurable space, put
+\[
+ D=\TV(\otimes_i P_i,\otimes_i Q_i),\quad
+ H=\TV(\bar P^{\otimes n},\bar Q^{\otimes n}),\quad
+ \bar P=n^{-1}\sum P_i,\quad\bar Q=n^{-1}\sum Q_i.
+\]
+TV is half the variation norm. In $\lab$ we also retain the independent uniform source index of each draw. Thus $H\le\lab$, and $\lab$ averages product distances over index words. With arbitrary alphabets a disjoint union encodes these labels. Poisson counts, however, have a prescribed common alphabet and the labels can matter.
+
+\paragraph{Main conclusions.}
+\begin{itemize}
+\item For symmetric scores, even doubly stochastic mixing of the list costs at most $\sqrt2$ in TV. This proves the proposed $9/14$ lower comparison in this class with room to spare. Section~1 gives a quantitative extension outside symmetry.
+\item For two sources, a Gaussian location pair and an arbitrary second pair give $D\ge(10/11)\lab$. Consequently a sequence of two-source Poisson examples with one unbounded rate tending to infinity cannot approach the proposed extremum.
+\item Write $c_*$ for the sharp two-source boundary derivative constant of Appendix~B. We obtain
+\[
+ .9076782041678483<c_*<.9076782041678485 .
+\]
+We prove $D>c_* H$ for finite changes in an explicit neighborhood of its optimal direction. In fact no sequence of violations at length two can have both $D\to0$ and the smallest rate tending to zero.
+\end{itemize}
+The last two assertions reduce the search for a smaller two-source infimum to finite separated alternatives and positive interior derivatives. A separated alternative may still have a zero rate. Lists of length three or more require separate control. No integration of infinitesimal inequalities along a path is assumed.
+
+\paragraph{Context.}
+See \href{https://arxiv.org/abs/2604.03882}{A. Kontorovich, \emph{A homogenization principle for total variation}} and the \href{https://evidencepress.org/releases/resampling-homogenisation-constants/}{Evidence Press resampling construction}. The Bernoulli mean comparison in \href{https://arxiv.org/abs/2601.04079}{Kontorovich's earlier work} and \href{https://hexagonmath.org/2612.02359v1}{C. D. Long's proof} concerns a different restriction. We make no priority claim.
+\newpage
+\section{A sharp envelope for symmetric scores}
+Put $M_i=(P_i+Q_i)/2$ and $X_i=d(P_i-Q_i)/d(P_i+Q_i)$ under $M_i$. The scores are centered and in $[-1,1]$. The two densities are $1\pm X_i$. Take all draws independently, even on repeated use of a source.
+\begin{thm}
+Suppose $X_i$ and $-X_i$ have the same distribution for every $i$. For any doubly stochastic matrix $W$, draw source $i$ in slot $j$ with probability $W_{ji}$ independently across slots. The product distance after this mixing, even with the chosen indices disclosed, is at most $\sqrt2 D$.
+\end{thm}
+\begin{proof}
+Conditional on magnitudes $r_i=|X_i|$, the signs are independent fair coins under the reference product, with auxiliary fair signs at zero. The conditional distance $d(r)$ is that for opposite Bernoulli biases $\pm r_i$. Write
+\[
+ L(r)=\sqrt{1-\prod_i(1-r_i^2)}.
+ \qquad L(r)/\sqrt2\le d(r)\le L(r).
+\]
+The upper bound follows by factoring the density difference into the difference and sum of square roots and applying Cauchy--Schwarz. The affinity is $\prod_i\sqrt{1-r_i^2}$.
+
+For the lower bound assume $r_i<1$, put $v_i=\operatorname{arctanh}r_i$, $S=\sum\epsilon_i v_i$ for fair signs, $C=\E\cosh S=\prod\cosh v_i$ and $U=\E|\sinh S|$. Then $d=U/C$ and $L^2=1-C^{-2}$. For an independent copy $S'$,
+\[
+ C^2-U^2=\E\cosh(|S|-|S'|)\le(1+C^2)/2 .
+\]
+Indeed the second moment of the difference is at most $\E S^2$ by Szarek's sharp Khintchine inequality $\E|S|\ge\|v\|_2/\sqrt2$. For $k\ge2$,
+\[
+ \E(|S|-|S'|)^{2k}\le2\E S^{2k}\le\tfrac12\E(S+S')^{2k}.
+\]
+For the last step compare the series for $\cosh^2(tv_i)$ and $\cosh(\sqrt2 tv_i)$ coefficientwise using $2^{2j-1}\ge2^j$ for $j\ge1$, then multiply. Summing proves the claim. Continuity includes unit magnitudes. Two equal biases tending to zero show sharpness of the lower envelope since $d(r,r)=r$.
+
+Finally expand $\sqrt{1-u}=1-\sum_{k\ge1}a_ku^k$ with positive $a_k$, including $u=1$ by monotone convergence. For $m_i=\E(1-r_i^2)^k$ each subtracted product changes from $\prod m_i$ to $\prod_j\sum_iW_{ji}m_i\ge\prod m_i$ by weighted AM--GM. Thus the expected upper envelope decreases, proving the result.
+\end{proof}
+For the sharp Khintchine input see S. J. Szarek (1976), or the proof in U. Haagerup, \emph{The best constants in the Khintchine inequality}, Studia Math. 70, 231--283. The envelope sharpness does not imply sharpness for mixing.
+\newpage
+\paragraph{A test for asymmetric lists.}
+Let $\rho_i$ denote the score law, $\rho_i^-$ its reflection and $e=\tfrac12\sum W_1(\rho_i,\rho_i^-)$ with absolute cost. Replacing each score by its symmetrized law changes the distance by at most $e$. Indeed when the remaining product has score $Z$ the distance is $\E|X_i+Z|$, which is 1-Lipschitz in $X_i$. Couple to the reflection half the time. These centered laws are genuine scores via the densities $1\pm x$. The same total cost applies after labelled mixing by the column sums. Consequently
+\[
+ \lab\le\sqrt2D+(1+\sqrt2)e .
+\]
+Thus $e\le(14/9-\sqrt2)D/(1+\sqrt2)$ suffices. This test applies also to general $W$ with the corresponding labelled distance.
+
+\section{One Gaussian shift and one arbitrary source}
+\begin{thm}
+Let $n=2$ and let one pair be $N(s,1),N(-s,1)$, $s\ge0$. The second pair is arbitrary. Then $D\ge(10/11)\lab$.
+\end{thm}
+Write $X$ for the arbitrary score and $Y$ for the Gaussian score. Put $F_X=\E|X+X'|$ and similarly for $Y$. Then $4\lab=F_X+F_Y+2D$, so it suffices to prove $D\ge t(F_X+F_Y)/2$ for $t=5/6$. For $s=0$ use $F_X\le2\E|X|$. Otherwise $F_Y=\operatorname{erf}(s)$ by projecting two normals onto their sum. By symmetry,
+\[
+ m(r)=\E\max(r,|Y|),\qquad D=\E m(|X|),\qquad G=m'.
+\]
+Put $a(r)=\Pr(X>r), b(r)=\Pr(X<-r)$. Opposite signs cost twice the smaller magnitude, hence
+\[
+ F_X/2=\int_0^1(a+b-2ab),\qquad D=m(0)+\int_0^1G(a+b).
+\]
+For $0<R\le1$ set $A=\int_0^R a$, $B=\int_0^R b$, $z=A+B$, $d=|A-B|$. On $[0,R]$ we have $\int ab\ge AB/R$ by monotonicity, and $\int G(a+b)\ge m(z)-m(0)$ since $G$ increases and $a+b\le1$. On the rest, $\int(a+b)\ge d$ by centering and $\int(1-G)=m(R)-R$. Therefore
+\[
+ tF_X/2-D\le tz-m(z)-t(z^2-d^2)/(2R)-(1-t)d+m(R)-R.
+\]
+The right side is convex in $d\in[0,z]$. It suffices to show
+\[
+ m(z)-L(z)\ge m(R)-R+t\operatorname{erf}(s)/2
+\]
+for $L=tz-tz^2/(2R)$ and $L=(2t-1)z$. When $R=1$ only the first is needed since $d=0$.
+\newpage
+\paragraph{Gaussian support lines.}
+Write $\varphi,\Phi$ for the standard normal density and cdf. Testing the signed density $((1+z)p_s-(1-z)p_{-s})/2$ against $\operatorname{sign}(x+w)$ gives
+\[
+ m(z)\ge a_w+b_w z,\quad a_w=\Phi(w+s)-\Phi(w-s),\quad
+ b_w=\Phi(w+s)+\Phi(w-s)-1 .
+\]
+The maximizing $w$ is $\operatorname{arctanh}(z)/s$ by the likelihood ratio. Differentiating at that threshold with $r$ fixed (the boundary term vanishes) gives
+\[
+ m(r)-r=2\sqrt{1-r^2}\int_0^s\varphi(u)
+ \exp[-\operatorname{arctanh}^2(r)/(2u^2)]\,du
+ \le\sqrt{1-r^2}\,\E(s|Z|-r)_+
+\]
+for standard normal $Z$, by replacing $\varphi(u)$ by $\varphi(0)$ and differentiating the last expectation in $s$. Endpoints follow by continuity.
+
+For $s\ge3/2$ use $R=1$, $m(0)\ge2\Phi(1.5)-1>.86>t$ and $L\le t/2$. For $7/16\le s\le3/2$ use $R=1,w=.8$. Completing the square requires
+\[
+ a_w-(t-b_w)^2/(2t)-t\operatorname{erf}(s)/2>0 .
+\]
+For $0<s\le7/16$ use $R=2s$ and $2(\varphi(2)-2\Phi(-2))<.017$. For the two choices of $L$, respectively, it suffices to verify
+\[
+ \frac{a_w-t\operatorname{erf}(s)/2}{s}-.017\sqrt{1-4s^2}>
+ \begin{cases}
+ (t-b_w)^2/t & w=.72,\\
+ 2(2t-1-b_w)_+ & w=.968+s^2/2 .
+ \end{cases}
+\]
+Here the second bound uses $0\le z\le2s$.
+
+\paragraph{Rational certificate.}
+In \texttt{mixed.py} all three differences exceed $.003$ at midpoints of intervals of width $1/4096$. They are 10-Lipschitz on their respective domains. Indeed $a_w/s=\int_{-1}^1\varphi(w+sv)\,dv$, $|w'|\le.438$, $|\varphi'|<.25$, $|b_w'|<1.16$, and $\operatorname{erf}(s)/s$ has derivative bounded by $4s/(3\sqrt\pi)$ from its integral. The square-root term including its prefactor has slope below $.07$. These bounds also cover the undivided test by the product rule. The endpoint loss is below $.0013$.
+
+The code integrates the exponential Taylor polynomial through degree 30 in its argument. The largest absolute argument is below $2.65$, so the pointwise remainder is below $2\cdot10^{-21}$. Machin's formula with alternating arctangent sums encloses the two normalizers within $10^{-19}$. Even after division by $s\ge1/8192$ at the nodes the total error is below $10^{-12}$. The square root is rounded upwards by integer squaring. This completes the proof.
+\newpage
+\section{Poisson pairs at infinity}
+\begin{thm}
+For two Poisson sources along any sequence with the maximum of the four rates tending to infinity and $D>0$, we have $\limsup\lab/D\le11/10$.
+\end{thm}
+\begin{proof}
+Take subsequences and relabel to place a diverging rate $R^2$ in the second pair. Write the other rate as $(R+h)^2$, $R+h\ge0$. If $|h|\to\infty$ then $D\to1$ since the affinity of the second pair is $e^{-h^2/2}$ by summing the series. Otherwise pass to bounded $h$. All estimates below hold uniformly for $|h|\le K$ for each fixed $K$.
+
+Add independent uniform noise on $[-1/2,1/2]$ to the second count, subtract $R^2$ and divide by $R$. The count is recoverable almost surely. This operation preserves all the labelled distances, including the repeated words. Write $f_u$ for the resulting density at rate $(R+u)^2$ and $g_u(z)=\varphi(z-2u)$. We claim
+\[
+ \sup_{|u|\le K}(\|f_u-g_u\|_1+\|\partial_u f_u-\partial_u g_u\|_1)=o(1).
+\]
+Indeed on the bin for count $k$, with $r=R+u$, we have $f_u=R e^{-r^2}r^{2k}/k!$ and $\partial_u f_u=2(k-r^2)f_u/r$. On compact $z$ intervals $k=R^2+Rz+O(1)$. Stirling's formula gives
+\[
+ \log f_u=\log(R/\sqrt{2\pi k})-(k-r^2)^2/(2r^2)+O_K(R^{-1})
+\]
+with the constant also depending on the compact interval. Thus both convergences hold there uniformly. The transformed observations have uniformly bounded second moment, and the logarithmic derivatives have second moment four under their respective laws. Chebyshev and Cauchy--Schwarz control the tails. This proves the claim.
+
+In particular $\|(f_h-f_0)-(g_h-g_0)\|_1=o(1)|h|$ by integration. For a first pair $P,Q$ of distance $d$, expand
+\[
+ P\otimes f_h-Q\otimes f_0=(P-Q)\otimes f_h+Q\otimes(f_h-f_0).
+\]
+Gaussian replacement changes the distance by $o(1)(d+|h|)$. For the repeated second word expand the difference of squares using one difference factor per term, giving error $o(1)|h|$. Projection gives $D\ge d$ and $D\ge2\Phi(|h|)-1-o(1)|h|$, so both errors are $o(D)$ even for vanishing $h$. Translate the Gaussian pair by $-h$ and apply Section~2. The subsequence argument proves the assertion.
+\end{proof}
+The gap $10/11-c_*>.0014$ is important here. A central limit theorem with an absolute error alone would leave the vanishing-distance case unresolved.
+\newpage
+\section{A strict finite neighborhood of the boundary optimum}
+Let $p_y$ be the full probability vector of $\Poi(y)$, and put $I=[7.7128,7.7136]$. Appendix~B determines $c_*$ using the direction $(d,-b)$ at $(0,x)$ with $d=x-5$, $b=x$. The normalized slope $1-5/x$ is strictly between $.351$ and $.353$ on $I$.
+\begin{thm}
+For the two rate lists
+\[
+ (u-tb,x+b),\qquad (u+tb,x-b),
+ \qquad x\in I,\quad .351\le t\le .353,\quad
+ 0<u\le1/5000,\quad 0<b\le u/t,
+\]
+we have $(D-c_*H)/(2b)>.04u$.
+\end{thm}
+\begin{proof}
+Define
+\begin{align*}
+ A&=\sum_{i\ge0}(t p_x(i)+p'_x(i))_+,\qquad
+ B_u=\|V_u\|_1/8,\\
+ V_u&=w\otimes v+v\otimes w,\qquad
+ v=p_x+p_u,\qquad w=p'_x-tp'_u .
+\end{align*}
+Then $A\ge c_*B_0$ by Appendix~B. The central differences obey
+\[
+ D/(2b)\ge e^{-u}A-64b^2/12,\qquad H/(2b)\le B_u+64b^2/12 .
+\]
+Indeed the positive derivative mass on row zero of the original product is $e^{-u}A$. The derivative of the pooled square is $V_u/4$. In both products the third derivative along the line has norm at most $4^3$ by Leibniz and $\|p_y^{(j)}\|_1\le2^j$. Central differencing costs $b^2/6$ times that norm before halving for TV.
+
+\paragraph{Controlling the norm near a possible kink.}
+With $q=1/100$, the rational calculation in \texttt{interior.py} gives
+\[
+ A<.39,\qquad
+ \frac{\|V_0+q V'_0\|_1-\|V_0\|_1}{8q}<-.50,
+\]
+where the prime denotes $u$ differentiation. To see the enclosure, bound $p_x(i)$ by the endpoint powers times the opposite endpoint exponentials, using degree 79 and 80 alternating sums for the exponential. For each entry $y$ of $V_0$ and corresponding entry $z$ of $V'_0$, use $z$ or $-z$ when $y,y+qz$ have the same certified sign, and $|z|$ otherwise. Only rows or columns $0,1,2$ matter since $v'=\delta_1-\delta_0$ and $w'=-t(\delta_2-2\delta_1+\delta_0)$ there at zero. The upper sums through index 47 are below $.382$ and $-.537$ respectively. The omitted errors are below $10^{-13}$ by $p_x(47)\le8^{47}/47!$, successive ratio at most $1/6$, and the first difference formula for $p'_x$.
+\newpage
+By convexity the chord controls the linearized norm for $0\le u\le q$. Also $\|V''_u\|_1<48$ by the same difference formula, using
+\[
+ \|v\|_1=2,\quad\|v'\|_1\le2,\quad\|v''\|_1\le4,\quad
+ \|w\|_1\le2+2t,\quad\|w'\|_1\le4t,\quad\|w''\|_1\le8t .
+\]
+Hence $B_u\le B_0-.50u+3u^2$. Combining the inequalities gives
+\[
+ \frac{D-c_*H}{2b}\ge (.50c_*-.39)u-3u^2-\frac{128}{12}(u/.351)^2>.04u .
+\]
+This argument allows the first rate to be exactly zero in one list.
+\end{proof}
+
+\begin{thm}[Localization]
+If the two-source Poisson infimum is strictly below $c_*$, it is achieved either by a finite pair of distinct rate lists with $H>0$, or as a directional ratio at a strictly positive base with unequal coordinates. No sequence of strict violations has both $D\to0$ and minimum rate tending to zero.
+\end{thm}
+\begin{proof}
+For an infimizing sequence below $c_*$, Section~3 bounds all rates. Pass to a limit. If $D$ stays positive then so does $H$ and continuity finishes. Otherwise the two lists coalesce by identifiability. Normalize their difference by its Euclidean length and take a limiting unit direction. Smoothness of the probability vectors in $\ell^1$ implies convergence of both distances divided by that length to the half norms of their derivatives. The original derivative is nonzero by projection onto any changing marginal. Thus a violating limit must have nonzero pooled derivative.
+
+At a common base $(x,x)$ the pooled derivative averages the original derivative and its coordinate swap, so the ratio is at least one, including at zero. At a base $(0,x)$ with $x>0$, order the lists so the first rate increases. Appendix~B gives ratio at least $c_*$. This leaves only unequal positive bases for a smaller limiting value.
+
+For the last assertion take a putative sequence of strict violations of the specified kind. The same subsequence proof forces equality in Appendix~B. Its strict exclusions and uniqueness require the optimal direction, up to scale. Indeed interpolation on a finite interval with even one strict endpoint is strict inside, and the recession and single-source cases are strict as well. The midpoints and slopes then eventually satisfy Section~4's finite bounds, contradicting its strict inequality.
+\end{proof}
+
+\paragraph{Limit of the reduction.}
+For $0<y<x$ the interior derivative involves the absolute moment of a linear combination of two independent centered counts. Its zero lines can pass through many lattice points. The one-coordinate integer threshold analysis in Appendix~B does not cover those lines.
+\newpage
+\section{Independent audit and reproduction}
+I rederived the cut, checked the mixed-sign knot algebra and the two repetition savings in Appendix~A, and recomputed the occupancy coefficients by a recurrence on sorted triples. In particular when $\delta=0$ the grouping gives an upper bound, with equality unnecessary. For Appendix~B I checked the ray reduction, Stein estimate, sign cutoffs and derivative identities. I repeated the original checks and separately implemented the following tests. These are computer-assisted proofs subject to code review. They are neither formal proofs nor external refereeing.
+
+\paragraph{Independent global exclusions.}
+In \texttt{boundary.py}, put $c=.907678205$. For $k\ge7$ the function
+\[
+ (2-c)A-c(d+xp_j(2x))
+\]
+is convex on each half-unit cell by Appendix~B's derivative formulas. We test its midpoint tangent at both ends with a $10^{-14}$ guard, bisecting if necessary. Here $A'=\Pr(Y\ge k)-{\bf1}_{x<k}$ and $(xp_j(2x))'=(j+1-2x)p_j(2x)$. For $k\le6$ we sort the ratios $w_i/v_i$ and sum positive entries by moving a threshold across rows. Zero-weight zero-numerator entries must be discarded before sorting. At $x=0$ a negative numerator with zero denominator comes first. We use the chord bound of Appendix~B with 401 in place of 2000 and guard $10^{-14}$. The run visits 684,012 tangent cells and 8,222 chord cells, including internal nodes. The loop restricts $k$ to within 161 of the floor of the left endpoint since $4\sqrt{1600}=160$.
+
+All tests use integers. For mean $y$, start at mode $m=\lfloor y\rfloor$ with weight $10^{36}$ and recurse outwards by the exact adjacent mass ratios rounded down after scaling. Each multiplier is at most one, so each error is at most 6601 integer units. Beyond $2m+200$ the omitted relative weights sum to at most $2^{-199}$ by the last 200 ratios. Summing the errors, normalizing (the sum is at least the seed), and flooring once more costs less than $10^{-27}$ in total probability error. This changes tested tangent values by less than $10^{-21}$ even with the rate factors. For the small cells truncate at 128 as in Appendix~B. The finite positive-part sum divided by four changes by less than $10^{-21}$ by the tensor triangle inequality, using $|i-x|\le128$ and $d\le32$. The relation to the absolute sum holds for the full zero-mass tensor before truncation.
+
+\paragraph{Independent local check.}
+\texttt{direct.py} encloses $e^x$ by positive Horner summation through order 100, adding $10^{-42}$ to the upper bound for the tail, then inverts. Integer intervals round outwards at scale $10^{42}$. It checks the sign boundaries, then differentiates the positive tensor entries directly through index 63 on each axis. The omitted terms through two derivatives cost less than $10^{-23}$ using $8^{64}/64!<5\cdot10^{-32}$, successive ratios below $1/8$ and two backward differences. This leaves ample slack in the tangent test.
+\newpage
+\appendix
+\section{Three informative pairs at any length}
+\begin{thm}
+For $n\ge3$ with at most three indices satisfying $P_i\ne Q_i$,
+\[
+ H\le\lab\le C_n D,\qquad C_n=\E\max(N_1,N_2).
+\]
+This factor is sharp at each length even with labels hidden. Its maximum is $C_3=14/9$. For $n\ge4$ it is at most $99/64$.
+\end{thm}
+The result allows arbitrary measurable spaces and arbitrary uninformative pairs. The proof strengthens the three-coordinate argument in the December 15 notes. A new estimate on two copies of the same source pays for the possibility that the resampling selects only one informative source.
+
+Choose three slots containing all informative pairs. Write $d_i=\TV(P_i,Q_i)$ for these slots, $S=\sum_{i=1}^3d_i$, $\delta=(S-2D)_+$, and $s_i=(d_j+d_k)/2$ for distinct $i,j,k$. Write $D_{ij},D_{iij}$ etc.\ for product distances, allowing repetitions. Let $X_i=d(P_i-Q_i)/d(P_i+Q_i)$ under $(P_i+Q_i)/2$. These scores are centered, lie in $[-1,1]$ and satisfy $\E|X_i|=d_i$. Always take independent copies. The densities are $1\pm X_i$, so $D_{ij}=\E|X_i+X_j|$.
+
+\paragraph{A cut bound.}
+We first justify
+\[
+ D\ge s_i+\E(|X_i|-s_i)_+ .
+\]
+For independent centered $Y,Z$ in $[-1,1]$ let $R(t)=\E|Y+Z-t(1+YZ)|$. We claim $R(t)\ge(\E|Y|+\E|Z|)/2$ for $|t|\le1$. Conditional Jensen on the two signs of each variable reduces to two-point laws, preserving both absolute moments. If one vanishes use $R\ge\max(|t|,\E|Y|-|t|)$ for the other variable $Y$. By scaling and continuity take both supports inside $(-1,1)$.
+\newpage
+A minimum is at a knot $t=(y+z)/(1+yz)$. Negate both laws to take $t\ge0$. At zero use conditional Jensen. For two positive atoms $b,d$, centering gives $\E|Y|/2\le b/(1+b)$ and similarly for $Z$. Their sum is at most $(b+d)/(1+bd)\le R(t)$ by clearing denominators. In the mixed case take atoms $b,-c$ with $0<c<b$ of probabilities $p,q$. By conditioning,
+\[
+ R(t)\ge t+2(b-t)p,\qquad R(t)\ge -t+2(c+t)q .
+\]
+Weight these by $c+2t,c$ and use $b-c=t(1-bc)$ to get
+\[
+ 2(c+t)(R(t)-bp-cq)\ge2t^2(1-(1+bc)p)\ge0
+\]
+since $p\le1/(1+b)$. This proves the claim. Conditional on $X_i$, the triple distance integrand has expectation $R(-X_i)$ for $Y=X_j,Z=X_k$. It is also at least $|X_i|$ by Jensen, proving the cut bound.
+
+\paragraph{Two estimates when $\delta>0$.}
+Then $\delta\le\min d_i$ by projection. For $g_i(u)=\E|u+X_i|$ and either sign $\sigma$, the function $g_i(\sigma r)-r=2\E(-\sigma X_i-r)_+$ is convex decreasing for $r\ge0$, equals $d_i$ at zero and is at most $d_i-\delta$ at $s_i$ by the cut. Also $g_k(\sigma r)-r\ge(d_k-2r)_+$. Interpolating to $s_i$ and minimizing the combined saving at $r=d_k/2$ gives
+\[
+ g_i(u)-g_k(u)\le d_i-\delta\,d_k/(d_j+d_k).
+\]
+Use as $u$ the score of the product on $i,j$. Averaging over uniform permutations of $i,j,k$ gives $\E_{\rm perm} D_{iij}\le D+S/3-\delta/2$.
+
+For the second estimate put $a_\pm=\E\min((\pm X_i)_+,s_i)$. Each is at most $d_i/2$ and the cut gives $a_++a_-\ge(d_i+\delta)/2$. Thus $a_+a_-\ge d_i\delta/4$. Opposite signs in two independent copies save
+\[
+ 2d_i-D_{ii}=4\int_0^1\Pr(X_i>t)\Pr(X_i<-t)\,dt
+ \ge 4a_+a_-/s_i\ge \delta d_i/s_i .
+\]
+The first inequality integrates two decreasing functions on $[0,s_i]$ using Chebyshev's integral inequality. Since $\sum d_i/s_i\ge3$ by Jensen applied to $2x/(S-x)$, we have $\E_{\rm perm} D_{ii}\le 2S/3-\delta$.
+
+\paragraph{Counting.}
+Sort the three counts as $a\ge b\ge c$, breaking ties uniformly, and let $k=a-b$, $l=b-c$. The assignment to sources is uniform. Group the copies into $c$ triples, $l$ pairs of distinct sources and $k$ singletons. Distances add as upper bounds by the product triangle inequality. Each distinct pair costs at most $D$. When $\delta=0$, this gives at most $(b+2k/3)D$ on average. This coefficient is the conditional mean of $\max(N_1,N_2)$.
+\newpage
+For $\delta>0$, group the extra $k$ singles in pairs, saving at least $\delta$ per pair on average. If $k$ is odd and $l>0$, attach the last single to a distinct pair, saving at least $\delta/2$ by the first estimate. The conditional upper bound is therefore
+\[
+ (b+2k/3)D+\frac{\delta}{6}\left(3{\bf1}_{k\ {\rm odd},\,l=0}-k\right).
+\]
+For total count $m$ in the three slots let $h_m$ be the sum of the parenthesis divided by $i!j!r!$ over ordered triples $i+j+r=m$. Direct enumeration gives
+\[
+ (h_0,\ldots,h_6)=(0,6,-3,-3,1/2,-23/10,-39/40).
+\]
+For $n=3$ only $h_3$ enters. For $n>3$ the expected parenthesis is $(1-3/n)^n\sum_{m=0}^n w_m h_m$ with $w_m=(n)_m/(n-3)^m$ using falling factorials, zero beyond $n$. Now $w_1\le w_2\le w_3=w_4\ge w_5\ge\cdots$. The terms through three have nonpositive sum. The tail from seven is at most
+\[
+ 3w_6\sum_{m\ge7}3^m/m! < 2.1w_6
+\]
+by the geometric bound with ratio $3/8$. Thus the sum from four on is at most $w_4/2-1.175w_5$, negative for $n\ge5$ since $w_5/w_4\ge1/2$. For $n=4$ the full sum is $24-36-72+12<0$. This proves the bound.
+
+\paragraph{Sharpness and a stability consequence.}
+Use the two opposed erasures from the Evidence Press construction. In distinct source alphabets take $(\delta_a,(1-s)\delta_a+s\delta_b)$ and $((1-s)\delta_c+s\delta_d,\delta_c)$ and use a fifth symbol elsewhere. Then $D=s$ and $H=\E[1-(1-s)^{\max(N_1,N_2)}]$. Divide by $s$ and let $s\downarrow0$. For $Z=N_1-N_2$, integrating the squared geometric sum gives
+\[
+ C_n=1+\E|Z|/2=1+\frac1{4\pi}\int_{-\pi}^{\pi}
+ \frac{1-(1-2(1-\cos t)/n)^n}{1-\cos t}\,dt .
+\]
+The power increases in $n\ge4$ by logarithmic differentiation. Enumeration gives the stated $C_3,C_4$. For arbitrary lists, retain the three largest $d_i$ and let $R$ be the sum of the rest. Subadditivity conditional on counts and projection give $\lab\le C_nD+R$. In particular any counterexample needs $R>(14/9-C_n)D\ge 5D/576$ for $n\ge4$. The argument leaves the general conjecture open.
+\newpage
+\section{The sharp two-source Poisson boundary derivative}
+\begin{thm}
+Compare Poisson rate lists $(0,x)$ and $(sd,x-sb)$ for $x>0$, $d\ge0$, real $b$ and small positive $s$. Exclude the zero direction. The infimum of $\lim_{s\downarrow0} D/H$ in this family is
+\[
+ 0.9076782041678483<c_{\partial}<0.9076782041678485 .
+\]
+It is given by the unique stationary point of the ratio below in $7.7128<x<7.7136$, with $d=x-5$, $b=x$. The finite exclusions use the accompanying program.
+\end{thm}
+This is a sharp result for first derivatives at a common base with one zero rate. It gives an upper bound for the full Poisson problem. It does not reduce interior base points, separated alternatives or larger lists to this case.
+
+\paragraph{Reduction to integer thresholds.}
+Write $p_i=e^{-x}x^i/i!$ for $i\ge0$ and zero for negative indices. Put $v_i={\bf1}_{i=0}+p_i$ and
+\[
+ w_i=d({\bf1}_{i=0}-{\bf1}_{i=1})+b(i/x-1)p_i .
+\]
+Termwise differentiation in $\ell^1$ follows from $p_i'=p_{i-1}-p_i$ or the absolutely convergent convolution exponential. Taking first law minus second gives
+\[
+ A=\lim D/s=\sum_i(d+b(i/x-1))_+p_i,\qquad
+ B=\lim H/s=\tfrac18\sum_{i,j}|w_iv_j+v_iw_j|.
+\]
+Only first-coordinate zero contributes positively in the original product. In the mixture each linear factor has denominator two. The signed derivative $w$ is nonzero in any nonzero direction, as seen from its tail.
+
+With $d=1$, $A$ is affine between successive breakpoints $b=x/(x-k)$, $k\ge0$ integral and $k\ne x$. $B$ is convex. A lower comparison $A\ge cB$ passes from endpoints to each interval. The only finite accumulation is zero. At $b=0$ or $d=0$, only one source changes and $\lab\le D$ by subadditivity and its mean count one. On unbounded intervals the recession direction also satisfies the comparison, so subadditivity of $B$ suffices. By homogeneity we need only
+\[
+ h=\operatorname{sign}(x-k),\qquad d=|x-k|,\qquad b=h x .
+\]
+With $Y\sim\Poi(x)$, $A=\E[h(Y-k)]_+$. Conditioning on the four label words gives
+\[
+ B\le B_{\rm lab}=\tfrac12(d+A+x\,\Pr(\Poi(2x)=\lfloor2x\rfloor)).
+\]
+Indeed the repeated positive-rate score has absolute first moment twice the mean times its modal probability, by telescoping. The repeated zero-rate distance derivative is $2d$.
+
+\newpage
+\subsection{Excluding the unbounded parameter ranges}
+Set $c=.907678205$ and $\eta=c/(2-c)<.831$. It suffices for the labelled bound to have $A\ge\eta(d+x p_{\lfloor2x\rfloor}(2x))$. The last term inside the parentheses after $d$ is at most $\sqrt{x/2}$ by the preceding absolute moment identity and Cauchy--Schwarz. Hence $d\ge4\sqrt x$ suffices since $A\ge d$. For $k=0$, $0<x\le1/8$, divide the direction by $x$ so $d=b=1$. Then $A=1$ and $w=(\delta_0-\delta_1)*(\delta_0-p)$ gives $B\le\|w\|_1/2\le2x$.
+
+\paragraph{A normal comparison with an explicit error.}
+For $x\ge1600$ and $t=d/\sqrt x$, write $\varphi,\Phi$ for the standard normal density and distribution function. We have
+\[
+ A/\sqrt x\ge \varphi(t)+t\Phi(t)-1/(2\sqrt x).
+\]
+Here is a self-contained verification. Let $U=h(Y-x)/\sqrt x$, $Z$ standard normal, and $g(u)=(u-a)_+$ with $a=-t$. The bounded solution of $f'-uf=g-\E g(Z)$ is
+\[
+ f(u)=\begin{cases}
+ -\E(Z-a)_+\,\Phi(u)/\varphi(u),&u\le a,\\
+ -1+\E(a-Z)_+\,(1-\Phi(u))/\varphi(u),&u>a .
+ \end{cases}
+\]
+Direct substitution shows $f,f'$ agree at $a$. The first ratio is $\int_0^\infty e^{uv-v^2/2}\,dv$, the other its reflection. Thus $f''$ is negative on the left and positive on the right, with largest absolute values at the respective one-sided limits. Their jump is one by the equation. Hence $f'$ is 1-Lipschitz. The Poisson shift identity gives $\E Uf(U)=h\sqrt x\,\E[f(U+h/\sqrt x)-f(U)]$. Taylor's inequality proves the estimate.
+
+By Stirling's lower bound and maximizing the mass at fixed integer $m=\lfloor2x\rfloor$ over the mean,
+\[
+ \sqrt x\,p_m(2x)\le\sqrt{x/(2\pi m)}<.283 .
+\]
+The tangent to $\varphi(t)+t\Phi(t)$ at $.96$ has intercept $\varphi(.96)>.251$ and slope $\Phi(.96)>.831$. These inequalities follow by integrating the alternating exponential series through the term of degree seven in $u^2/2$, using $\pi<22/7$. Since $.251-.0125>.831\cdot .283$, this proves the required comparison.
+
+\paragraph{Remaining range.}
+It suffices to take $0<x\le1600$ and $0\le k\le1760$. The program starts with half-unit intervals $[j/2,(j+1)/2]$. A cell is discarded if its squared minimum distance to $k$ exceeds sixteen times its right endpoint. All remaining cells for $k\le6$ have $x\le32$. For $k\ge7$ they have $x\ge1$. Each retained interval uses a constant sign and a fixed mode for $2x$, with either mode valid at a tie.
+\newpage
+\subsection{Finite verification and uniqueness}
+On each cell $A''=p_{k-1}$, including zero for $k=0$, by differentiating the positive part or using $A=xp_k+(x-k)\Pr(Y>k)$ for $h=1$ and subtracting $x-k$ for $h=-1$. For $k\ge7$ the code uses $A-cB_{\rm lab}$. The second derivative of $xp_j(2x)$ is
+\[
+ p_j(2x)\{(j+1-2x)^2-(j+1)\}/x .
+\]
+Thus $4$ bounds the absolute second derivative of the tested difference. For $k\le6$ it uses $A-cB$. In the $\ell^1$ norm $\|p^{(r)}\|\le 2^r$ by the difference formula. Since $w=d(\delta_0-\delta_1)+hx p'$, the norms of $w,w',w''$ are at most $128,132,264$ respectively. Those of $v,v',v''$ are at most $2,2,4$. Therefore the second derivative of the tensor inside the norm defining $B$, including its factor $1/8$, has norm below $400$. Linear interpolation of the tensor followed by convexity of the norm gives an upper bound even at sign changes. The program subtracts $2000\Delta^2/8$ from the smaller endpoint difference on a cell of width $\Delta$ ($4$ in place of $2000$ for the labelled test). It bisects until successful or fails at the depth cap. The only exemption is $k=5$ strictly inside $I=[7.7128,7.7136]$.
+
+\paragraph{Arithmetic budget for \texttt{poisson.cpp}.}
+Use nearest rounding with an extended significand of at least 64 bits and the specified exponent range, without contraction. All endpoints are dyadic. The seed for $e^{-y}$ uses the Taylor polynomial through degree 24 at $-y/N$ with $N=128$ or $8192$. For the latter, $y/N\le3200/8192<.391$; the former has $y/N\le1/4$. The omitted tail is below $.391^{25}/25!<5\cdot10^{-36}$. In Horner evaluation intermediate values are in $[.60,1.01]$ and prior errors contract by at least a factor of two. With unit roundoff $u\le2^{-64}$ the seed before squaring has relative error below $20u$. Squaring and the probability recurrences give relative error below $(22N+2m+10)u$ through index $m\le3200$, by multiplying the error factors. The positive entries used stay in the normal range (even $e^{-3200}$ is above $10^{-1400}$; the smallest positive small-cell input is $1/8$). Zeros are exact.
+
+For the labelled test the resulting mass and cumulative errors are below $2\cdot10^{-14}$ including summation. Multiplication by $x$ or $d$ and the remaining additions cost less than $10^{-9}$ in absolute error, within $10^{-7}$. For the small cells the mass errors sum to below $3\cdot10^{-16}$. Weighted by $|i-x|\le128$ they cost below $4\cdot10^{-14}$. The sum of absolute tensor contributions after division by eight is at most 64. Fewer than 8500 additions contribute below $4\cdot10^{-14}$ more. Even allowing $10^{-11}$ for all arithmetic leaves slack in the $10^{-10}$ guard. The tail from index 128 costs below $10^{-32}$ by the ratio $32/129$ and $p_{128}(32)<2\cdot10^{-37}$, also with the linear weights.
+\newpage
+\subsection{The surviving interval}
+The finite run visited 18,894 small and 690,532 labelled cells including internal nodes. Here is the remaining argument on $I$. Write $T_j=\Pr(Y\ge j)$ and take $k=5$, $h=1$. The sign of a tensor entry is the sign of $w_i/v_i+w_j/v_j$. For indices at least two the score is $i-x$. The positive entries are
+\begin{itemize}
+\item $(0,0)$, and $(0,j)$ for $j\ge6$ with their transposes,
+\item $(1,j)$ for $j\ge802$ with their transposes,
+\item $i,j\ge2$ with $i+j\ge16$.
+\end{itemize}
+The rational check in \texttt{local.py} verifies the signs at both sides of the two cutoffs, the three low entries, and the curvature calculation below. Summing the positive entries gives
+\begin{align*}
+ 2B={}&w_0v_0+w_0T_6+v_0 x p_5+w_1T_{802}+v_1x p_{801}\\
+ &+xp_1 T_2-\sum_{i=2}^{13}w_i\sum_{j=2}^{15-i}p_j,\qquad
+ A=x-5+\sum_{i=0}^4(5-i)p_i .
+\end{align*}
+Indeed the full quadrant $i,j\ge2$ contributes $xp_1T_2$ before deleting the lower triangle. The two terms involving the cutoff 802 together with their first two derivatives have magnitude below $10^{-100}$ by $p_{799}\le(8e/799)^{799}$, the successive mass ratio and the Poisson difference formula. Keep them in the defining formula and omit them only in interval estimates.
+
+The check splits $I$ into eight equal subintervals. It encloses $e^{-x}$ by the degree 79 and 80 alternating Taylor sums at the appropriate endpoints, multiplies by interval powers, and differentiates with $T_j'=p_{j-1}$. It gives $(2B)''<-.1+10^{-100}$, while $A''=p_4>0$. Hence $A'B-AB'$ is strictly increasing. At $x_0=7.71316429921742$ the exact rational tests with the tiny terms omitted give, for the two stated bounds $c_-,c_+$,
+\[
+ A-c_-B>2\cdot10^{-16},\qquad A-c_+B<-2\cdot10^{-16},
+ \qquad |A'-c_-B'|<10^{-14}.
+\]
+Adding back the tails changes each estimate by less than $10^{-100}$. Convexity of $A-c_-B$ and its tangent give positivity throughout $I$. The upper witness and the strict exclusion at both endpoints force an interior minimum. The derivative numerator gives uniqueness. The limiting direction can also be approached with positive rates by replacing the base zero by $s^2$ in both lists, at TV cost $O(s^2)$.
+
+\paragraph{What is missing.}
+A proof for the full Poisson family must control the possible gain away from the boundary. Integrating local estimates on a rate path would bound the length of the image path. The original TV is an endpoint distance and can be smaller than the length, so this step would require a further argument.
+\newpage
+\end{document}

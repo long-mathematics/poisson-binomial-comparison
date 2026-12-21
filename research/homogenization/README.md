@@ -20,6 +20,8 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | Gaussian homogenization with many sources | Research note, computer-assisted | [PDF](gaussian/many/gaussian-many.pdf) · [TeX](gaussian/many/gaussian-many.tex) · [Certificates](gaussian/many/) |
 | Homogenizing three arbitrary Gaussian sources | Research note, computer-assisted | [PDF](gaussian/three/gaussian-three.pdf) · [TeX](gaussian/three/gaussian-three.tex) · [Certificates](gaussian/three/) |
 | The sharp Gaussian homogenization constant | [Hexagon 2612.05537](https://hexagonmath.org/2612.05537) | [PDF](gaussian/hexagon/gaussian.pdf) · [TeX](gaussian/hexagon/gaussian.tex) · [Certificate review](gaussian/audit/) |
+| The two-source Poisson homogenization constant | Revised research note | [PDF](poisson/two/poisson-two-revised.pdf) · [Checks](poisson/two/) |
+| Poisson homogenization with one unrestricted source | Research note, computer-assisted | [PDF](poisson/one-exception/poisson-one-exception.pdf) · [Checks](poisson/one-exception/) |
 
 ## Results and open questions
 
@@ -34,6 +36,10 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | Gaussian vectors, arbitrary means and covariances | At least five | $c_n\ge 5000/5389$ |
 | Univariate Gaussian, diffuse attenuation | Any satisfying the condition below | $H\le 1.076D$ |
 | Exponential, arbitrary rates | Two | $c_2=2e^2/(e^2+8)$ |
+| Poisson | Two | $c_2=0.907678204167848\ldots$ |
+| Poisson | At least three, under [either sufficient condition](poisson/) | $D>0.908H_{\rm lab}$ for $D>0$ |
+
+Whether the two-source Poisson constant holds for all source counts is open. The [Poisson notes](poisson/) give the rate conditions, the argument with one unrestricted source and instructions for replaying both sets of checks.
 
 The two-source Gaussian draft proves the matching lower bound for the example in Section 6 of the general draft. Its key comparison bounds the distance between two copies of one experiment by $\pi/e$ times the distance with one copy reversed. Opposite small changes in scale at widely separated means approach equality in the homogenization bound.
 

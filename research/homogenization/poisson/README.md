@@ -1,0 +1,27 @@
+# Poisson homogenization
+
+Let $D$ denote total variation between the original products of Poisson laws with rates $\lambda_i$ and $\mu_i$. Let $H$ denote total variation between the corresponding powers of the uniform mixtures. Revealing the sampled indices gives $H_{\rm lab}\ge H$.
+
+## Two sources
+
+The [revised proof](two/poisson-two-revised.pdf) gives the sharp two-source constant $c_2=0.907678204167848\ldots$. Section 5 contains the corrected interpolation allowance. Section 8 checks the exact value and transcendence argument. The [supporting calculations](two/) include the boundary analysis and [reproduction instructions](two/README.md).
+
+**Open question.** Does $D\ge c_2 H$ hold for every finite list of Poisson pairs?
+
+## Three or more sources
+
+[Poisson homogenization with one unrestricted source](one-exception/poisson-one-exception.pdf) proves $D>0.908H_{\rm lab}$ for $D>0$ under either of two sufficient conditions. Choose any one source to exempt and index it first. Ignore unchanged pairs in both tests.
+
+1. **Log gaps.** Put $s^2=\sum_{i=2}^n(\sqrt{\lambda_i}-\sqrt{\mu_i})^2$. Each remaining pair has positive endpoints and its absolute log ratio is at most $s/30$. The test is vacuous if no changing pair remains.
+2. **Lower bounds on rates.** Both endpoints of every remaining changing pair meet the threshold in the table. This test can succeed even when the log-gap test fails.
+
+| Changing pairs after exemption | Three sources | Four or more sources |
+| --- | ---: | ---: |
+| Any number | 1,681 | 1,369 |
+| Exactly one | 1,225 | 961 |
+
+In particular, a counterexample must have at least two changing pairs with an endpoint below the first-row threshold. The proof conditions on total Gaussian signal before deleting observations, then bounds the error of replacing Poisson factors by Gaussian shifts.
+
+## Verification
+
+The [source and instructions](one-exception/) cover the interval certificate and rational Fourier estimates. The two interval runs used the same implementation with different compilation settings. The second run enabled undefined-behavior checks and reproduced the first log byte for byte. These are computer-assisted research notes. The Lean formalization elsewhere in this repository concerns a different comparison theorem.
