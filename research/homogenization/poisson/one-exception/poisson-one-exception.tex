@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,lmodern,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{174865}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}TOTAL VARIATION \quad / \quad RESEARCH NOTES}\rhead{\small 21 December 2026}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\E}{\mathbb E}\newcommand{\TV}{\operatorname{TV}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\lab}{H_{\rm lab}}\newtheorem{thm}{Theorem}
+\begin{document}
+{\color{ink}\LARGE\bfseries Poisson homogenization with one unrestricted source\par}
+\medskip
+{\large A deletion argument for Gaussian shifts and a Fourier comparison\par}
+\bigskip
+
+Consider $n\ge3$ independent experiments. Under the two hypotheses the laws of experiment $i$ are $P_i,Q_i$. Use total variation $\TV=\tfrac12\|\cdot\|_1$. Let $D$ be the distance of the original products. Let $H_{\rm lab}$ be the distance when one instead draws $n$ indices independently and uniformly with replacement, observing the indices and a fresh independent observation at each. It is the average of the product distances conditional on the index word. Any rule for hiding labels gives a distance at most $\lab$ by projection.
+
+\begin{thm}[Poisson comparison]
+Leave experiment 1 arbitrary. In slots $2,\ldots,n$ take Poisson pairs of means $\lambda_i,\mu_i$. In the following statistics omit unchanged slots and take an empty maximum as zero.
+\[
+ s^2=\sum_{i=2}^n(\sqrt{\lambda_i}-\sqrt{\mu_i})^2,\qquad
+ \rho=\max_{i\ge2:\lambda_i\ne\mu_i}|\log(\lambda_i/\mu_i)|.
+\]
+A changing pair with a zero mean contributes infinity to the maximum. If $D>0$, then
+\[
+ \boxed{\rho\le s/30\quad\Longrightarrow\quad D>.908\lab.}
+\]
+A separate sufficient condition is that all changing Poisson means outside slot 1 are at least $1681$ (Theorem 5).
+\end{thm}
+
+There is no separation condition on the exceptional pair. If it too is Poisson, the conclusion includes both the distance $H$ of the two powers of the averaged laws and $H_+$, which reveals labels only at positive counts.
+\begin{thm}[Gaussian comparison]
+Leave experiment 1 arbitrary. Let the other pairs be unit-variance normals of means $\pm a_i$ with $s^2=\sum_{i=2}^n a_i^2$. Then $\lab\le1.101D$, and for $0<s\le7/4$,
+\[
+ \lab\le1.101D-.0054s .
+\]
+\end{thm}
+The proof combines deletion as in [2] with a Gaussian comparison inspired by [3]. It uses integer interval calculations. The result extends the three-slot comparison of [1, Part II] to every $n\ge3$ and increases the allowable Poisson log gap tenfold. The unrestricted sharp Poisson constant remains open.
+\newpage
+\section{A Gaussian response as a function of signal}
+Write $M_0=(P_1+Q_1)/2$. For $s>0$, write the two densities relative to $M_0$ as $1+sX,1-sX$. Then $\E X=0$ and $|sX|\le1$. Let $W$ be an independent copy. Gaussian products reduce by orthogonal projection to a single pair of means $\pm s\sqrt y$, where $y$ is the sum of the squared shifts divided by $s^2$. For the standard normal density $\phi$ and distribution function $\Phi$, define
+\[
+ F(y;x,w)=\frac1{2s}\int_{\mathbb R}
+ |(1+sx)(1+sw)\phi(t-s\sqrt y)-(1-sx)(1-sw)\phi(t+s\sqrt y)|\,dt .
+\]
+Use $F(y;x)=F(y;x,0)$ and $G(y)=F(y;0,0)$. Thus $D/s=\E F(1;X)$. Dependence on $s$ is normally suppressed. For fixed $y$ the response is separately convex and 1-Lipschitz in the two scores on the permitted square. These properties follow by integrating the absolute affine functions. Extend it by $|x+w|$ outside the square. The extension agrees at the boundary and is separately convex and 1-Lipschitz, since the exterior slopes are extremal when the other score is inside the square.
+
+For $y>0$ and interior scores set
+\[
+ k=\sqrt y,\quad A=sk,\quad z=|x+w|,\quad d=b/k,
+\]
+\[
+ b=|\operatorname{arctanh}(sx)+\operatorname{arctanh}(sw)|/s,\quad
+ R=\sqrt{(1-s^2x^2)(1-s^2w^2)}.
+\]
+Splitting the integral at the crossing of the weighted densities gives
+\begin{align*}
+ F(y;x,w)&=(1+s^2xw)\frac{\Phi(d+A)-\Phi(d-A)}s
+     +z\big(\Phi(d+A)+\Phi(d-A)-1\big),\\
+ F'(y;x,w)&=\frac{\phi(A)}{k}R e^{-d^2/2},
+ \qquad F(0;x,w)=z.
+\end{align*}
+Here and below a prime on the response differentiates the signal $y$. At $s=0$ use the limit $z(2\Phi(z/k)-1)+2k\phi(z/k)$. The derivative formula shows that $F$ is increasing in $y$ and decreasing in $s$ in the weak sense. In fact $b$ is nondecreasing in $s$ by the power series, since $x^{2j+1}+w^{2j+1}$ always has the weak sign of $x+w$. The extension preserves this monotonicity. In particular $F\le z+.8\sqrt y$.
+\newpage
+\section{Condition on the total before deleting}
+For a fixed score pair, write $f(y)=F(y;x,w)$. For $0\le c\le1$ let
+\[
+ E_c f(Y)=\sup\{\E f(V):0\le V\le Y,\ \E V=cY\}.
+\]
+The upper endpoint $Y$ is essential here. We shall only need $0<c<1$ and $Y>0$. This function is increasing in $c$ by moving mass towards $Y$, and increasing in $Y$ by scaling. It inherits separate convexity and the Lipschitz bounds in $x,w$ since the permitted distributions are independent of the scores.
+
+\begin{thm}[Curvature after deletion]
+For every $f$ above, the function
+\[
+ E_c f(Y)+.45cG(Y)
+\]
+is concave in $Y$. Also
+\[
+ E_cf(Y)\le f(Y)-(1-c)\min\{f(Y)-f(0),Y f'(Y)\}.\tag{1}
+\]
+\end{thm}
+\begin{proof}
+The constant and concave cases follow from Jensen and the supporting tangent. In the other cases $R>0$, $b>0$. Differentiation gives
+\[
+ f''(Y)=\frac{f'(Y)}{2Y}(b^2/Y-1-s^2Y),\qquad
+ G''(Y)=-\frac{G'(Y)}{2Y}(1+s^2Y).
+\]
+Hence $f$ is first convex and then concave, and
+\[
+ f''(Y)\le(-G''(Y))\max_{v\ge0} e^{-v/2}(v-1)
+   =2e^{-3/2}(-G''(Y))<.45(-G''(Y)).
+\]
+The ratio $(f(Y)-f(0))/Y$ increases to a unique maximum at $T$ and then decreases. Indeed the numerator of its derivative after clearing $Y^2$ is $Yf'(Y)-f(Y)+f(0)$ with derivative $Yf''(Y)$. It starts at zero, increases and then decreases to a negative value (or minus infinity for $s=0$, by the displayed limiting formula).
+\newpage
+The least concave majorant of $f$ on $[0,Y]$ follows the chord from zero to $\min(Y,T)$ and then follows $f$. Evaluating it at $cY$ gives exactly
+\[
+ E_cf(Y)=
+ \begin{cases}
+ f(0)+c(f(Y)-f(0)),&Y\le T,\\
+ f(0)+cYf'(T),&T\le Y\le T/c,\\
+ f(cY),&Y\ge T/c .
+ \end{cases}
+\]
+The extremizing laws use the two chord endpoints or the single point $cY$. The slopes match at both joins. On the first part the positive curvature is bounded by $.45c(-G'')$, and on the other two parts the curvature is nonpositive. This proves concavity including the joins. For (1), a line through $(Y,f(Y))$ of slope $\min\{(f(Y)-f(0))/Y,f'(Y)\}$ majorizes $f$ to its left. This follows from the terminal slope of the same concave majorant.
+\end{proof}
+
+\paragraph{Application to words.}
+Let $J$ count occurrences of experiment 1 and set
+\[
+ p=\Pr(J=0)=(1-1/n)^n,\quad a=\Pr(J=1)=\frac{n}{n-1}p,\quad
+ b_2=\Pr(J\ge2)=1-p-a,\quad M=\frac n{n-1}.
+\]
+Independently sample $n$ ordinary labels uniformly from $2,\ldots,n$, with normalized signal sum $Y=\sum_{j=1}^n a_{I_j}^2/s^2$ of expectation $M$. Delete $J$ of these uniformly, replacing them by experiment 1. This gives the right word distribution. The remaining normalized signal for $J=j$ belongs to $[0,Y]$ and has conditional expectation $(1-j/n)Y$.
+
+If $j\ge2$, keep two copies of experiment 1 and charge the other $j-2$ copies their individual TV distances by the product triangle inequality. Their expected multiplicity after averaging is $1-a-2b_2$. For the kept pair use $E_{1-2/n}$ by monotonicity in $c$. For one copy use $E_{1-1/n}$. Thus, writing $c_i=1-i/n$ and $f_{xw}=F(\cdot;x,w)$,
+\begin{align*}
+ \lab/s&\le \E B(Y;X,W),\\
+ B(Y;x,w)&=pG(Y)+\tfrac a2\big(E_{c_1}f_{x0}(Y)+E_{c_1}f_{w0}(Y)\big)\\
+ &\quad+b_2 E_{c_2}f_{xw}(Y)+(1-a-2b_2)(|x|+|w|)/2.
+\end{align*}
+\newpage
+\paragraph{The reduction to two scores.}
+The entire expression $B$ is concave in $Y$, since
+\[
+ .45(ac_1+b_2c_2)\le .45(p+b_2)\le .90p<p .
+\]
+Here $p\ge8/27$ and $b_2\le1-2/e<8/27$, as checked below. By Jensen, $\lab/s\le\E B(M;X,W)$. In particular, arbitrary heterogeneity of the ordinary shifts has disappeared from the bound. Applying Jensen separately to the repeated-source terms before conditioning would not be valid for $f$ on its convex portion.
+
+Put $C=1.101$ and $L(x)=\max(-1,\min(1,x/.75))$. The certificate in Section 4 proves, for $0<s\le7/4$ and $|sx|,|sw|\le1$,
+\begin{align*}
+ \frac C2\big[F(1;x)+F(1;w)\big]-B(M;x,w)
+ +u\big[xL(w)+wL(x)\big]+2vsxw\ge .0054,\tag{2}
+\end{align*}
+where $(u,v)=(.05025,.09)$ for $s<1.55$ and $(0,.133)$ thereafter. The two added terms have expectation zero by centering and independence. This proves Theorem 2 up to the stated computation. For $s\ge7/4$ use $D\ge2\Phi(7/4)-1>.9198$ and $\lab\le1$. For $s=0$ the exceptional experiment is the only possible contributor and has expected multiplicity one.
+
+\section{A Fourier estimate with an arbitrary auxiliary experiment}
+The following quantitative replacement will be applied both to the original product and to individual resampling words. Let $l^2$ be the sum of squared differences of square roots for the Poisson factors being replaced. Let $h$ be any upper bound on the absolute half log ratios of their means, with $0<h\le.10$. Compare these factors to Gaussian shifts with shifts $\pm(\sqrt{\lambda_i}-\sqrt{\mu_i})$. An arbitrary independent auxiliary pair may be adjoined unchanged to both products.
+\begin{thm}
+The resulting change in the total variation distance is at most
+\[
+ .30h\quad\text{always},\qquad .13h\quad(l\ge6h),\qquad .1091h\quad(l\ge30h).
+\]
+\end{thm}
+\newpage
+\begin{proof}
+Discard identical pairs. Write $h_i=\tfrac12\log(\lambda_i/\mu_i)$, $m_i=\sqrt{\lambda_i\mu_i}$ and
+\[
+ l^2=2\sum_i m_i(\cosh h_i-1),\qquad
+ v^2=\sum_i m_i h_i^2,\qquad r=l/h .
+\]
+Both products being compared, before adjoining the auxiliary, have affinity $e^{-l^2/2}$. Their distances are at most $\sqrt{1-e^{-l^2}}\le l$ by Cauchy--Schwarz applied to the difference of the square roots times their sum. After adjoining the auxiliary, both distances are between its distance and that distance plus $l$, by projection and the product triangle inequality. This proves the first bound for $r<.29$.
+
+For densities $p,q$, the overlap is the integral of $\sqrt{pq}\,e^{-|(\log p-\log q)/2|}$ over their common support. Divide the geometric mean of the Poisson product densities by the affinity. The counts are then independent with means $m_i$ and the half log likelihood ratio equals $\sum_i(h_i N_i-m_i\sinh h_i)$. For the normals the corresponding ratio has law $N(0,l^2)$. Use
+\[
+ e^{-|z|}=\frac1\pi\int_{\mathbb R}\frac{e^{itz}}{1+t^2}\,dt.
+\]
+The auxiliary contributes a common factor of modulus at most its affinity, hence at most one, even with singular parts. By absolute integrability and symmetry the change in TV is at most
+\[
+ \frac{2e^{-l^2/2}}\pi\int_0^\infty
+ \frac{|e^{-U+iV}-e^{-l^2t^2/2}|}{1+t^2}\,dt,\qquad
+ \begin{aligned}
+ U&=\sum_i m_i(1-\cos(th_i)),\\
+ V&=\sum_i m_i(\sin(th_i)-t\sinh h_i).
+ \end{aligned}
+\]
+
+\paragraph{Central interval.}
+The power series give $0\le l^2-v^2\le h^2l^2/12$ and $|\sinh z-z|\le |z|(\cosh z-1)/3$. Thus $v^2\ge .999l^2$. For $x=ht\in[0,\pi]$, monotonicity of $\sin u/u$ on $[0,\pi/2]$ gives $U\ge .999r^2(1-\cos x)$. Also
+\[
+ 0\le l^2t^2/2-U\le h^2l^2t^2(1+t^2)/24,\qquad
+ |V|\le hl^2t(1+t^2)/6
+\]
+by the quartic lower bound for $1-\cos z$ and $|z-\sin z|\le |z|^3/6$. Integrate the derivative of the exponential along the segment between the two exponents. The modulus of their exponential difference is at most $e^{-U}$ times their Euclidean distance. After division by $1+t^2$ this gives at most $e^{-U}hl^2t(1+x^2/32)/6$ by $\sqrt{1+x^2/16}\le1+x^2/32$.
+\newpage
+\paragraph{Outside the central interval.}
+Use the triangle inequality and replace the denominator by $t^2$. Convexity of the exponential gives
+\[
+ e^{-U}\le\sum_i\frac{m_i h_i^2}{v^2}
+ \exp\left[-\frac{v^2}{h_i^2}(1-\cos(th_i))\right].
+\]
+Put $H_i=|h_i|$. From $\pi/h$ to $\pi/H_i$ the integral for summand $i$ without its weight is at most $(h-H_i)e^{-2\cdot.999r^2}/\pi$, by $1-\cos y\ge 2y^2/\pi^2$ on $[0,\pi]$. In the rest put $y=tH_i$ and fold the successive half-periods onto $[0,\pi]$. The integral there equals
+\[
+ H_i\int_0^\pi e^{-(v^2/H_i^2)(1-\cos y)}K(y)\,dy,\qquad
+ K(y)=\sum_{j\ne0}\frac1{(2\pi j+y)^2}
+     =\frac1{4\sin^2(y/2)}-\frac1{y^2}.
+\]
+For the last identity add the $j=0$ term and subtract the squared cosecant expression. This gives an entire periodic function tending to zero at both imaginary ends of a period strip, by bounding the sum of moduli by $O(1/|\Im y|)$ there. Liouville's theorem applies. Integration gives $\int_0^\pi K=1/\pi$. Pairing opposite indices gives a power series with nonnegative coefficients in $y^2$, so the chord between $K(0)=1/12$ and $K(\pi)=1/4-1/\pi^2$ gives $K(y)\le1/12+.0067y^2$.
+
+Replacing $v^2/H_i^2$ by $.999r^2$ and $H_i$ by $h$ in the folded expression absorbs the initial piece, since the new integrand before multiplication by $K$ is at least $e^{-2\cdot.999r^2}$. Combining the estimates and dropping the affinity, the change divided by $h$ is at most
+\begin{align*}
+ \frac2\pi\bigg[&
+ \int_0^\pi e^{-.999r^2(1-\cos x)}
+ \left(\frac{r^2x(1+x^2/32)}6+\frac1{12}+.0067x^2\right)dx\\
+ &+\int_\pi^\infty e^{-r^2x^2/2}\frac{dx}{x^2}\bigg].\tag{3}
+\end{align*}
+
+For $.29\le r\le6$ the rational calculation in \texttt{fourier.py} bounds (3) by $.28858$. It uses intervals of width $1/500$ in $r$ and $1/512$ in $x$ for the first integral. Use left endpoints in the attenuation, bounding cosine above by its degree-20 Taylor polynomial, and right endpoints in the positive polynomial. Extend the last rectangle to its full width.
+\newpage
+For the last integral start at $3.14$ and take 400 steps of width $1/16$ followed by the infinite interval. Bound the exponential at the left and integrate $x^{-2}$ exactly. The fixed scale is $10^{12}$ with directed rounding. For a lower bound $z\ge0$ on a decay exponent use
+\[
+ e^{-z}\le (1+1/5000)^{-\min(\lfloor 5000z\rfloor,100000)}
+\]
+with each step rounded up.
+
+For $r\ge R$ with $R=6$ or $30$, let $c=.999(1-3/R^2)$. On $[0,6/r]$ use $.999(1-\cos x)\ge cx^2/2$ and extend the Gaussian integral of the polynomial to infinity. This gives
+\[
+ \frac1{6c}+\frac1{96c^2R^2}
+ +\frac{\sqrt{\pi/2}}{R\sqrt c}\left(\frac1{12}+\frac{.0067}{cR^2}\right).
+\]
+On $[6/r,\pi]$ use $.999(1-\cos x)\ge .2x^2$ and bound the polynomial by $(.22+.16/(6R))r^2x$. Add $(.22+.16/(6R))\,2.5e^{-7.2}$ for this piece and $e^{-30}/\pi$ for the final tail. Multiplication by $2/\pi$ gives bounds $.12798$ and $.10906$, respectively, rounded up.
+\end{proof}
+
+\paragraph{Proof of Theorem 1.}
+For $s=0$ the product triangle inequality gives $\lab\le D$. For $s>2.2$, $D\ge1-e^{-s^2/2}>.908$ by affinity. Otherwise take $h=s/60\le.04$. Use subscript $G$ for the products after Gaussian replacement. By Theorem 4, $D\ge D_G-.11h$. For $s\ge7/4$ this exceeds $.9198-.11(2.2)/60>.908$.
+
+For $0<s<7/4$ let $l_W^2$ be the squared signal in a random word, assigning signal zero to experiment 1. The normalized squared signals of the labels sum to one. Bounding $e^{-5x}$ by its chord on $[0,1]$ gives
+\[
+ \E e^{-5l_W^2/s^2}\le (1-(1-e^{-5})/n)^n\le e^{-1+e^{-5}}.
+\]
+Hence $\Pr(l_W<6h)\le e^{.05-1+e^{-5}}<.40$. Theorem 4 applies with all copies of experiment 1 as auxiliary. The mean error is at most $(.40\cdot.30+.60\cdot.13)h=.198h$. Since $D_G\ge2\Phi(s)-1\ge .52s$ by concavity, Theorem 2 gives
+\[
+ D-.908\lab\ge
+ \left(.000292\cdot.52+.908\cdot.0054-\frac{.11+.908\cdot.198}{60}\right)s>0 .
+ \qed
+\]
+\newpage
+\section{Certificate for the two-score inequality}
+\paragraph{Length ranges.}
+The probability $p$ increases and $a$ decreases with $n$, both to $1/e$, by differentiation of their logarithms. Also $b_2$ increases to $1-2/e$. Indeed, with $t=1/(n-1)$, $p+a=(2+t)(1+t)^{-1-1/t}$ has logarithmic derivative in $t$
+\[
+ \frac1{2+t}+\frac{\log(1+t)-t}{t^2}\ge0
+\]
+by $\log(1+t)\ge2t/(2+t)$. We use single lengths $3$ to $23$ and consecutive ranges starting at
+\[
+ 24,26,28,30,33,36,40,45,51,58,68,82,101,135,201,401.
+\]
+The last range is unbounded. To see the directions of rounding, let $d_0=(|x|+|w|)/2$ and write
+\begin{align*}
+ B(M;x,w)&=d_0+pG(M)+b_2\big(E_{c_2} f_{xw}(M)-2d_0\big)\\
+ &\quad+\tfrac a2\sum_{z\in(x,w)}\big(E_{c_1}f_{z0}(M)-|z|\big).
+\end{align*}
+The sum counts both entries even when equal. In a length range $[L,R]$ take $p$ at $R$, $a$ at $L$, $M$ at $L$ and $c_i$ at $R$, using limits at infinity. Use the whole interval for $b_2$ since its multiplier has either sign. The multipliers of $p,a$ are nonnegative. All replacements increase the bound by monotonicity of the exact functions. After rounding $M,c_i$ upwards, apply (1) at the resulting arguments.
+
+\paragraph{Grid.}
+For $s$ in each interval $[t,t+1]/80$, $0\le t<140$ integral, bound the positive responses in (2) below at the right endpoint, and $B$ above at the left endpoint. Use the left endpoint for the $2vsxw$ term if $xw\ge0$, the right otherwise. The coefficients $u,v$ change at grid index 124. By interchange and simultaneous sign reversal it suffices to test $0\le |w|\le x$. Up to $x=4$ use score mesh $1/N$ with
+\[
+ N=16\ (t<52),\qquad 128\ (52\le t<124),\qquad 256\ (124\le t).
+\]
+Stop at the first grid point reaching $\min(4,80/t)$, with $80/0=+\infty$. The extended response of Section 1 covers any vertices beyond the physical square.
+\newpage
+\paragraph{Between vertices.}
+Interpolate the exact left side of (2) at fixed $s,n$, before making the upper and lower replacements above. The term $-B$ is separately concave in the scores. The correction terms are affine in each variable on the cells, since $.75$ is a grid knot. Thus the only loss comes from interpolating the two positive single-score responses. The full grid follows from symmetry, including all corners of cells meeting the diagonal.
+
+For $s\le .65$, on the physical interior,
+\[
+ \partial_x^2 F(1;x)=
+ 2\phi(s)\frac{\exp[-\operatorname{arctanh}(sx)^2/(2s^2)]}{(1-s^2x^2)^{3/2}}\le 1.1 .
+\]
+Indeed write $z=|\operatorname{arctanh}(sx)|$. For $z\le1$ the exponent after extracting $2\phi(0)$ is at most $(3/2-1/(2s^2))z^2-s^2/2\le .317$ by $\log\cosh z\le z^2/2$. For $z\ge1$ use $\log\cosh z\le z-1/2$ and complete the square to bound it by $4s^2-3/2$. The bound follows from $.8e^{.317}<1.1$. The derivative joins continuously to the exterior slope, as seen from $\partial_x F(1;x)=\Phi(d+s)+\Phi(d-s)-1$ for $x>0$ inside. The total chord loss is therefore at most $1.1C/(8N^2)$. For larger $s$ the slope lies in $[0,1]$ or $[-1,0]$ on a cell by symmetry and convexity. A function whose slopes lie in an interval of length one differs from its chord by at most a quarter of the cell width, by comparing the two secant slopes through an interior point. The total loss is at most $C/(4N)$.
+
+\paragraph{Exterior.}
+For $x\ge4\ge |w|$ only $s\le1/4$ is possible. In (2) use $F(1;x)\ge x$ and $2vsxw\ge2v\min(w,0)$. The resulting expression increases with $x$ at rate at least $(C-1)/2-u=.00025$, since $B$ is $1/2$-Lipschitz in $x$ by its coefficients. Test $x=4$ with these replacements and the same interpolation allowance, through $t=20$.
+
+\newpage
+If $x\ge |w|\ge4$, Section 1 gives $B\le d_0+b_2(|x+w|-2d_0)+.8\sqrt M$. For opposite signs the left side of (2) is at least
+\[
+ .00025x+(.00025+2b_2-.18)|w|-.8\sqrt{1.5}>.04,
+\]
+since $b_2\ge7/27$. For equal signs use the sharper bound
+\[
+ B\le d_0+.8\sqrt M\left(p+(a+b_2)e^{-16/3}\right).
+\]
+Indeed for each response involving a score, $b\ge4$ and $y\le M\le1.5$, so its derivative is bounded by $e^{-16/3}G'(y)$. Integrate from zero and use the support restriction in the definition of $E_c$. The positive terms including the $u$ correction exceed $d_0$ by at least $(.0505+.05025)(x+|w|)$, more than sufficient since $p<.37$.
+
+\paragraph{Arithmetic.}
+The verifier stores intervals at scale $2^{44}$ with outward rounding and uses signed 128-bit intermediate products. Floating-point square roots only suggest endpoints, both checked by integer squaring. To evaluate $\operatorname{arctanh} z$ for $0\le z<1$, remove powers of two from $(1+z)/(1-z)$ until the ratio lies in $[1,2]$. Use the odd series through degree 35 at an argument at most $1/3$ with remainder below one unit, and a rational enclosure for $\log 2$ from the same series.
+
+The program \texttt{tables.py} encloses $\phi,\Phi$ at $i/4096$ from zero to eight. It verifies the density at zero by Machin's identity and alternating series. At internal scale $10^{50}$, the exponential series for $e^{-x^2/2}$ through index 160 has truncation error below $10^{-40}$. Each recurrence rounding error propagates by a sum bounded by $e^{32}$, since successive denominators dominate factorials. The guard of $10^{20}$ internal units exceeds the combined error. For the distribution function use outward Horner evaluation of
+\[
+ \Phi(x)=\tfrac12+x\phi(x)\sum_{j\ge0}\frac{x^{2j}}{(2j+1)!!}.
+\]
+This identity follows by differentiation. The series tail after index 160 is bounded by $2\cdot32^{161}/161!<10^{-40}$. Linear interpolation for either table costs at most $2^{-27}$ since both second derivatives have modulus at most one. Beyond eight, $\phi(8)<2^{-44}$ and $1-\Phi(8)\le\phi(8)/8$ suffice.
+\newpage
+\section{Using each word's own log gaps}
+The Fourier comparison is more effective when a small squared signal also forces small log gaps. A uniform condition on the means ensures this for every word, regardless of the number of repetitions.
+
+\begin{thm}[Endpoint thresholds]
+Leave one experiment unrestricted as in Theorem 1. Suppose $D>0$. Each entry below is a sufficient lower bound on both endpoints of every changing pair outside that experiment for $D>.908\lab$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Changing pairs outside the exemption & $n=3$ & $n\ge4$\\
+\midrule
+Any number & 1681 & 1369\\
+Only one & 1225 & 961\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+\begin{proof}
+By the certificate in Section 4, the coefficient $.0054$ in Theorem 2 may be replaced by $\delta=.00549$ at length three and $\delta=.0062$ at larger lengths. Write $K$ for the square root of the indicated entry, so $K\ge30$. Take $0<s\le2.2$ since the other cases were handled above. For each ordinary pair put $s_i=|\sqrt{\lambda_i}-\sqrt{\mu_i}|$, setting its half log gap to zero when unchanged. The mean value theorem gives $|h_i|\le s_i/K$. Consequently the maximum half log gap $h_W$ in the ordinary slots of a word satisfies
+\[
+ h_W\le \min(s,l_W)/K\le 2.2/30<.10 .
+\]
+Words with $h_W=0$ require no replacement. Otherwise $l_W/h_W\ge30$, so the word error is at most $.1091h_W$. For the original list it is at most $.1091s/K$. Hence $s\ge7/4$ gives $D>.9198-.1091(2.2)/30>.908$.
+
+For smaller $s$ use $\E h_W\le ws/K$ with $w=1$ in the first row. In the second row the single changing ordinary label must be drawn, so $w=1-(1-1/n)^n$ suffices. This is $19/27$ at three and at most $175/256$ from four onwards. As before,
+\[
+ \frac{D-.908\lab}{s}\ge .000292\cdot.52+.908\delta
+ -\frac{.1091(1+.908w)}K .
+\]
+In table order, reading across each row, the right side exceeds $.000059$, $.000155$, $.000027$ and $.000077$, respectively.
+\end{proof}
+\newpage
+\section{Verification record and scope}
+Run the following commands in the source folder, with Python assertions enabled and a C++17 compiler supporting signed 128-bit integers.
+\begin{verbatim}
+python3 run.py
+python3 fourier.py
+python3 audit.py
+\end{verbatim}
+The first command generates the tables and length ranges, then compiles and runs the interval checks. Each row of \texttt{cert.log} gives the length endpoints (zero denotes infinity on the right), two check counts and two lower bounds in units of $2^{-44}$. The last command rebuilds the verifier with undefined-behavior sanitization, repeats all length ranges and requires byte equality of the logs. Both runs produced the following bounds after subtracting interpolation costs.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Test & Vertices checked & Lower bound, rounded down\\
+\midrule
+Interior grid & 64,774,901 & .0054987889\\
+Exterior boundary & 100,233 & .0486893527\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Fourier calculation uses integer and rational arithmetic separately. Neither proof uses a numerical optimizer as a certificate. The replay tests implementation consistency and shares the source and tables with the first run. It is not an independent formal verification.
+
+\paragraph{What remains.}
+The two-source benchmark in [4] is $c_*=.907678204167848\ldots$. Any Poisson counterexample to $D\ge c_*H$ with $n\ge3$ must fail the hypothesis of Theorem 1 for every choice of the exempt index. By Theorem 5 at least two changing pairs must each have an endpoint below 1681 for a triple, or below 1369 for a longer list. That restriction alone does not imply failure of the comparison. The deletion bound resolves the dependence on $n$ for Gaussian shifts with a single arbitrary experiment. The error estimate for replacing several large jumps by Gaussian shifts can still exceed the available margin. A comparison that preserves two such jumps, or that exploits the loss of information at zero counts, would address this limitation.
+
+\paragraph{Related work.}
+[1] \emph{Poisson homogenization beyond two sources}, research notes, 21 December 2026, Parts II and IV--V.\par
+[2] C. D. Long, \emph{The sharp total variation bound for Bernoulli homogenization}, \href{https://hexagonmath.org/2612.02359v1}{Hexagon 2612.02359v1}, Sections 2--3.\par
+[3] C. D. Long, \emph{The sharp Gaussian homogenization constant}, 21 December 2026, Sections 2--5.\par
+[4] C. D. Long, \emph{The two-source Poisson homogenization constant}, research report, 21 December 2026.
+\end{document}

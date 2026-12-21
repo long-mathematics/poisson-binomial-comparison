@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,lmodern,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{174865}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}TOTAL VARIATION \quad / \quad RESEARCH NOTES}\rhead{\small 21 December 2026}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\E}{\mathbb E}\newcommand{\TV}{\operatorname{TV}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\lab}{H_{\rm lab}}\newtheorem{thm}{Theorem}
+\begin{document}
+{\color{ink}\LARGE\bfseries The two-source Poisson homogenization constant\par}
+\medskip
+{\large Corrected interpolation allowance and new certificate run\par}
+\bigskip
+
+Let $P_i,Q_i$ be Poisson laws of finite nonnegative means. Put
+\[
+ D=\TV(P_1\otimes P_2,Q_1\otimes Q_2),\qquad
+ H=\TV(((P_1+P_2)/2)^{\otimes2},((Q_1+Q_2)/2)^{\otimes2}).
+\]
+Here $\TV$ is half the $\ell^1$ distance. The averages are mixtures of laws.
+Let $c_*$ be the infimum of the limiting ratio for lists $(0,x)$ and $(sd,x-sb)$ as $s\downarrow0$, $x>0$, $d\ge0$, $(d,b)\ne(0,0)$. The boundary calculation in the companion report \emph{How much can pooling increase total variation?}, Appendix B, gives
+\[
+ .9076782041678483<c_*<.9076782041678485 .
+\]
+The companion note, \emph{The Poisson boundary constant is transcendental}, gives its exact formula. Both are included with the source.
+
+\begin{thm}
+For every two-source Poisson comparison with $D>0$ one has $D>c_*H$. The infimum of $D/H$ with $H>0$ is $c_*$, also if all means are required to be positive.
+\end{thm}
+The upper witnesses follow directly from the definition. Replacing the zero by a common shift $s^2$ in both first rates changes the distances by $O(s^2)$ by adding independent Poisson noise. The boundary derivative of $H$ at the optimum is positive.
+
+\paragraph{Scope.}
+Section~9 also treats any list length when all changing rates are at least 2500. The proof uses the precise weights of the four label words. A reduction of arbitrary lengths to two would require a further theorem. The underlying homogenization problem is due to \href{https://arxiv.org/abs/2604.03882}{A. Kontorovich}. The present manuscript is a research report. The finite certificates use the arithmetic assumptions in Section~7.
+
+\paragraph{Plan.}
+Write the two pairs of means as $u\pm a$ and $x\pm b$, with $0\le u\le x$, $0\le a\le u$, $0\le b\le x$, permitting either orientation. Unless specified otherwise we may assume $D<.8$. Indeed disclosing the source labels gives
+\[
+ H\le\lab=(2D+F_1+F_2)/4,\quad F_i=\TV(P_i^{\otimes2},Q_i^{\otimes2}).
+\]
+Squaring a common submeasure gives $F_i\le2D-D^2$. Thus $\lab/D\le1.1$ for $D\ge.8$. Throughout we use
+\[
+ c=.907678205>c_*,\qquad \eta=.831>c/(2-c).
+\]
+It suffices for a strict comparison to show $D\ge\eta(F_1+F_2)/2$.
+\newpage
+\section{A dichotomy for the smaller pair}
+Put $G_i=\TV(P_i\otimes Q_i,Q_i\otimes P_i)$. Then $G_1+G_2\le2D$. Indeed let $X_i=(P_i-Q_i)/(P_i+Q_i)$ under $(P_i+Q_i)/2$ with independent draws. We have $D=\E|X_1+X_2|$, $G_i=\E|X_i-X_i'|$, and the difference $2D-G_1-G_2$ is twice the integral of the squared difference of the distribution functions of $X_1,-X_2$, by threshold integration. Thus if both $F_i\le1.203G_i$, then $\lab\le1.1015D$.
+
+\begin{thm}
+For the pair of means $v\pm a$, $F\le1.203G$ if $v\ge.8$. For $0<v<.8$ the same conclusion holds whenever the optimal threshold for $F$ uses total count at least two.
+\end{thm}
+\begin{proof}
+For $0<a<v$ the threshold is total count $>j$ with $j=\lfloor2a/\operatorname{arctanh}(a/v)\rfloor$, allowing either tie choice. At $a=v$ take $j=0$. For $v<.8$ only $j=0,1$ occur and $j=1$ requires $v\ge.5$. For $G$ use the sign of the count difference. Write $p_z$ for the full Poisson vector of mean $z$.
+
+First take $v\ge12$, $m=\sqrt{v^2-a^2}$. If $v-m\ge1$, then $G\ge1-e^{-2(v-m)}$ by affinity, which suffices. Otherwise $m>11$. Off ties, differentiation in $a$ gives
+\begin{align*}
+ F'&=2[p_{2(v+a)}(j)+p_{2(v-a)}(j)],\\
+ G'&=2e^{-2v}\{I_0(2m)+(v/m)I_1(2m)\},
+\end{align*}
+with modified Bessel functions. Indeed the Poisson derivative is a forward shift minus the identity. For $G'$ this yields twice the tie probability plus the probabilities of differences $\pm1$, giving the displayed series. With $h=\operatorname{arctanh}(a/v)$,
+\[
+ F'\le4e^{-2(v-m)}p_{2m}(j)\cosh h
+\]
+since $0\le2a-jh\le h$. The mode estimate $p_{2m}(j)\le1/\sqrt{2\pi(2m-1)}$ follows by maximizing the modal mass over its mean and applying Stirling. Fourier expansion of $e^{2m\cos\theta}$ and $z=\sin(\theta/2)$ give
+\[
+ e^{-2m}(I_0+I_1)=\frac4\pi\int_0^1\sqrt{1-z^2}e^{-4mz^2}dz
+ \ge\frac{1-1/(8m)}{\sqrt{\pi m}},
+\]
+by using $1-z^2$ and extending to infinity. Consequently $F'/G'\le(v/m)\sqrt{2m/(2m-1)}/(1-1/(8m))<1.14$. Integrate from zero.
+\newpage
+For $.8\le v\le12$ put $r=a/v$. The rational test \texttt{ratio\_cert.py} checks $(1.203G-F)/(2a)$ with its continuous limit at zero. For $.5\le v\le.8$ the test \texttt{one.py} uses the fixed event of total count at least two throughout. At zero the divided values for $G$ and $F$ are respectively
+\[
+ \sum_i p_v(i)(p_v(i)+p_v(i-1)),\qquad 2p_{2v}(j),
+\]
+using a mode for $j$ in the first test. At positive $a$ sum the signed count comparison for $G$ and use the two total-count distributions for $F$.
+
+Here and below, interpolating a vector between endpoints on a segment of width $h$ costs at most $h^2/8$ times the supremum norm of its second derivative. Take norms after interpolation, using convexity. On rectangles add the errors one coordinate at a time. For this test write each divided difference as an average of derivatives at increments $zrv$, $-1\le z\le1$. For $G$ interpolate the swapped-product signed vector before applying the fixed sign, for $F$ use the total count. Each underlying derivative of order $k$ in the midpoint or increment has norm at most $4^k$ by the Poisson shift identity. Thus after halving, the combined interpolation cost on a cell with upper endpoint $v_+$ is bounded by
+\[
+ 10(4\Delta v^2+v_+^2\Delta r^2).
+\]
+The shift coefficients in the direction $\partial_v+zr\partial_a$ have absolute sum at most eight. The rational guard is $10^{-12}$. The tests visited 71,749 and 95 cells. This proves the dichotomy.
+\end{proof}
+
+\section{A reduction for separated midpoint rates}
+We now take $x\ge10$, $u<.8$ and $j=0$ for the first pair. Order the first pair from low to high. Put $p=e^{-u+a}$, $q=e^{-u-a}$, so $F_1=p^2-q^2$. The case $a=0$ follows by the triangle inequality for a single changing pair. We have
+\[
+ p\ge .606+(p-q)/4 .
+\]
+Indeed $u\le a\coth(2a)$. For $t=2a$ this gives $u-a\le t/(e^{2t}-1)$. For $t\le1$ the latter is at most $1/(2+2t)\le1/2-t/4$, and $(3+e^{-t})/4\ge e^{-t/4}$. For $t\ge1$ use $t/(e^{2t}-1)\le1/(e^2-1)$ and $(3+e^{-t})/4\ge3/4$.
+
+For the ordered second pair $P,Q$ restrict the product test to row zero:
+\[
+ D\ge R=\sum_i(pP(i)-qQ(i))_+.
+\]
+At fixed $q/p$, $R-\eta(p^2-q^2+F_2)/2$ is concave in $p$. Thus to use this row alone it suffices to check the two endpoints $p=p_0+\beta(p-q)$, where $(p_0,\beta)=(1,0),(.606,1/4)$.
+\newpage
+\section{Intermediate range by count thresholds}
+Write $y=\sqrt x$, $s=b/y$. We need only $s<1.8$, since the second affinity is $\exp[-x+\sqrt{x^2-b^2}]\le e^{-s^2/2}$ and $1-e^{-1.62}>.8$. For $s=0$ only one pair changes. Put $r=(p-q)/(2s)$ and $F=F_2/(4s)$. For any count event $E$ put
+\[
+ \Delta=(P(E)-Q(E))/(2s),\qquad B=\beta P(E)+(1-\beta)Q(E).
+\]
+At either endpoint the desired lower bound follows from
+\[
+ p_0\Delta-\eta F+r(B-\eta p_0)+\eta(1-2\beta)sr^2\ge0. \tag{1}
+\]
+For $r\ge3$ the whole row works. Use $\|p'_z\|_1\le1/\sqrt z$ from the variance, giving $F\le1/(2\sqrt{2(1-s/y)})<.55$ for $y\ge3.125$, $s\le1.8125$, and $3(1-\eta)>.55\eta$.
+
+\paragraph{Certificate for $\sqrt{10}\le y\le40$.}
+The program \texttt{medium.cpp} covers $[3.125,40]\times[0,1.8125]$ by rectangles initially of widths $1/32,1/16$. Within each it bisects $[0,3]$ as needed. For each subinterval it chooses a common upper or lower count threshold with a binary search at one corner. The choice is merely a proposal. At all four corners the program minimizes the quadratic (1) on the subinterval by clamping its vertex, with a linear rule at zero. Both orientations and endpoints must pass. Otherwise the rectangle is subdivided. In the code $D$ inside the threshold calculation is the cumulative high-minus-low divided difference. Both the upper event for high-first and the lower event for low-first contribute $-D$. The larger total-count pair uses rates $2(y^2\pm sy)$.
+
+\paragraph{Interpolation budget.}
+For $z>0$ the bound $\|p_z^{(k)}\|_1\le\sqrt{k!/z^k}$ follows by comparing coefficients in
+\[
+ \sum_i p_{z+v}(i)p_{z+w}(i)/p_z(i)=e^{vw/z}
+\]
+and using Cauchy--Schwarz. For $z=j(y^2+vy)$, $j=1,2$, $|v|\le1.8125$, the ratios to $\sqrt z$ of $|z_y|,|z_v|,|z_{yy}|,|z_{yv}|$ are bounded respectively by $3.11,2.19,1.4,1$. For the first ratio use $(2+w)^2/(1+w)=4+w^2/(1+w)$ with $w=v/y$.
+For $f=p_z$ the chain rule now gives
+\[
+ \|f_{yy}\|_1<16,\quad\|f_{vv}\|_1<7,\quad
+ \|f_{yyv}\|_1<67,\quad\|f_{vvv}\|_1<26 .
+\]
+Use the integral of $f_v(y,ts)$ against $dt/2$ on $[-1,1]$ for each divided difference. Its $ss$ bound is thus $26/3$. A fixed event costs at most half the norm of an error with sum zero, and $F$ costs a quarter of the total-count divided-vector error. With upper subinterval endpoint $r_+$ the program deducts
+\[
+ (10+2r_+)\Delta y^2+(2+r_+)\Delta s^2+10^{-8}.
+\]
+The check visited 108,636 rectangles including internal nodes.
+
+\newpage
+\section{The infinite range}
+Take $y\ge40$, $0<s\le1.8$, $r=(p-q)/(2s)$, now using the actual $p,q$ without the endpoint reduction. Let $V=\TV(P,Q)/(2s)$. We need
+\[
+ \max(V,R/(2s))>\eta(pr-sr^2+F). \tag{2}
+\]
+The following bounds retain the dependence on the separation:
+\[
+ V\ge .397\int_0^1 e^{-.51s^2t^2}dt,\qquad
+ F\le\min\left(\frac1{4s},.283\int_0^1e^{-.92s^2t^2}dt\right).
+\]
+Indeed a fixed upper count test $>j$ has probability derivative $p_z(j)$ in its mean $z$. With $w=st/y$, the average of the masses at $L(1\pm w)$ divided by $p_L(j)$ is
+\[
+ (1-w^2)^{j/2}\cosh(j\operatorname{arctanh}w-Lw).
+\]
+For $V$ take $L=x$, $j=\lfloor x\rfloor$, drop the hyperbolic factor and use $\log(1-w^2)\ge-w^2/(1-w^2)$. Stirling's upper factorial bound with correction $e^{1/(12j)}$ gives $y p_x(j)>.397$ (use $\log(1+v)\ge v-v^2/2$). For $F$ take $L=2x$ and the optimal $j=\lfloor2b/\operatorname{arctanh}(b/x)\rfloor$. Then $L-4\le j\le L$ by the series bound $\operatorname{arctanh}w-w\le w^3/(3(1-w^2))$. Hence the hyperbolic argument has magnitude at most $.16st$ and $\cosh z\le e^{z^2/2}$. The mode bound gives $y p_L(j)<.283$. Integrating in the mean yields both claims.
+
+If $r\ge1.5$, the whole row suffices since $.169\cdot1.5>.831\cdot.283$. For $q>0$ set
+\[
+ m=\sqrt{x^2-b^2},\quad \lambda=\operatorname{arctanh}(b/x),\quad
+ \delta=b-m\lambda,\quad a=\tfrac12\log(p/q).
+\]
+For $K\sim\Poi(m)$ put $Z=\pm(K-m)/\sqrt m$ with the sign chosen for the negative part of $pP-qQ$. Factoring out $p_m(i)$ gives
+\[
+ R/(2s)=r+\frac{\sqrt{pq}}s e^{m-x}
+ \E[\sinh(\lambda\sqrt m Z-a\pm\delta)]_+ .
+\]
+Here $x-m\le.501s^2$, $\lambda\sqrt m\ge s$ and $0\le\delta\le s^3/115$. For the last two inequalities put $w=b/x\le.045$. Use $\operatorname{arctanh}w/w\ge1+w^2/3$, $(1-w^2)^{1/4}\ge1-.251w^2$ and $\sqrt{1-w^2}\ge1-.501w^2$. For the nonnegative sign use $\operatorname{arctanh}w\le w/\sqrt{1-w^2}$ by differentiation. Thus for standard normal density and cdf $\varphi,\Phi$ and any $T\ge a/s+s^2/115$,
+\[
+ R/(2s)\ge r+\sqrt{pq}\,e^{-.501s^2}
+ (\varphi(T)-T\Phi(-T)-.013)_+.
+\]
+Indeed $\sinh z\ge z$ for $z\ge0$. The stop-loss estimate in Appendix B of the companion report costs $1/(2\sqrt m)<.013$ for either sign. Its proof applies at every threshold, including positive ones, since the derivative jump of the Stein solution is independent of the threshold.
+
+\paragraph{Rational boxes.}
+The code \texttt{high\_cert.py} bisects the longest edge on $[0,1.8]\times[0,1.5]\times[.606,1]$ for $(s,r,p)$. It uses endpoints in the monotone integrals before bounding the exponentials by Taylor polynomials of degrees 5 below and 4 above. It tests the projection, the whole row and then the strengthened row. For $z=2sr/p<1$ one can take
+\[
+ T=\frac rp\left(1+\frac z2+\frac{z^2}{3(1-z)}\right)+\frac{s^2}{115}
+\]
+by summing the logarithm series. Use upper endpoints for $s,r$ and the lower one for $p$. If this test is unavailable the box must pass another test or split. The normal stop-loss function has value $1/\sqrt{2\pi}$ at zero, slope $-1/2$ there and second derivative $\varphi$. Integrate the degree-five lower Taylor bound for $e^{-v^2/2}$ in $v^2/2$ twice, using $.39894<1/\sqrt{2\pi}$ for $T<2$ (the integrated bracket is positive). The remaining exponential uses degree nine and the square root rounds down. The check visited 11,189 boxes. This proves (2).
+
+\newpage
+\section{Compact parameter space}
+For $x\le10$ it remains to treat $u\le.8$. Orient the second pair high first and use
+\[
+ (u-ht,x+h(1-|t|)),\qquad (u+ht,x-h(1-|t|)),\qquad |t|\le1 .
+\]
+Here $h=a+b\le.8+1.8\sqrt{10}<8$. Work separately on each sign of $t$.
+For a vector of probabilities on this line denote by a bar its average at the two ends, and by a dot its difference divided by $2h$ with derivative at zero. Call the component vectors $U,X$. The two signed product differences divided by $2h$ are
+\[
+ J=\dot U\otimes\bar X+\bar U\otimes\dot X,\quad
+ K=(w\otimes v+v\otimes w)/4,\quad
+ w=\dot U+\dot X,\quad v=\bar U+\bar X .
+\]
+The program \texttt{finite.cpp} checks $\langle S,J\rangle/2-c\|K\|_1/2>0$ using a common test $S$ of magnitude at most one on each box. It chooses the signs of the center entries on rows 0 through 18 and columns 0 through 67, using zero elsewhere. Thus the first product requires no tail correction. For the second product sum the symmetric triangle through 67. The comparison holds at $h=0$ in the derivative sense.
+
+\paragraph{Coverage.}
+Start with $u\in[0,13/16]$, the ten unit intervals of $x\in[0,10]$, the two signs of $t$ and $0\le h\le8$. Discard boxes disjoint by ordering or nonnegativity. Section~6 handles boxes contained in
+\[
+ u\le1/512,\quad 7.25\le x\le8.25,\quad 3/16\le t\le11/32.
+\]
+Other boxes are split until certification at all 16 vertices, with the following allowance, or failure. For interpolation extend $p_z$ by its series to slightly negative $z$. Require each rate throughout a tested box to be at least $-1/32$ using endpoint products. Thus every unshifted product has norm at most $M=e^{1/8}<1.134$.
+
+\paragraph{Second derivative bounds.}
+For $p_z$, differentiation acts by a shift minus the identity of norm at most two. The undivided product along the line has $h$-direction operator norm at most two. For the pooled square expand the four label words. Their operator bounds are $4|t|,4(1-|t|),2,2$, each with weight $1/4$. The second $u$ derivative of the divided vector $K$ costs at most
+\[
+ M(4^2\cdot4|t|+2\cdot2^2\cdot2)/4\le20M
+\]
+by averaging the first $h$ derivative on the symmetric segment. The same holds for $x$. For $J$ both bounds are $8M$. Two $h$ derivatives of the divided vectors cost at most $20M/3$ and $8M/3$, respectively, since the squared segment parameter averages to $1/3$. For two $t$ derivatives work directly at the ends. Each product costs at most $16Mh$ after division, since the rate slopes have magnitude $h$. With the half factors and interpolation divisor eight it suffices to deduct
+\[
+ 2(\Delta u^2+\Delta x^2+.34\Delta h^2)+2.25h_{\max}\Delta t^2+3\cdot10^{-7}.
+\]
+The direction coefficient must cover $M(1+c)<2.164$. The original coefficient 1.25 was insufficient for this argument. All boxes were rerun with 2.25.
+\section{The region around equality}
+Set $q_0=1/512$, $7.25\le x\le8.25$ and $3/16\le t\le11/32$. In this section $A$ denotes the positive mass on row zero of $J$ at $u=h=0$ and $B(u)=\|K\|_1/2$ at $h=0$. Thus
+\[
+ A=\sum_i(t p_x(i)+(1-t)p'_x(i))_+,\qquad
+ \text{positive row mass at }h=0=e^{-u}A.
+\]
+At $u=0$ all other rows are nonpositive. The boundary theorem gives $A\ge c_*B(0)$.
+
+\paragraph{The other end of the chord.}
+We claim
+\[
+ e^{-q_0}A-c B(q_0)>20 q_0^2. \tag{3}
+\]
+For fixed $x$, $A$ is affine between knots $t=(x-k)/(2x-k)$ for integer $k$. Those for $k=3,\ldots,7$ span the entire required interval. Since $B$ is convex in $t$, checking these five curves suffices. On such a curve the row event is exactly $i>k$. The program \texttt{special.cpp} checks slack at least $21q_0^2$ at 2049 equally spaced points on each curve. For interpolation on each, $|t'|<1$, $|t''|<1$ by differentiation. The row functional and the half-weighted pooled tensor together have second derivative norm below 100. Indeed with $w=(1-t)p_x'-tp_{q_0}'$, $v=p_x+p_{q_0}$ the norms of $w,w',w''$ in $x$ are bounded by $2,8,20$ and those of $v,v',v''$ by $2,2,4$. The tensor costs at most $(40+32+8)/4=20$ and the row costs at most 20. Thus $100/(8\cdot2048^2)<q_0^2$, leaving room for arithmetic error.
+
+\paragraph{Chord in the first rate.}
+The scalar row term and the half-weighted tensor have combined second derivative norm below 10 in $u$. Indeed $A\le1$ and the pooled contribution is bounded by $20/2$ from Section~5, sharpened to $(64t+16)/8<5$ in this range. Interpolating between $0,q_0$ loses at most $5u(q_0-u)$ by the pointwise interpolation remainder. Consequently
+\[
+ e^{-u}A-c_* B(u)\ge 15q_0u\qquad (0\le u\le q_0).
+\]
+For a finite change $h>0$ we have $h\le16u/3$ and the second rate stays above seven. The derivative inequality in Section~3 bounds $\|p_x^{(j)}\|_1$ by $.6^j$ for $j=1,2,3$ there. Along the line each first-source derivative thus costs $2t$ per order and each second-source derivative $.6(1-t)$. The original third derivative costs at most $(2t+.6(1-t))^3<1.3$. For the pooled square the bound is $((4t)^3+(1.2(1-t))^3+2(2t+.6(1-t))^3)/4<2$.
+The central-difference errors in the two half norms therefore cost at most $(1.3+2)h^2/12<8u^2$ in total. Here the fixed row event can be bounded by a half norm because the full signed error has sum zero. The remaining gap is strictly positive. Together with the other regions this proves the theorem subject to the computational checks below.
+
+\newpage
+\section{Arithmetic and verification}
+The final compact run visited 79,359,624 boxes, including internal nodes. The five jobs for successive pairs of unit intervals visited respectively
+\[
+ 7{,}339{,}290,\quad 13{,}581{,}362,\quad 17{,}825{,}608,\quad 20{,}935{,}198,\quad 19{,}678{,}166.
+\]
+These counts use the curvature allowance in Section~5. An exploratory run used a smaller allowance that did not cover repeated terms. It is excluded from the proof. In the intermediate-range program the threshold search uses individual masses to avoid cancellation from differencing cumulative sums near one.
+\paragraph{Rational calculations.}
+Both tests in Section~1 start at the mode with integer weight $10^{40}$ and recurse outwards through index 179, flooring products with ratios at most one. Thus the weight error per index is at most 180 units. All means are at most 48. The tail probability is below $10^{-43}$ by the Chernoff bound $\exp(-48)(48e/180)^{180}$ (or use the factorial and a geometric tail). After renormalizing and flooring the probability vector error is less than $10^{-34}$. The smallest positive half-gap is at least $2^{-46}$ by the recursion depth. The error in a divided test is below $10^{-18}$. Section~4 uses rational arithmetic throughout.
+
+\paragraph{Floating point model.}
+Assume nearest rounding, no contraction or unsafe reassociation, binary64 for Sections~5--6 and extended precision with at least 64 significand bits for Section~3. Summations may use any order. All sign and threshold choices are proposals only. The dyadic grid coordinates are exact. For Section~5 the split rule chooses a side with width at least $1/16$ of the largest, hence the smallest width stays at least $1/32$ of the largest after splitting. The depth cap 95 then leaves fewer than 40 binary fractional places per coordinate. Products in discard comparisons are rounded monotonically against exact endpoints. The extension to negative rates allows an additional $10^{-14}$ in bounds on these products without affecting $M$.
+
+\paragraph{Compact checks.}
+For $|z|\le18$ the binary64 seed for $e^{-z/128}$ uses degree 21 followed by seven squarings. The omitted term before squaring is bounded by $1.16(.141)^{22}/22!<10^{-38}$. Horner steps have magnitude below 1.2, propagated errors contract by at least a factor of six, and the seed relative rounding error is at most $8\epsilon$ for $\epsilon=2^{-53}$. The powers and probability recurrence cost at most $(10\cdot128+2\cdot68)\epsilon$ in relative error, plus rate rounding. A rate error below $6\cdot10^{-15}$ costs less than $1.4\cdot10^{-14}$ in norm by the shift formula. Allowing for the signed extension, use $2.5\cdot10^{-13}$ per probability vector. Subnormal absolute errors are harmless (even amplification by $e^{18}$ is negligible). The code requires $h=0$ or $h\ge2^{-17}$, so a divided vector costs less than $3.4\cdot10^{-8}$ in norm error. At zero it uses shifts directly.
+
+Since each average vector has norm below 1.065, the two half norms together cost less than $8\cdot10^{-8}$ for these input errors by the tensor triangle inequality. The exact divided component norms are bounded by 2.13 from the shift identity. Fewer than 10,000 summation and product roundings on absolute sums below 100 cost less than $2\cdot10^{-10}$ more. For the pooled tail the mass at 68 is below $1.5\cdot10^{-19}$ at 18, subsequent ratios below $.27$, and the shifted tail starts at 67. Use the integral form for divided differences. This leaves ample room in $3\cdot10^{-7}$. In Section~6 the derivative-only routine uses the seed with scale 64, degree 22 and six squarings, no small denominator, and truncates before 56 with means at most 8.25. The same estimates give error below $10^{-9}$.
+
+\paragraph{Intermediate range.}
+The extended-precision program normalizes from the mode, using at most 5200 entries. Each positive recurrence has at most 10,400 operations and normalization adds at most 5201 roundings. Thus relative errors are below $10^{-15}$ before accounting for truncation. Means are dyadic and exactly represented. For the larger mean $L$ the cutoff $n$ satisfies $n-L\ge30y+139$. The Chernoff exponent is at least $(n-L)^2/(2n)>150$ using $L\le2(y^2+1.8125y)$, also covering the smaller mean. Even the smallest mode-relative weights are within the extended exponent range (left endpoint at least $e^{-3350}$, and on the right use $n\log(n/L)$ for the smaller mean with its actual $y$, splitting at $y=10,20,30$). The positive $s$ nodes satisfy $s\ge2^{-16}$. The total divided-vector error is below $2\cdot10^{-10}$, including cumulative summation. Vertex minimization uses clamping to the interval and ordinary quadratic evaluation. Rounding of the vertex contributes less than $10^{-12}$ since its absolute error after clamping to $[0,3]$ is below $10^{-14}$ for the computed coefficients, and a uniform perturbation of the polynomial changes its minimum by at most the same perturbation. These errors fit the $10^{-8}$ guard.
+
+\section{Adversarial audit of the exact value}
+The audit uses the companion notation $x,d=x-5,y=e^{-x},A=d+ay,C=d+fy+gy^2$ and $\mathcal D=\partial_x-y\partial_y$. The value is $2A/C$ at the unique critical point $x_*$ in $[7.7128,7.7136]$. The factor two is essential. The signed pooled derivative is the symmetric tensor divided by four, TV halves its absolute norm, and its total mass is zero. Thus $C$ is twice the pooled distance derivative.
+\newpage
+\paragraph{Independent finite sum.}
+Instead of summing the positive tails, use the negative entries, with transposes:
+\[
+ (0,j),\ 1\le j\le5,\qquad(1,j),\ 1\le j\le801,\qquad i,j\ge2,\ i+j\le15 .
+\]
+At the two low indices the cutoffs follow from interval checks on $w_i+(j-x)v_i$ on both sides. The remaining signs follow from $15<2x<16$. With the companion vectors $w,v$, sum $-w_i v_j$ on this finite set, counting each diagonal once. The rational code \texttt{audit\_exact.py} compares all coefficients of the resulting polynomial with the companion formula, including the terms of degree 803. It also verifies
+\[
+ [y]\{(\mathcal DA)C-A\mathcal DC\}
+ =-5(1+d)+d^2x^{801}/801! .
+\]
+This is negative on the interval. Algebraicity of $x_*$ would therefore make $e^{-x_*}$ algebraic by the stationarity equation, violating the \href{https://encyclopediaofmath.org/wiki/Lindemann_theorem}{Hermite--Lindemann theorem}. In the other direction the coefficient of $x^{807}$ in the stationarity polynomial is $2y^3/(24\cdot801!)$, since the highest degrees of $a,f,g$ are respectively $4,802,803$. The degree-807 term comes from $ag$ in the cubic coefficient. Therefore $e^{-x_*}$ too is transcendental.
+
+\paragraph{Why stationarity forces transcendence of the value.}
+Suppose $c_*$ algebraic. Evaluation at the transcendental $x_*$ embeds $\overline{\mathbb Q}(x)$ into $\mathbb C$. In its polynomial ring in $y$ put $F=2A-c_*C$. Its constant term $(2-c_*)d$ is nonzero as a rational function. Its discriminant is nonzero since at $x=0$ it specializes to $(10+5c_*)^2$. The degree drop at this specialization is harmless because it is the discriminant polynomial that is being tested. Thus $F$ is square-free. Both $F$ and $\mathcal DF$ vanish at the point by stationarity, with $C>0$.
+
+The monic minimal polynomial $P$ of $e^{-x_*}$ over the embedded field divides both. Pull these divisibilities back to the function field. The product rule and square-freeness imply $P\mid\mathcal DP$. This step never differentiates a numerical equality. Comparing leading terms gives $\mathcal DP=-(\deg_y P)P$. The nonzero constant term $r(x)$ of $P$ would have $r'/r=-\deg_yP$, impossible at infinity. This establishes the transcendence of $c_*$. No algebraic independence follows. Indeed the stationarity relation makes the field generated by all three numbers have transcendence degree exactly one.
+
+\paragraph{Verdict.}
+The transcendence argument passes this audit with the corrected linear coefficient displayed above. It depends on the boundary localization alone. The separate two-source comparison extends its conclusion to the length-two sharp constant.
+\newpage
+\section{A uniform theorem for arbitrary lengths}
+For any finite list let $D,H,\lab$ have the corresponding product, pooled and labelled meanings. Assume all informative rates $\lambda_i,\mu_i$ are positive and write
+\[
+ L^2=\sum_i(\sqrt{\lambda_i}-\sqrt{\mu_i})^2,\qquad
+ \rho=\max_i|\log(\lambda_i/\mu_i)|.
+\]
+Omit identical pairs in these formulas. If $L>0$ and $\rho\le L/25$, then
+\[
+ D>.91\lab\qquad\text{whenever }L\le2.2.
+\]
+For $L>2.2$ the affinity bound gives $D\ge1-e^{-L^2/2}>.91$. In particular the conclusion holds at every length if all informative rates are at least 2500, by the mean value theorem applied to twice the logarithm of the square root.
+
+\paragraph{A uniform normal comparison.}
+Put $G(t)=2\Phi(t)-1$. For any list with $\rho\le.088$, irrespective of $L$, we claim $|D-G(L)|\le.51\rho$. Under the normalized geometric mean of the product laws, counts $K_i$ have independent means $m_i=\sqrt{\lambda_i\mu_i}$. Write $w_i=\log(\lambda_i/\mu_i)$ and $v^2=\sum m_i w_i^2$. Factoring the smaller density gives
+\[
+ 1-D=e^{-L^2/2}\E e^{-|S+b|/2},\quad S=\sum w_i(K_i-m_i),\quad
+ b=\sum m_i(w_i-2\sinh(w_i/2)).
+\]
+The normal version with $2LZ$ in place of $S+b$ gives $1-G(L)$ by completing the square. Since $L^2=\sum4m_i\sinh^2(w_i/4)$, the series give $v\le2L$, $2L-v\le.022\rho^2L$ and $|b|\le.042\rho v^2$.
+
+For any 1-Lipschitz test $g$ we have $|\E g(S)-\E g(vZ)|\le\rho$. Indeed for $v>0$ put $U=S/v$, $t_i=w_i/v$. The normal Stein solution for a 1-Lipschitz test has derivative 2-Lipschitz. To see this, decompose the test into upper half-line indicators against its almost everywhere derivative, first truncating the test to be constant outside a compact interval. For an indicator above $a$ the solution is $-\Phi(\min(x,a))(1-\Phi(\max(x,a)))/\varphi(x)$. The derivative of $x$ times this solution is nonpositive by the Mills ratio bound $(1+x^2)(1-\Phi(x))\ge x\varphi(x)$ for $x\ge0$ and reflection. The bound follows by integration by parts. Its integral over thresholds is $-1$, from the linear test with solution $-1$ (or integrate the two pieces). Thus $(xf)'$ has magnitude at most one and $f'=xf+g-\E g(Z)$ gives the claim. Apply the Poisson shift formula to $\E Uf(U)$ and use Taylor error $\sum m_i|t_i|^3\le\rho/v$. Rescaling and removing truncations proves the assertion. The zero variance case is immediate.
+\newpage
+Consequently
+\[
+ |D-G(L)|\le \tfrac12 e^{-L^2/2}(\rho+.168\rho L^2+.022\rho^2L)\le.51\rho .
+\]
+For the last inequality use $(1+.168L^2)e^{-L^2/2}\le1$ and $Le^{-L^2/2}\le1$. Conditional on any word of labels the same estimate holds since the maximum jump cannot increase. The conditional squared norm has expectation $L^2$. By concavity and monotonicity of $G$, $\lab\le G(L)+.51\rho$. For $0<L\le2.2$, $G(L)\ge .439L$ by concavity and the normal upper tail bound $\varphi(2.2)/2.2$ at the endpoint. Hence
+\[
+ \frac D{\lab}\ge\frac{.439-.51/25}{.439+.51/25}>.91.
+\]
+The same argument covers identical zero-rate coordinates since they carry no log likelihood.
+
+\paragraph{What remains for arbitrary lengths.}
+A smaller example must have $n\ge3$, $L<2.2$, and at least one informative rate below 2500. When all informative rates are positive, at least one log ratio must exceed $L/25$ in magnitude. This leaves mixed lists with large jumps and a potentially long residual list. The two-source calculation does not by itself control that residual list.
+\end{document}
