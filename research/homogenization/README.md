@@ -19,7 +19,7 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | The sharp constant for homogenizing two Gaussian sources | Research draft | [PDF](gaussian/gaussian-two-source.pdf) · [TeX](gaussian/gaussian-two-source.tex) · [Checks](gaussian/) |
 | Gaussian homogenization with many sources | Research note, computer-assisted | [PDF](gaussian/many/gaussian-many.pdf) · [TeX](gaussian/many/gaussian-many.tex) · [Certificates](gaussian/many/) |
 | Homogenizing three arbitrary Gaussian sources | Research note, computer-assisted | [PDF](gaussian/three/gaussian-three.pdf) · [TeX](gaussian/three/gaussian-three.tex) · [Certificates](gaussian/three/) |
-| The sharp Gaussian homogenization constant | Research draft, computer-assisted | [PDF](gaussian/all/gaussian-all.pdf) · [TeX](gaussian/all/gaussian-all.tex) · [Certificates](gaussian/all/) |
+| The sharp Gaussian homogenization constant | [Hexagon 2612.05537](https://hexagonmath.org/2612.05537) | [PDF](gaussian/hexagon/gaussian.pdf) · [TeX](gaussian/hexagon/gaussian.tex) · [Certificate review](gaussian/audit/) |
 
 ## Results and open questions
 

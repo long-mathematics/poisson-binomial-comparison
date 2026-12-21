@@ -8,7 +8,7 @@ For finite lists of univariate Gaussian pairs, the infimum of the original produ
 
 The main manuscript is gaussian-all.tex. Section 2 explains the two-source limit. The new verification handles every count from four onward. Code 0 stands for all counts at least 16, through interpolation in the reciprocal of the source count. Only count 4 uses the extra scalar bound in Section 8.
 
-The paper refers to an earlier directory in the standalone source package. In this repository the [analytic two-source proof](../gaussian-two-source.pdf) and [its source](../gaussian-two-source.tex) are one level up. The [three-source note and verifier](../three/) are in the adjacent directory. The current manuscript supersedes historical comments about open cases in the earlier notes. The computer-assisted proofs await independent review and have not been formally verified.
+The paper refers to an earlier directory in the standalone source package. In this repository the [analytic two-source proof](../gaussian-two-source.pdf) and [its source](../gaussian-two-source.tex) are one level up. The [three-source note and verifier](../three/) are in the adjacent directory. The current manuscript supersedes historical comments about open cases in the earlier notes. See the [combined manuscript](../hexagon/) and [certificate review](../audit/). The proof has not been formally verified.
 
 ## Reproduce the verification
 
