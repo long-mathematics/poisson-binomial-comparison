@@ -22,7 +22,7 @@ The reference run in checks.txt passed all 78 main jobs and four tail checks. It
 - verify.cpp handles the middle range and checks the initial spline coefficients.
 - tail.cpp handles the four large-attenuation checks.
 
-The analytic estimates and the justification of the algorithms are in gaussian-three.tex. The certificate is computer-assisted and has not been formally verified or independently reviewed.
+The analytic estimates and the justification of the algorithms are in gaussian-three.tex. The certificate is computer-assisted and has been [replayed with alternate arithmetic](../audit/). It has not been formally verified. See the [combined paper](../hexagon/) for all source counts.
 
 ## Build the paper
 

@@ -1,6 +1,6 @@
 # Gaussian homogenization
 
-## [The sharp Gaussian homogenization constant](all/gaussian-all.pdf)
+## [The sharp Gaussian homogenization constant](hexagon/gaussian.pdf)
 
 Write $D$ for the total variation distance between the original products and $H$ for the distance after sampling independently from the average laws. For univariate Gaussian pairs with arbitrary means and variances,
 
@@ -16,7 +16,7 @@ Two sources approach the infimum and no finite list attains it. For every $n\ge3
 | Three | [Note](three/gaussian-three.pdf) · [Code and transcript](three/) | Computer-assisted verification for three scalar sources |
 | Four and above | [Paper](all/gaussian-all.pdf) · [Code and transcript](all/) | Separate checks for 4 through 15 and one uniform check for all larger counts |
 
-The computer-assisted proofs await independent review. The exact constants for fixed $n\ge3$ and the vector comparison for two through four sources remain open here.
+The [combined manuscript](hexagon/) includes all three arguments · [Hexagon 2612.05537](https://hexagonmath.org/2612.05537). The [certificate review](audit/) checks both programs with alternate arithmetic and proves the small-attenuation bounds separately using exact rational arithmetic. The exact constants for fixed $n\ge3$ and the vector comparison for two through four sources remain open here.
 
 ## [Gaussian homogenization with many sources](many/gaussian-many.pdf)
 
