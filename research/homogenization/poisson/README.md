@@ -22,6 +22,10 @@ The [revised proof](two/poisson-two-revised.pdf) gives the sharp two-source cons
 
 In particular, a counterexample must have at least two changing pairs with an endpoint below the first-row threshold. The proof conditions on total Gaussian signal before deleting observations, then bounds the error of replacing Poisson factors by Gaussian shifts.
 
+### Several one-sided sources
+
+[Poisson homogenization with several one-sided sources](one-sided/poisson-one-sided.pdf) proves $D>0.908H$ when at least two sources are one-sided (exactly one rate zero). Every other changing pair must have both rates at least 900, or absolute log ratio at most $s/21$. If only one-sided pairs change, then $H\le D$. The proof collapses the one-sided sources to erasure experiments, so labels at count zero stay hidden. That is necessary: the list $(0,t),(t,0),(r,r)$ has $D/H_{\rm lab}\to 9/14$. The [certificate](one-sided/) decides every test in Arb ball arithmetic.
+
 ## Verification
 
-The [source and instructions](one-exception/) cover the interval certificate and rational Fourier estimates. The two interval runs used the same implementation with different compilation settings. The second run enabled undefined-behavior checks and reproduced the first log byte for byte. These are computer-assisted research notes. The Lean formalization elsewhere in this repository concerns a different comparison theorem.
+The [one-sided certificate](one-sided/README.md) replays in about two minutes. The [source and instructions](one-exception/) cover the interval certificate and rational Fourier estimates. The two interval runs used the same implementation with different compilation settings. The second run enabled undefined-behavior checks and reproduced the first log byte for byte. These are computer-assisted research notes. The Lean formalization elsewhere in this repository concerns a different comparison theorem.
