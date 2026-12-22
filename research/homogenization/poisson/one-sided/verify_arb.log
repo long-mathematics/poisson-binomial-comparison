@@ -1,0 +1,8 @@
+mode 3 part 1/2 PASS nodes 89158 leaves 45083 rigorous min margin 0.0069503 (need 0.00695), float-pass cells split again 0
+mode 3 part 0/2 PASS nodes 89448 leaves 45228 rigorous min margin 0.0069505 (need 0.00695), float-pass cells split again 0
+mode 2 part 0/2 PASS nodes 3674 leaves 2341 rigorous min margin 0.0069637 (need 0.00695), float-pass cells split again 0
+mode 2 part 1/2 PASS nodes 3714 leaves 2361 rigorous min margin 0.0070349 (need 0.00695), float-pass cells split again 0
+
+real	2m12.983s
+user	4m9.634s
+sys	0m0.044s

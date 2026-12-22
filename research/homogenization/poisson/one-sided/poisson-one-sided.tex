@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}\newcommand{\TV}{\operatorname{TV}}\newcommand{\Poi}{\operatorname{Poi}}\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\lab}{H_{\rm lab}}
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}\newtheorem{lem}[thm]{Lemma}
+\title{Poisson homogenization with several one-sided sources}
+\author{Christopher D. Long}\date{22 December 2026\\[2pt]\small Research draft, computer-assisted}
+\begin{document}\maketitle
+\begin{abstract}
+For a list of $n\ge3$ Poisson pairs let $D$ be the total variation distance of the products and $H$ the distance after homogenization. We prove $D>.908H$ when any number of sources have exactly one zero rate and every other changing source has both rates at least $900$, provided at least two sources are of the first kind. Together with the earlier theorem on one unrestricted source this removes one-sided sources as an obstruction to extending the two-source constant $c_2=.907678\ldots$ to all lengths. The unrestricted conjecture remains open.
+\end{abstract}
+\section{Statement}
+The pairs of means are $(\lambda_i,\mu_i)$, $1\le i\le n$, $n\ge3$. Call a source \emph{one-sided} if exactly one of its two means is zero, and \emph{changing} if $\lambda_i\ne\mu_i$. Let $Z$ be the set of one-sided sources, $z=|Z|$, $N$ its complement, and
+\[ s^2=\sum_{i\in N}(\sqrt{\lambda_i}-\sqrt{\mu_i})^2 .\]
+\begin{thm}\label{main} Suppose $z\ge2$, and that either
+\begin{enumerate}
+\item[(a)] every changing source in $N$ has $|\log(\lambda_i/\mu_i)|\le s/21$, or
+\item[(b)] every changing source in $N$ has both means at least $900$.
+\end{enumerate}
+Then $D>.908H$. If no source in $N$ changes, then $H\le D$ for every $z\ge1$.
+\end{thm}
+For $z\le1$ the one-exception theorem [1, Theorems 1 and 5] gives $D>.908H$ if $D>0$ and the changing sources in $N$ have means at least $1681$. Hence:
+\begin{quote}\emph{Any counterexample to $D\ge c_2H$ with $n\ge3$ contains a changing source with both means positive and one of them below $1681$ (below $900$ if two sources are one-sided).}\end{quote}
+\paragraph{Why labels at zero must be hidden.} The distance $\lab$ which reveals all sampled indices cannot be used here. For the list $(0,t),(t,0),(r,r)$ one has $D=1-e^{-t}$ and $\lab=\E[1-e^{-t\max(N_1,N_2)}]$, with $N_i$ the multinomial label counts. As $t\downarrow0$ the ratio $D/\lab$ tends to $9/14$. For $(0,t),(t,0)$ it tends to $2/3$. A proof of the conjecture must therefore use the loss of the label at count zero.
+
+\section{Collapsing the one-sided sources}
+Let $A=\sum_Z\lambda_i$ and $B=\sum_Z\mu_i$. Exchanging the hypotheses we may take $A\ge B$, and we put $h=A-B$. For $a\ge b$ let $\mathcal E(a,b)$ be the experiment with a common outcome of probabilities $e^{-a},e^{-b}$, the remaining masses being mutually singular.
+\begin{lem} $D$ is unchanged if $Z$ is replaced by $z$ independent copies of $\mathcal E(A/z,B/z)$. This replacement does not decrease the distance $H_Z\ge H$ obtained by revealing the sampled index except when it lies in $Z$ and the count is zero, in which case only membership in $Z$ is revealed.
+\end{lem}
+\begin{proof} In the original product a positive count in $Z$ determines the hypothesis. The only common outcome is all zeros, of masses $e^{-A},e^{-B}$. In the sampled experiment fix the number $J$ of draws from $Z$ and the labels drawn from $N$, with product laws $P_W,Q_W$ for the latter. The overlap is $\int\min(p_0^J\,dP_W,q_0^J\,dQ_W)$ with $p_0=z^{-1}\sum_Ze^{-\lambda_i}\ge e^{-A/z}$ and $q_0\ge e^{-B/z}$ by the arithmetic--geometric mean inequality. It is increasing in $p_0,q_0$.
+\end{proof}
+If no source in $N$ changes, the overlap given $J$ is at least $e^{-AJ/z}$. Since $\E J=z$, Jensen gives $H\le1-e^{-A}=D$. From now on $s>0$, so $n>z$.
+
+\section{The Gaussian model}
+Replace each changing source of $N$ by a pair of unit normals with means $\pm(\sqrt{\lambda_i}-\sqrt{\mu_i})$. Use a subscript $G$ for the resulting distances. A product of such pairs of total squared signal $y$ reduces to one pair with means $\pm\sqrt y$. For $0\le v<1$ write
+\[ \delta(v,y)=\sup_T\{P(T)-(1-v)Q(T)\},\qquad P=N(-\sqrt y,1),\ Q=N(\sqrt y,1),\]
+so $\delta(1-e^{-h},y)$ is one minus the overlap of $e^{-h}Q$ and $P$. We use the same supremum for $v\ge1$, where it equals $v$. It is nondecreasing in $v$ and $y$, and convex in $v$ as a supremum of affine functions. Then
+\[ D_G=1-e^{-B}\bigl(1-\delta(1-e^{-h},s^2)\bigr).\]
+In the sampled experiment $J\sim\Bin(n,p)$, $p=z/n$. Let $s^2Y$ be the signal of the draws from $N$, so that $\E[Y\mid J=j]=y_j:=(n-j)/(n-z)$. Conditionally on $J,Y$ the distance is $1-e^{-BJ/z}(1-\delta_J)$ with $\delta_J=\delta(1-e^{-hJ/z},s^2Y)$.
+
+\begin{prop}\label{cert} Let $z\ge2$, $n>z$, $n\ge3$, $0<s\le7/4$ and $0\le h\le9s$. There are $0\le\beta\le.26$ and a nonnegative nondecreasing sequence $q_j$ such that
+\[ \E[\delta_J\mid J=j]\le q_j+\beta(y_j-1),\qquad \delta(1-e^{-h},s^2)-.908\,\E q_J\ge.00695\,s .\]
+\end{prop}
+\begin{prop}\label{gap} For $z\ge2$, $n>z$, $n\ge3$ and $0<s\le7/4$ one has $D_G-.908H_{Z,G}\ge.00695\,s$ for all $A\ge B\ge0$ and all divisions of $s^2$ among the sources of $N$.
+\end{prop}
+\begin{proof}[Proof for $h\le9s$] Put $b=B/z$ and tilt the law of $J$ by $e^{-bJ}$. With $M=\E e^{-bJ}=(1-p+pe^{-b})^n\ge e^{-B}$ and tilted expectation $\tilde\E$,
+\[ H_{Z,G}=1-M(1-\tilde\E\delta_J)\le1-e^{-B}(1-\tilde\E\delta_J).\]
+The tilted law is binomial with a smaller parameter, hence $\tilde\E q_J\le\E q_J$ by monotonicity. Also
+\[ \tilde\E y_J-1=\frac{p(e^b-1)}{1+(1-p)(e^b-1)}\le\frac zn(e^b-1)\le\frac{e^B-1}{n}\le\frac{e^B-1}3 .\]
+Writing $\delta=\delta(1-e^{-h},s^2)$ and $c=.908$ we get
+\[ D_G-cH_{Z,G}\ge(1-c)(1-e^{-B})+e^{-B}(\delta-c\tilde\E\delta_J)
+ \ge(1-e^{-B})\Bigl(1-c-\frac{c\beta}3\Bigr)+.00695\,s\,e^{-B}.\]
+The first bracket is at least $.0133>.00695\cdot7/4$.\end{proof}
+\begin{proof}[Proof for $h\ge9s$] Now $A\ge9s$. Put $v=1-e^{-A}\le D_G$. If $v\ge.9202$ then $D_G-c\ge.0122>.00695\cdot7/4$. Otherwise the overlap given $J,Y$ is at least $e^{-AJ/z}$ times that of the normals, so with $2\Phi(x)-1\le\sqrt{2/\pi}\,x$
+\[ H_{Z,G}\le\E[1-e^{-AJ/z}]+\sqrt{2/\pi}\,s\,\E[\sqrt Y e^{-AJ/z}]\le v+\sqrt{2/\pi}\,s\,e^{-v}.\]
+We used Jensen, Cauchy--Schwarz, $\E Y=1$ and $\E e^{-2AJ/z}\le\exp(-z(1-e^{-2A/z}))\le e^{-2v}$, the exponent being monotone in $z\ge2$. As $s\le A/9=-\log(1-v)/9$, it suffices that
+\[ \sup_{0<v\le.9202}\frac{-\log(1-v)\,(.7245e^{-v}+.00695)}{.092v}<9 .\]
+In ball arithmetic the supremum is $8.8287\ldots$, attained at the right endpoint.\end{proof}
+
+\section{Proof of Proposition \ref{cert}}
+Scale by $s$: put $X=h/s$, $U(x,k)=\delta(sx,s^2k^2)/s$, and for $b_*>0$
+\[ G(x)=\sup_{y\ge0}\{U(x,\sqrt y)-b_*(y-1)\}. \]
+Then $\delta(sx,s^2Y)/s\le G(x)+b_*(Y-1)$ for every random $Y$, and only $\E[Y\mid J]$ enters. This removes the division of $s^2$. Here $\beta=b_*s$. $G$ is convex and nondecreasing.
+
+\paragraph{Case $z\ge3$.} Since $1-e^{-hu}\le\ell(u):=1-e^{-h}+he^{-h}(u-1)$ and $\ell\ge0$ for $u\ge0$, take $q_j=sG(\ell(j/z)/s)$, a convex nondecreasing function of $j/z$. Bernoulli variables are dominated in convex order by Poisson variables of the same mean, so $\Bin(n,z/n)\le_{cx}\Poi(z)$. If $S_z$ is a sum of $z$ independent $\Poi(1)$ variables, $S_z/z=\E[S_3/3\mid S_z]$. Therefore
+\[ \E q_J\le\E\,sG(\ell(\Pi/3)/s),\qquad \Pi\sim\Poi(3),\]
+for all $z\ge3$ and $n>z$ at once.
+
+\paragraph{Case $z=2$.} Use slopes $b_0,b_1$ for $j=0,1$ and $b_*$ for $j\ge2$, and let $g_j$ be the value of $G$ at $(1-e^{-hj/2})/s$ with the corresponding slope. As $y_j-1=(2-j)/(n-2)$,
+\[ \E[\delta_J\mid J=j]/s\le g_j+\frac{\kappa_j}{n-2}+b_*(y_j-1),\quad \kappa_j=(2-j)(b_j-b_*)_+\ (j\le1),\quad\kappa_j=0\ (j\ge2).\]
+Let $q_j/s$ be the running maximum of $g_i+\kappa_i/(n-2)$, $i\le j$. For $n\le4000$ the binomial weights are used directly, grouping $n\ge40$ in short ranges and taking the largest weight and the smallest $n-2$ in each. For larger $n$,
+\[ \frac{\Pr(\Bin(n,2/n)=j)}{\Pr(\Poi(2)=j)}\le e^2\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)^{n-2}\le e^{1/n+4/n^2}.\]
+Indeed the ratio of consecutive values of the left side, $(1-j/n)/(1-2/n)$, crosses one at $j=2$. The last bound uses $\log(1-x)\le-x-x^2/2$.
+
+\paragraph{Evaluating $G$.} For $0\le sx<1$ put $q=-\log(1-sx)/(2sk)$. Then
+\[ U=\frac{\Phi(q+sk)-(1-sx)\Phi(q-sk)}s,\qquad \frac{\partial U}{\partial(k^2)}=\frac{\phi(q+sk)}k .\]
+Along $y=k^2$ the logarithmic derivative of the latter times $y$ is $L^2/(8s^2y)-s^2y/2-1/2$ with $L=-\log(1-sx)$, which decreases. Thus $f(y)=U(x,\sqrt y)$ is convex and then concave. If $f(y_0)-f(0)\ge y_0f'(y_0)$ the tangent at $y_0$ lies above $f$ on $[0,\infty)$. If also $f'(y_0)\le b_*$ this gives
+\[ G(x)\le b_*+f(y_0)-y_0f'(y_0).\]
+A bisection proposes $y_0$ and the two conditions are then checked. The fallback bounds are $G\le x+.16/b_*+b_*$ and $G\le1/s+b_*$.
+
+\paragraph{Cells.} $U$ is nondecreasing in $x,k$. For fixed $x,k$ it is nonincreasing in $s$. In fact the envelope formula and $\phi(q+sk)=(1-sx)\phi(q-sk)$ give
+\[ s^2\,\partial_sU=2sk\,\phi(q+sk)-\int_{q-sk}^{q+sk}\phi\le0,\]
+since $q\ge0$ makes $\phi(q+sk)$ the minimum of $\phi$ on the interval. Also $(1-e^{-Xsu})/s$ increases in $X$ and decreases in $s$. Write $\ell(u)/s=(1-(1+h)e^{-h})/s+Xe^{-h}u$ and bound its two terms separately, using $(1-(1+h)e^{-h})/s\le X^2s/2$ near $s=0$. On a cell $[X_0,X_1]\times[s_0,s_1]$ this bounds each $g_j$ above by one evaluation at $s_0$, with the small-signal limit $U=x\Phi(x/2k)+2k\phi(x/2k)$ at $s_0=0$. It bounds $\delta(1-e^{-h},s^2)/s$ below by one evaluation at $(X_0,s_1)$. The program \texttt{verify.cpp} starts from $2016$ cells covering $[0,9]\times[0,7/4]$ and bisects until
+\[ \delta/s-.908\,\E q_J/s\ge.00695,\qquad \beta\le.26\]
+is verified on every leaf. The search for slopes does not enter the proof. The run accepted $90{,}311$ cells for $z\ge3$ and $4{,}702$ for $z=2$.
+
+\paragraph{Arithmetic.} Every acceptance test is decided in Arb ball arithmetic (FLINT 3, 96-bit working precision) by \texttt{verify\_arb.cpp}. Binary64 is used only to choose cells, slopes $b_0,b_1,b_*$ and tangent points $y_0$, which then enter the balls as exact inputs. In particular the two conditions of the tangent lemma are proved for each $y_0$, the arguments of $G$ are replaced by rigorous upper endpoints, and the binomial and Poisson weights are enclosed from \texttt{arb\_lgamma}. The terms $j>44$ are bounded explicitly. For $z\ge3$ they are bounded by the geometric tail of $\Poi(3)$ with $G(x)\le x+b_*+.16/b_*$. For $z=2$ they use $\Pr(\Bin(n,2/n)=j)\le e^{1/3+4/9}\Pr(\Poi(2)=j)$ for $n\ge3$, from the ratio computation above. The replay accepted the same $90{,}311$ and $4{,}702$ cells. The smallest certified margins were $.0069503$ and $.0069637$, against the required $.00695$. The remaining numerical constants are checked in ball arithmetic by \texttt{constants.py}.
+
+\section{Return to Poisson laws}
+We use [1, Theorem 4]. Replace Poisson factors of total squared signal $l^2$ and half log ratios at most $\eta\le.10$ by the Gaussian shifts above, in the presence of any auxiliary experiment. The distance changes by at most $.30\eta$ always, $.13\eta$ if $l\ge6\eta$, and $.1091\eta$ if $l\ge30\eta$. The copies of $\mathcal E(A/z,B/z)$ are the auxiliary experiment.
+
+If $s>2.2$, affinity gives $D\ge1-e^{-s^2/2}>.91$. If $7/4\le s\le2.2$, projection to $N$ and the replacement give $D\ge2\Phi(7/4)-1-.11\cdot2.2/30>.911$. Let $0<s<7/4$.
+
+\emph{Hypothesis (a).} Take $\eta=s/42$. The original list changes by at most $.11\eta$. Let $l_W^2$ be the squared signal of a random word. Bounding $e^{-5x}$ by its chord on $[0,1]$, $\E e^{-5l_W^2/s^2}\le(1-(1-e^{-5})/n)^n\le e^{-1+e^{-5}}$. Hence $\Pr(l_W<6\eta)\le e^{180/1764-1+e^{-5}}<.4102$, and the mean change over words is at most $(.4102\cdot.30+.5898\cdot.13)\eta<.1998\eta$. By Proposition \ref{gap},
+\[ D-.908H\ge.00695\,s-(.11+.908\cdot.1998)s/42>0 .\]
+
+\emph{Hypothesis (b).} The half log ratio of source $i$ is at most $|\sqrt{\lambda_i}-\sqrt{\mu_i}|/30$. So the largest one in the list or in a word is at most $\min(s,l)/30$, and the constant $.1091$ applies to every word containing a changing source of $N$. The two changes are each at most $.1091s/30$, and
+\[ D-.908H\ge.00695\,s-.1091\cdot1.908\,s/30>0 .\qquad\qed\]
+
+\section{What remains}
+The missing case has a changing source with two positive means and a large log ratio, accompanied by at least one other source that is one-sided or also has a large log ratio. For such sources a zero count is not the only common outcome, so the collapse in Section 2 is unavailable.
+
+Numerical minimization, which is not part of the proof, suggests the conjecture is true with a strict gap for $n\ge3$. The best triple found is the derivative at base rates $(0,x,x)$, $x\approx9.18$, in direction proportional to $(1,-2.106,-2.106)$. It has ratio about $.91115$. The best ratios found at lengths $4,6,10$ were near $.9127,.9142,.9155$ after revealing labels at positive counts. A uniform proof through that partially labelled distance is therefore not excluded numerically.
+
+\begin{thebibliography}{9}
+\bibitem{one} C. D. Long, \emph{Poisson homogenization with one unrestricted source}, research note, 21 December 2026, in \texttt{long-mathematics/poisson-binomial-comparison}.
+\bibitem{two} C. D. Long, \emph{The two-source Poisson homogenization constant}, research note, 21 December 2026, same repository.
+\end{thebibliography}
+\end{document}

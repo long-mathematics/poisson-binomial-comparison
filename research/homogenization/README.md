@@ -22,6 +22,7 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | The sharp Gaussian homogenization constant | [Hexagon 2612.05537](https://hexagonmath.org/2612.05537) | [PDF](gaussian/hexagon/gaussian.pdf) · [TeX](gaussian/hexagon/gaussian.tex) · [Certificate review](gaussian/audit/) |
 | The two-source Poisson homogenization constant | Revised research note | [PDF](poisson/two/poisson-two-revised.pdf) · [Checks](poisson/two/) |
 | Poisson homogenization with one unrestricted source | Research note, computer-assisted | [PDF](poisson/one-exception/poisson-one-exception.pdf) · [Checks](poisson/one-exception/) |
+| Poisson homogenization with several one-sided sources | Research note, computer-assisted | [PDF](poisson/one-sided/poisson-one-sided.pdf) · [Checks](poisson/one-sided/) |
 
 ## Results and open questions
 
@@ -38,6 +39,7 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | Exponential, arbitrary rates | Two | $c_2=2e^2/(e^2+8)$ |
 | Poisson | Two | $c_2=0.907678204167848\ldots$ |
 | Poisson | At least three, under [either sufficient condition](poisson/) | $D>0.908H_{\rm lab}$ for $D>0$ |
+| Poisson | At least three, two or more one-sided, [rate conditions](poisson/) | $D>0.908H$ |
 
 Whether the two-source Poisson constant holds for all source counts is open. The [Poisson notes](poisson/) give the rate conditions, the argument with one unrestricted source and instructions for replaying both sets of checks.
 
