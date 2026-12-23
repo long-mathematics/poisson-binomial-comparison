@@ -1,0 +1,9 @@
+import DeletionMixture
+
+#print axioms RealRooted.strictInterl_self_X_sub_C_mul
+#print axioms RealRooted.StrictInterl.weightedSum_right_of_nonneg
+#print axioms RealRooted.StrictInterl.C_mul_right
+#print axioms RealRooted.StrictInterl.refl
+#print axioms DeletionMixtureAudit.bernoulliDeletionMixture_strictInterl
+#print axioms DeletionMixtureAudit.bernoulliDeletionMixture_normalized
+#print axioms DeletionMixtureAudit.bernoulliDeletionMixture_harperInputs

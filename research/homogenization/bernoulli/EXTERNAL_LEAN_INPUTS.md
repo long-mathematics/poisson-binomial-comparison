@@ -48,15 +48,21 @@ proves real-rootedness of an appropriate nonnegative weighted family with a
 common interleaver, positive leading coefficients and a positive weight. The
 full Bernoulli product is a candidate common interleaver for its one-factor-
 deleted products; a constant factor needs the reflexive interlacing case.
-Applying these results still requires a Lean bridge for the deletion family
-and verification of all hypotheses. These external statements were inspected,
-but have not yet been replayed or axiom-audited here.
+The separate [RealRooted replay](realrooted-replay/) applies these results to
+the single-factor deletion family with nonnegative weights and at least one
+positive weight, including constant factors and repeated roots. The theorem
+and the external declarations it uses compiled in Lean 4.36 and reported only
+`propext`, `Classical.choice`, and `Quot.sound` under `#print axioms`. The
+replay also proves nonnegative coefficients and value one for normalized
+weights, assembling Harper's hypotheses. The remaining bridge must identify
+the polynomial's coefficients with the random-deletion law and apply Harper's
+factorization.
 
 ## Remaining gaps and versions
 
 The external fixed-mean results apply to a single lower-tail CDF. They do not
 directly establish the paper's weighted two-adjacent-atoms endpoint comparison,
-the random-deletion real-rootedness step, or the threshold-specific `8/9`
+the random-deletion probability-law bridge, or the threshold-specific `8/9`
 estimates. Those remain open in this development.
 
 The project now targets Lean/mathlib 4.36.0, matching the external release

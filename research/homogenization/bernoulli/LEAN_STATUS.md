@@ -49,6 +49,11 @@ replayed Hoeffding comparison and identifies the work needed to reuse it.
   `H ≤ V` in the paper's straddling-means case, including strictness of the
   `8/9` bound when `H > 0`. It is not part of the default build and does not
   prove the full `8/9` bound.
+- The separate [RealRooted replay](realrooted-replay/) proves that a
+  nonnegative, nonzero weighted mixture of single-factor deletion polynomials
+  is real-rooted, including repeated roots and constant factors. For normalized
+  weights it also proves nonnegative coefficients and value one, supplying
+  Harper's hypotheses. The bridge to the deleted-sum law remains to be checked.
 - `HomogenizationTwoDimensional` proves the exact homogenized distance formula
   for ordered pairs, the midpoint product-deviation bound, and the original-TV
   max lower bound used by the independent two-coordinate check. It does not
