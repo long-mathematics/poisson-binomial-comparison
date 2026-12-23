@@ -6,6 +6,7 @@ import PoissonBinomialComparison.HomogenizationBridge
 import PoissonBinomialComparison.HomogenizationSharpness
 import PoissonBinomialComparison.HomogenizationAdjacentArithmetic
 import PoissonBinomialComparison.HomogenizationReduction
+import PoissonBinomialComparison.HomogenizationTwoDimensional
 
 -- Run `lake env lean scripts/AuditHomogenization.lean` after `lake build`.
 -- Inspect the reported axioms: the expected set is a subset of
@@ -30,3 +31,5 @@ import PoissonBinomialComparison.HomogenizationReduction
 #print axioms PoissonBinomialComparison.adjacentAtom_firstStep_identity
 #print axioms PoissonBinomialComparison.adjacentAtom_firstStep_nonneg
 #print axioms PoissonBinomialComparison.eightNinthsHomogenizationBound_of_ordered
+#print axioms PoissonBinomialComparison.homogenizedProductTV_two_formula
+#print axioms PoissonBinomialComparison.midpoint_product_deviation_bound

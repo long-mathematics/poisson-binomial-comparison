@@ -4,6 +4,8 @@ The [paper](bernoulli-homogenization.tex) states the unrestricted inequality
 `V ≥ (8/9)H`, its strictness when `H > 0`, and sharpness. The Lean work in
 this ledger is a partial formalization. In particular, neither the general
 inequality nor its general strictness has been proved in Lean here.
+An [independent two-coordinate check](TWO_DIMENSIONAL_AUDIT.md) gives a
+non-strict paper-and-pencil proof; it is not a formal proof of that case.
 
 ## Checked components
 
@@ -34,6 +36,9 @@ inequality nor its general strictness has been proved in Lean here.
 - `HomogenizationAdjacentArithmetic` checks the displayed rational identity
   and its nonnegativity for the first discrete-convexity step in the
   two-adjacent-atoms argument. It does not prove that argument's lemma.
+- `HomogenizationTwoDimensional` proves the exact homogenized distance formula
+  for ordered pairs and the midpoint product-deviation bound used by the
+  independent two-coordinate check. It does not yet prove the `8/9` bound.
 
 ## Audit of the order reduction
 
