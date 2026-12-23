@@ -38,6 +38,10 @@ replayed Hoeffding comparison and identifies the work needed to reuse it.
 - `HomogenizationAdjacentArithmetic` checks the displayed rational identity
   and its nonnegativity for the first discrete-convexity step in the
   two-adjacent-atoms argument. It does not prove that argument's lemma.
+- `FixedMeanAdjacentAtoms` proves that every feasible fixed mean admits a
+  minimizer of a weighted adjacent-atom objective whose interior parameters are
+  all equal. It does not establish the paper's further reduction to two
+  endpoint candidates.
 - `HomogenizationTwoDimensional` proves the exact homogenized distance formula
   for ordered pairs, the midpoint product-deviation bound, and the original-TV
   max lower bound used by the independent two-coordinate check. It does not

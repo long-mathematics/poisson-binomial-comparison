@@ -13,7 +13,7 @@ an edge into its row. Named results are tracked separately from their components
 ## Completion and validation
 
 The project was subsequently ported to Lean/mathlib 4.36.0. On 2026-12-23,
-`lake build` and the project source audit passed, and the 24 homogenization
+`lake build` and the project source audit passed, and the homogenization
 declarations listed in `scripts/AuditHomogenization.lean` reported only the
 standard Lean axioms. The build emits module-system import warnings for older
 files. The 4.34 checks below are the historical audit of the original manuscript;
