@@ -6,6 +6,8 @@ this ledger is a partial formalization. In particular, neither the general
 inequality nor its general strictness has been proved in Lean here.
 An [independent two-coordinate check](TWO_DIMENSIONAL_AUDIT.md) gives a
 non-strict paper-and-pencil proof; it is not a formal proof of that case.
+The [external-input audit](EXTERNAL_LEAN_INPUTS.md) records an independently
+replayed Hoeffding comparison and identifies the work needed to reuse it.
 
 ## Checked components
 
