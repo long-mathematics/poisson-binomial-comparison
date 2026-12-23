@@ -1,5 +1,6 @@
 import PoissonBinomialComparison.Tail
 import PoissonBinomialComparison.Homogenization
+import PoissonBinomialComparison.Reflection
 import TauCeti.Probability.Distributions.PoissonBinomial.Cdf
 import TauCeti.Probability.Distributions.Binomial.Cdf
 import PaperLib.Probability.Distributions.PoissonBinomialExtremal.HoeffdingBound
@@ -105,6 +106,72 @@ theorem pbTail_le_constMean_of_mean_le_threshold
     _ ≤ 1 - (ProbabilityTheory.binomial (Fintype.card (Fin n)) r).real (Set.Iic k) := by
       linarith [hHoeffding]
     _ = pbTail (fun _ : Fin n ↦ parameterMean p) (k + 1) := htailMean.symm
+
+/-- The reflected Hoeffding comparison: if the mean lies at or above the
+threshold, the heterogeneous upper tail dominates the homogeneous one. -/
+theorem constMean_pbTail_le_of_threshold_le_mean
+    (p : Fin n → ℝ) (hp : ValidParameters p) (hn : 0 < n) {k : ℕ}
+    (hk : k < n) (hmean : ((k + 1 : ℕ) : ℝ) ≤ ∑ i, p i) :
+    pbTail (fun _ : Fin n ↦ parameterMean p) (k + 1) ≤ pbTail p (k + 1) := by
+  let pc : Fin n → ℝ := fun i ↦ 1 - p i
+  have hpc : ValidParameters pc := by
+    intro i
+    dsimp [pc]
+    constructor <;> linarith [(hp i).1, (hp i).2]
+  have hk' : n - (k + 1) < n := by omega
+  have hsum : ∑ i, pc i = (n : ℝ) - ∑ i, p i := by
+    simp [pc, Finset.sum_sub_distrib]
+  have hmean' : (∑ i, pc i) ≤ ((n - (k + 1) : ℕ) : ℝ) := by
+    rw [hsum, Nat.cast_sub (by omega : k + 1 ≤ n)]
+    exact sub_le_sub_left hmean _
+  have hmeanpc : parameterMean pc = 1 - parameterMean p := by
+    unfold parameterMean
+    rw [hsum, sub_div, div_self (by exact_mod_cast hn.ne')]
+  have hc := pbTail_le_constMean_of_mean_le_threshold pc hpc hn hk' hmean'
+  have hidx : n + 1 - ((n - (k + 1)) + 1) = k + 1 := by omega
+  have hvalid : (n - (k + 1)) + 1 ≤ n + 1 := by omega
+  have hpcref := pbTail_complement p ((n - (k + 1)) + 1) hvalid
+  have hmref := pbTail_complement (fun _ : Fin n ↦ parameterMean p)
+    ((n - (k + 1)) + 1) hvalid
+  rw [hidx] at hpcref hmref
+  change pbTail (fun i ↦ 1 - p i) ((n - (k + 1)) + 1) = _ at hpcref
+  rw [hmeanpc] at hc
+  rw [hpcref, hmref] at hc
+  linarith
+
+/-- In the manuscript's straddling-means case, a maximizing homogeneous
+threshold yields the stronger comparison `H ≤ V`. -/
+theorem homogenizedProductTV_le_of_straddling_threshold
+    (p q : Fin n → ℝ) (hp : ValidParameters p) (hq : ValidParameters q)
+    (hn : 0 < n) {k : ℕ} (hk : k < n)
+    (hqmean : (∑ i, q i) ≤ (k : ℝ))
+    (hpmean : ((k + 1 : ℕ) : ℝ) ≤ ∑ i, p i)
+    (hactive : homogenizedProductTV p q =
+      tailDiff (fun _ : Fin n ↦ parameterMean p)
+        (fun _ ↦ parameterMean q) (k + 1)) :
+    homogenizedProductTV p q ≤ productTV p q := by
+  have hqtail := pbTail_le_constMean_of_mean_le_threshold q hq hn hk hqmean
+  have hptail := constMean_pbTail_le_of_threshold_le_mean p hp hn hk hpmean
+  have htest := tailDiff_le_productTV p q (k + 1)
+  rw [hactive]
+  unfold tailDiff at htest ⊢
+  linarith
+
+/-- The `8/9` bound is strict in the straddling-means case whenever the
+homogenized distance is positive. -/
+theorem eightNinths_lt_productTV_of_straddling_threshold
+    (p q : Fin n → ℝ) (hp : ValidParameters p) (hq : ValidParameters q)
+    (hn : 0 < n) {k : ℕ} (hk : k < n)
+    (hqmean : (∑ i, q i) ≤ (k : ℝ))
+    (hpmean : ((k + 1 : ℕ) : ℝ) ≤ ∑ i, p i)
+    (hactive : homogenizedProductTV p q =
+      tailDiff (fun _ : Fin n ↦ parameterMean p)
+        (fun _ ↦ parameterMean q) (k + 1))
+    (hpos : 0 < homogenizedProductTV p q) :
+    (8 / 9 : ℝ) * homogenizedProductTV p q < productTV p q := by
+  have h := homogenizedProductTV_le_of_straddling_threshold p q hp hq hn hk
+    hqmean hpmean hactive
+  nlinarith
 
 end
 end PoissonBinomialComparison

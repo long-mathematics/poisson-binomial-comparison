@@ -14,8 +14,9 @@ states that the same-mean binomial CDF at `k` is at most the heterogeneous
 Poisson-binomial CDF when `S ≤ k < n`. The manuscript uses this comparison
 and its reflected counterpart. The optional replay identifies the external
 measure-based CDF with this repository's finite subset sums and proves the
-corresponding upper-tail comparison. The reflected comparison is not yet
-included in that replay.
+corresponding upper-tail comparison and its reflection. It also proves `H ≤ V`
+when the two means straddle a maximizing homogeneous threshold, as well as
+strictness of the `8/9` bound there when `H > 0`.
 
 On 2026-12-23, the exact three upstream `PoissonBinomialExtremal` source files
 from commit `73c76b4ba5589d4214cc55baeacc7d3984d29c86` were replayed in an

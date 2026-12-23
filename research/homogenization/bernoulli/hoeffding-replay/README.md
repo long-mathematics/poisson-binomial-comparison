@@ -35,9 +35,14 @@ pbTail p (k + 1) ≤ pbTail (fun _ : Fin n ↦ parameterMean p) (k + 1)
 The proof converts the project subset weights to TauCeti's `unitInterval`
 representation, identifies the upper tail with the complement of the lower
 CDF, and applies Hoeffding's homogeneous lower-tail extremal theorem.
+Reflection also proves the opposite comparison when the mean is above the
+threshold. If a maximizing homogeneous threshold separates the two means,
+`homogenizedProductTV_le_of_straddling_threshold` proves the stronger `H ≤ V`;
+`eightNinths_lt_productTV_of_straddling_threshold` proves the paper's strict
+`8/9` bound in that case whenever `H > 0`.
 
-`Check.lean` runs `#print axioms` on both the external theorem and the derived
-project theorem. The expected output is only Lean's standard axioms:
+`Check.lean` runs `#print axioms` on the external theorem and the derived
+project theorems. The expected output is only Lean's standard axioms:
 `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Pinned sources and attribution
