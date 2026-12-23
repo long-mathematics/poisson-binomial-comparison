@@ -40,8 +40,9 @@ replayed Hoeffding comparison and identifies the work needed to reuse it.
   two-adjacent-atoms argument. It does not prove that argument's lemma.
 - `FixedMeanAdjacentAtoms` proves that every feasible fixed mean admits a
   minimizer of a weighted adjacent-atom objective whose interior parameters are
-  all equal. It does not establish the paper's further reduction to two
-  endpoint candidates.
+  all equal. `AdjacentAtomDecomposition` identifies its count law as a
+  deterministic shift plus a homogeneous binomial block. Neither result
+  establishes the paper's further reduction to two endpoint candidates.
 - The separate [Hoeffding replay](hoeffding-replay/) connects an external
   same-mean CDF comparison to this project's upper-tail definition. It is not
   part of the default build and does not prove the full `8/9` bound.
