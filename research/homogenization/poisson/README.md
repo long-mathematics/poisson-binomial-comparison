@@ -10,6 +10,14 @@ The [revised proof](two/poisson-two-revised.pdf) gives the sharp two-source cons
 
 ## Three or more sources
 
+### Mixed triples with unequal slopes
+
+[Unequal likelihood slopes](unequal-slopes/unequal-slopes.pdf) proves $D\ge .908H_{\rm lab}$ for a triple with one arbitrary experiment. For the other two pairs set $x_i=(\lambda_i+\mu_i)/2$. Require both $x_i\in[5,32]$ and $\sum_i(\lambda_i-\mu_i)^2/x_i\le .01$. The upper bound on this **squared** quantity rises to $.04$ for a one-sided third source. The [certificate and replay](unequal-slopes/) cover all signs and ratios of the two directions. Larger changes and rates outside the window remain open when the other tests here do not apply.
+
+[Intermediate rates](intermediate/poisson-intermediate.pdf) proves $D\ge .909H_{\rm lab}$ for triples when each changing pair has geometric mean at least 2.4. It also gives $D\ge .909H_+$ for $(0,t),(a,b),(a,b)$ with $\min(a,b)\le1681$, where $H_+$ reveals labels only at positive counts. The [verification files](intermediate/) cover the finite changes and the Fourier estimates. The one-exception result below covers the repeated-pair family above 1681 at coefficient .908.
+
+### One unrestricted experiment
+
 [Poisson homogenization with one unrestricted source](one-exception/poisson-one-exception.pdf) proves $D>0.908H_{\rm lab}$ for $D>0$ under either of two sufficient conditions. Choose any one source to exempt and index it first. Ignore unchanged pairs in both tests.
 
 1. **Log gaps.** Put $s^2=\sum_{i=2}^n(\sqrt{\lambda_i}-\sqrt{\mu_i})^2$. Each remaining pair has positive endpoints and its absolute log ratio is at most $s/30$. The test is vacuous if no changing pair remains.
