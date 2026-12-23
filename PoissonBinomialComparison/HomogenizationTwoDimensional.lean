@@ -107,6 +107,36 @@ theorem midpoint_product_deviation_bound {d0 d1 c0 c1 : ℝ}
   rw [hsym]
   nlinarith
 
+/-- The two absolute-value terms in the original product TV dominate both
+the mean increment discrepancy and half the gap imbalance. -/
+theorem productTV_two_max_lower_bound {p q : Fin 2 → ℝ}
+    (h : AdmissiblePair p q) :
+    meanGap p q / 2 +
+      max |meanGap p q / 2 - (p 0 * p 1 - q 0 * q 1)|
+        (|(p 0 - q 0) - (p 1 - q 1)| / 2) ≤ productTV p q := by
+  let d0 : ℝ := p 0 - q 0
+  let d1 : ℝ := p 1 - q 1
+  let g : ℝ := p 0 * p 1 - q 0 * q 1
+  have hgap : meanGap p q = d0 + d1 := by
+    simp [meanGap, Fin.sum_univ_two, d0, d1]
+    ring
+  have hadd := abs_add_le (d0 - g) (d1 - g)
+  have hsub := abs_sub (d0 - g) (d1 - g)
+  have heq : (d0 - g) + (d1 - g) = 2 * ((d0 + d1) / 2 - g) := by ring
+  have habs : |(d0 - g) + (d1 - g)| = 2 * |(d0 + d1) / 2 - g| := by
+    rw [heq, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  have hdiff : (d0 - g) - (d1 - g) = d0 - d1 := by ring
+  rw [habs] at hadd
+  rw [hdiff] at hsub
+  rw [productTV_two_eq_abs h, hgap]
+  change (d0 + d1) / 2 +
+      max |(d0 + d1) / 2 - g| (|d0 - d1| / 2) ≤
+      (d0 + d1) / 2 + (|d0 - g| + |d1 - g|) / 2
+  have hmax : max |(d0 + d1) / 2 - g| (|d0 - d1| / 2) ≤
+      (|d0 - g| + |d1 - g|) / 2 := by
+    apply max_le <;> linarith
+  linarith
+
 end
 
 end PoissonBinomialComparison

@@ -37,8 +37,10 @@ non-strict paper-and-pencil proof; it is not a formal proof of that case.
   and its nonnegativity for the first discrete-convexity step in the
   two-adjacent-atoms argument. It does not prove that argument's lemma.
 - `HomogenizationTwoDimensional` proves the exact homogenized distance formula
-  for ordered pairs and the midpoint product-deviation bound used by the
-  independent two-coordinate check. It does not yet prove the `8/9` bound.
+  for ordered pairs, the midpoint product-deviation bound, and the original-TV
+  max lower bound used by the independent two-coordinate check. It does not
+  yet prove the `8/9` bound. `HomogenizationScalarComparison` checks the final
+  scalar comparison; the remaining task is to assemble these components.
 
 ## Audit of the order reduction
 
