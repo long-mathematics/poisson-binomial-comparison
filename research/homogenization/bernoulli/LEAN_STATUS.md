@@ -17,10 +17,17 @@ inequality nor its general strictness has been proved in Lean here.
 - `HomogenizationKernel` proves contraction of finite signed mass by a
   stochastic kernel and constructs the independent Bernoulli resampling
   channel, including its contraction theorem for Boolean outcome vectors.
+- `HomogenizationBridge` identifies Boolean and subset product TV and proves
+  the positive-gap reduction to an ordered pair with the same means and no
+  larger product TV.
 - `HomogenizationExtremal` proves that the paper's two-coordinate rational
   function is at least `8/9`, with equality at `1/2`, and verifies the
   simplification of the original function on its stated domain. This scalar
   minimum alone does not prove the product comparison.
+- `HomogenizationSharpness` proves the two-coordinate example has
+  `V = 2ε/3` and `H = 3ε/4 − ε²/4`, and its ratio tends to `8/9` as
+  `ε` tends to zero. It proves no uniform two-coordinate coefficient can
+  exceed `8/9`; this is the sharpness direction only.
 
 ## Audit of the order reduction
 
@@ -31,16 +38,17 @@ resamples from `Bernoulli(qᵢ)` fixes the lower law and maps the upper law to
 the product with parameters `qᵢ + tᵢ(pᵢ - qᵢ)`. These are ordered above
 `q`, preserve the original upper sum, and remain in `[0,1]`; a common channel
 contracts total variation. The construction also covers `qᵢ = 0` or `1`.
-When `Δ = 0`, the averaged laws agree. Exchanging the laws handles negative
-gaps. This is a hand audit of the reduction, not a verification of the rest
-of the paper. The Lean declarations above separately formalize the vector and
-Boolean-channel ingredients; see their statements for their exact scope.
+Lean checks this positive-gap reduction for the original product TV. When
+`Δ = 0`, Lean also checks that the averaged laws agree. Exchanging the laws
+handles negative gaps on paper; a formal theorem assembling all three cases
+as a conditional implication remains to be written. This is not a verification
+of the rest of the paper.
 
 ## Remaining work
 
-The next steps are to assemble and check the reduction against the repository's
-subset representation of product TV, formalize the ordered inequality and
-strictness, and establish sharpness. The paper's random-deletion construction,
+The next steps are to assemble the conditional ordered-to-unrestricted
+implication and formalize the ordered inequality and strictness. The paper's
+random-deletion construction,
 two-adjacent-atoms lemma, extreme- and interior-threshold bounds, and their
 boundary cases are not covered by the declarations listed above. No complete
 independent audit of the paper is claimed.
@@ -48,6 +56,7 @@ independent audit of the paper is claimed.
 ## Reproduction
 
 Use the Lean and mathlib versions pinned at the repository root. Build the
-modules with `lake build` and run `python3 -B scripts/audit_lean.py`. A source
-scan is not a substitute for checking the axioms of the resulting declarations
-or comparing their statements with the paper.
+modules with `lake build`, run `python3 -B scripts/audit_lean.py`, and inspect
+the output of `lake env lean scripts/AuditHomogenization.lean`. A source scan
+is not a substitute for checking declaration axioms or comparing statements
+with the paper.

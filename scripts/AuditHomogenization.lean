@@ -2,6 +2,8 @@ import PoissonBinomialComparison.Homogenization
 import PoissonBinomialComparison.HomogenizationOrder
 import PoissonBinomialComparison.HomogenizationKernel
 import PoissonBinomialComparison.HomogenizationExtremal
+import PoissonBinomialComparison.HomogenizationBridge
+import PoissonBinomialComparison.HomogenizationSharpness
 
 -- Run `lake env lean scripts/AuditHomogenization.lean` after `lake build`.
 -- Inspect the reported axioms: the expected set is a subset of
@@ -17,3 +19,9 @@ import PoissonBinomialComparison.HomogenizationExtremal
 #print axioms PoissonBinomialComparison.twoCoordinateExtremeRatio_eq_original
 #print axioms PoissonBinomialComparison.eight_ninths_le_twoCoordinateExtremeRatio
 #print axioms PoissonBinomialComparison.twoCoordinateExtremeRatio_half
+#print axioms PoissonBinomialComparison.booleanProductTV_eq_productTV
+#print axioms PoissonBinomialComparison.exists_ordered_productTV_reduction
+#print axioms PoissonBinomialComparison.sharpness_homogenizedProductTV_eq
+#print axioms PoissonBinomialComparison.sharpness_ratio
+#print axioms PoissonBinomialComparison.sharpness_ratio_tendsto_eight_ninths
+#print axioms PoissonBinomialComparison.any_uniform_twoCoordinate_coefficient_le_eight_ninths

@@ -76,3 +76,5 @@ import PoissonBinomialComparison.Homogenization
 import PoissonBinomialComparison.HomogenizationKernel
 import PoissonBinomialComparison.HomogenizationOrder
 import PoissonBinomialComparison.HomogenizationExtremal
+import PoissonBinomialComparison.HomogenizationBridge
+import PoissonBinomialComparison.HomogenizationSharpness
