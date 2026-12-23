@@ -1,7 +1,7 @@
 # External Lean inputs for Bernoulli homogenization
 
 These are candidate dependencies, not claims that the `8/9` comparison is
-already formalized. The current project remains pinned to Lean 4.34.0; no
+already formalized. The current project is pinned to Lean 4.36.0; no
 external theorem below is imported into its build yet.
 
 ## Hoeffding comparison
@@ -43,8 +43,7 @@ directly establish the paper's weighted two-adjacent-atoms endpoint comparison,
 the random-deletion real-rootedness step, or the threshold-specific `8/9`
 estimates. Those remain open in this development.
 
-An isolated port of the current project to Lean/mathlib 4.36.0 built after
-compatibility edits; this has not been merged or connected to the external
-library. The [current formal-papers release](https://github.com/google-deepmind/formal-papers/tree/bad099820035dac0f20e8ee86ef297a3174c1c3e)
-uses Lean 4.37.0. A version upgrade should be decided after testing the target
-toolchain, its dependency integration and the representation bridge together.
+The project now targets Lean/mathlib 4.36.0, matching the external release
+replayed above. It has not yet been connected to the external library. The
+[current formal-papers release](https://github.com/google-deepmind/formal-papers/tree/bad099820035dac0f20e8ee86ef297a3174c1c3e)
+uses Lean 4.37.0; the 4.36.0 release remains available at the pinned commit above.

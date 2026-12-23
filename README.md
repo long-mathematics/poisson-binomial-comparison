@@ -46,9 +46,9 @@ appendix. The
 record of theorem coverage, manuscript correspondence, and final validation;
 the module guide below gives the principal entry points.
 
-- Lean: `leanprover/lean4:v4.34.0`, pinned in `lean-toolchain`.
-- mathlib: release `v4.34.0`, pinned to commit
-  `5ed2965256430c3649e86755f9576b54eca72435` in `lakefile.toml`.
+- Lean: `leanprover/lean4:v4.36.0`, pinned in `lean-toolchain`.
+- mathlib: release `v4.36.0`, pinned to commit
+  `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` in `lakefile.toml`.
 - `lake-manifest.json` locks all resolved dependency revisions.
 
 With [elan](https://lean-lang.org/install/) installed, run from the repository root:
@@ -66,6 +66,10 @@ module, for example:
 ```sh
 lake build PoissonBinomialComparison.GlobalHomogeneity
 ```
+
+The 4.36 build succeeds with warnings that older project files import mathlib
+modules without adopting Lean's newer module system. The warnings do not report
+unproved declarations; migrating the project files to that system is separate work.
 
 All declarations live in the `PoissonBinomialComparison` namespace. The library
 entry point is [PoissonBinomialComparison.lean](PoissonBinomialComparison.lean).
