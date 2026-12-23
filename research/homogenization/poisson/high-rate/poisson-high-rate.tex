@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\E}{\mathbb E}\newcommand{\Poi}{\operatorname{Poi}}\newcommand{\Hl}{H_{\rm lab}}\renewcommand{\Re}{\operatorname{Re}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\title{Poisson homogenization at high rates}
+\author{Christopher D. Long}\date{22 December 2026\\[2pt]\small Research draft, computer-assisted}
+\begin{document}\maketitle
+\begin{abstract}
+Let $D$ be the total variation distance between two products of $n$ Poisson laws and $H$ the distance after homogenization. If every source whose two rates differ satisfies $\sqrt{\lambda_i\mu_i}\ge R$ with $R\ge5/2$, then $H\le(1+.26/R)D$, for every $n$. In particular the two-source constant $c_2=.907678\ldots$ is a valid lower bound for $D/H$ when $\sqrt{\lambda_i\mu_i}\ge2.56$ for every such source. The proof compares each word with its symmetrization and uses H\"older's inequality to reduce any number of sources to one.
+\end{abstract}
+\section{Statement}
+Let $(\lambda_i,\mu_i)$, $1\le i\le n$, be the pairs of rates. A source is \emph{changing} if $\lambda_i\ne\mu_i$. Let $\Hl\ge H$ be the distance when the sampled indices are revealed.
+\begin{thm}\label{main} Let $R\ge5/2$ and suppose $\sqrt{\lambda_i\mu_i}\ge R$ for every changing source. Then
+\[ H\le\Hl\le\Bigl(1+\frac{.26}R\Bigr)D .\]
+\end{thm}
+There is no condition on unchanged sources, on $n$, or on the ratios $\lambda_i/\mu_i$. Since $1+.26/2.56<1/c_2$, we obtain:
+\begin{cor} A counterexample to $D\ge c_2H$ has a changing source with $\sqrt{\lambda_i\mu_i}<2.56$.\end{cor}
+
+\section{Symmetrization}
+Unchanged sources do not affect the distance of a word, so index only changing sources. Put $m_i=\sqrt{\lambda_i\mu_i}$, $h_i=\frac12\log(\lambda_i/\mu_i)$ and $d\nu=dt/(\pi(1+t^2))$ on $\mathbb R$. Since $\int e^{itx/2}d\nu=e^{-|x|/2}$, we have $\min(p,q)=\int\Re p^{(1+it)/2}q^{(1-it)/2}\,d\nu$. The transform of one source is $e^{\ell_{m,h}(t)}$ with
+\[ \ell_{m,h}(t)=-m(\cosh h-\cos th)+im(\sin th-t\sinh h).\]
+For $N\in[0,\infty)^n$ put $L_N=\sum_iN_i\ell_{m_i,h_i}$ and
+\[ \Phi(N)=1-\int\Re e^{L_N}d\nu,\qquad \Psi(N)=1-\int e^{\Re L_N}d\nu .\]
+As $N_i$ independent copies of source $i$ are equivalent to one source with rates $N_i\lambda_i,N_i\mu_i$, a word with label counts $N$ has distance $\Phi(N)$. Thus $D=\Phi(\mathbf 1)$ and $\Hl=\E\Phi(N)$ for multinomial $N$ with $\E N=\mathbf 1$. The function $\Psi$ is concave, because $N\mapsto e^{\Re L_N}$ is the exponential of a linear function, and $\Psi\le\Phi$.
+\begin{lem}\label{word} If $m_i\ge R\ge5/2$ for all $i$, then $\Phi(N)\le(1+.26/R)\Psi(N)$ for every $N\in\mathbb Z_{\ge0}^n$.\end{lem}
+Theorem \ref{main} follows: $\Hl=\E\Phi(N)\le(1+.26/R)\E\Psi(N)\le(1+.26/R)\Psi(\mathbf 1)\le(1+.26/R)D$.
+
+\section{Reduction to one source}
+Fix $N\ne0$, drop the sources with $N_i=0$ and write $m_i$ for $N_im_i$. This keeps $m_i\ge R$. Let
+\[ s^2=\sum_im_ih_i^2,\qquad \alpha_i=\frac{m_ih_i^2}{s^2},\qquad M_i=\frac{s^2}{h_i^2}\ge m_i\ge R .\]
+Then $\sum\alpha_i=1$ and $\alpha_iM_i=m_i$. Therefore
+\begin{equation}\label{split} L=\sum_i\ell_{m_i,h_i}=\sum_i\alpha_iL_i,\qquad L_i=\ell_{M_i,h_i},\qquad M_ih_i^2=s^2 .\end{equation}
+Each $L_i$ belongs to a \emph{single} source with mass at least $R$ and with the \emph{same} $s$. For every weight $w\ge0$, H\"older's inequality gives
+\begin{equation}\label{holder}\int e^{\Re L}w\,d\nu\le\prod_i\Bigl(\int e^{\Re L_i}w\,d\nu\Bigr)^{\alpha_i}\le\max_i\int e^{\Re L_i}w\,d\nu .\end{equation}
+\paragraph{Phase.} We have $|h_i|\le s\rho$ with $\rho=R^{-1/2}$. Put $C=C(s\rho)$, where $C(h)=6(\sinh h-h)/h^3$ is increasing. For $t\ge0$, using $0\le x-\sin x\le x^3/6$ for $x\ge0$,
+\[ |\operatorname{Im}L_i|=M_i\bigl[t(\sinh|h_i|-|h_i|)+(t|h_i|-\sin t|h_i|)\bigr]\le\frac{M_i|h_i|^3}6(Ct+t^3)\le T(t):=\frac{\rho s^3}6\,t(C+t^2).\]
+By \eqref{split} the same bound holds for $\operatorname{Im}L$. With $w=\min(2,T^2/2)$ this gives $\Phi-\Psi=\int e^{\Re L}(1-\cos\operatorname{Im}L)\,d\nu\le\int e^{\Re L}w\,d\nu$. The weight $w$ depends only on $s$ and $R$. Applying \eqref{holder} with this $w$ and with $w=1$ reduces both integrals to single sources.
+\paragraph{Rescaling.} Put $u=st$, $x_i=M_i^{-1/2}\in(0,\rho]$ and $E_x(u)=(1-\cos xu)/x^2$. As $M_i(\cosh h_i-1)\ge s^2/2$, we have $\Re L_i\le-s^2/2-E_{x_i}(u)$. For fixed $u$, $E_x(u)$ decreases in $x$ while $xu\le2\pi$. Put $V=\pi/\rho$ and
+\[ R_*=\sup_{0<x\le\rho}\int_V^\infty e^{-E_x(u)}\frac{du}{u^2},\qquad
+ \mathcal N=\int_0^Ve^{-E_\rho(u)}\frac{w}{s^2+u^2}\,du+2R_*,\]
+\[ \mathcal I=\int_0^V\frac{1-e^{-E_\rho(u)}}{s^2+u^2}\,du+\int_V^\infty\frac{du}{s^2+u^2}-R_* .\]
+Then
+\[ \Phi-\Psi\le\frac{2s}\pi e^{-s^2/2}\mathcal N,\qquad \Psi\ge1-e^{-s^2/2}+\frac{2s}\pi e^{-s^2/2}\mathcal I ,\]
+and Lemma \ref{word} follows from the inequality in the single variable $s$
+\begin{equation}\label{I}\tag{I}\mathcal N\le\frac{.26}R\Bigl[\frac{\pi(e^{s^2/2}-1)}{2s}+\mathcal I\Bigr].\end{equation}
+Alternatively, $\Psi\ge1-e^{-s^2/2}$ and $\Phi\le1$ suffice when $1/(e^{s^2/2}-1)\le.26/R$.
+
+\section{The certificate}
+The program \texttt{certify.cpp} proves \eqref{I}. Every comparison is decided in Arb ball arithmetic (FLINT 3, 96 bits).
+\paragraph{Finitely many $R$.} The class of words shrinks as $R$ grows. So $\Phi\le(1+.26/R_{k+1})\Psi$, proved for all words with masses at least $R_k$, gives the lemma for all $R\in[R_k,R_{k+1}]$. This is done for $89$ values from $5/2$ to $1000$.
+\paragraph{Integrals.} All sums use endpoint values of monotone factors. On $[0,V]$, $e^{-E_\rho}$ and $(1-e^{-E_\rho})/u^2$ decrease in $u$. The function $u^2(Cs^2+u^2)^2/(s^2+u^2)$ increases in $u$ and in $s$, since $1\le C<2$. This gives bounds on whole intervals $[s_0,s_1]$. For $u\ge14$ we use $E_\rho\ge2u^2/\pi^2$, valid for $\rho u\le\pi$. For $R_*$, folding the periods of $\cos$ gives
+\[ \int_V^\infty e^{-E_x}\frac{du}{u^2}=x\int_{xV}^\pi e^{-(1-\cos y)/x^2}\frac{dy}{y^2}+x\int_0^\pi e^{-(1-\cos y)/x^2}K(y)\,dy,\quad K(y)=\frac1{4\sin^2(y/2)}-\frac1{y^2}.\]
+Here $K(y)=\sum_{k\ne0}(y+2\pi k)^{-2}$ increases on $[0,\pi]$. The second term increases in $x$. The first is bounded by $e^{-2R}/V$ for all $x\le\rho$, and on ten short intervals of $x$ near $\rho$ it is computed.
+\paragraph{All $R\ge1000$.} Dividing by $\rho^2$ and dropping the minimum in $w$, the left side of \eqref{I} is at most
+\[ \rho^2\Bigl[\int_0^{\pi/\rho}e^{-E_\rho}\frac{u^2(Cs^2+u^2)^2}{72(s^2+u^2)}du+\frac{2R_*}{\rho^2}\Bigr].\]
+For $u\le12$ both terms are bounded by their values at $R=1000$. For $u\ge12$ we use $E_\rho\ge2u^2/\pi^2$. This proves \eqref{I} for $s\le4$. For $4\le s\le\sqrt R$ we have $C\le C(1)$, and
+\[ \frac{\Phi-\Psi}{\Psi}\le\rho^2\,\frac{(2/\pi)s\,e^{-s^2/2}\bigl[C(1)^2(1.3s^2+4)/72+.22\bigr]}{1-e^{-s^2/2}},\]
+whose coefficient of $\rho^2$ decreases in $s$ and is below $.26$ at $s=4$. For $s\ge\sqrt R$, $1/(e^{s^2/2}-1)\le1/(e^{R/2}-1)<.26/R$.
+\paragraph{Result.} All tests passed on $1420$ intervals of $s$, in about ninety seconds on one core. Near $R=5/2$ the exact value of the bound is about $1+.2585/R$, so the constant $.26$ is close to the limit of this argument.\qed
+
+\section{Remarks}
+The bound improves the earlier requirement of rates above $1369$ or $1681$ when no source is exempted. It does not cover lists in which some changing source has $\sqrt{\lambda\mu}$ small, in particular a zero rate. In that range $\Hl$ itself is too large: the list $(0,t),(t,0),(r,r)$ has $D/\Hl\to9/14$ as $t\to0$, so a proof must use $H$ rather than $\Hl$. The largest single-source value of $\Phi/\Psi$ found numerically is $1.077$ for $m\ge2$ and $1.141$ for $m\ge3/2$. Hence the threshold $2.56$ might be lowered to about $2$, but not to $3/2$, by a sharper treatment of the same comparison.
+\end{document}

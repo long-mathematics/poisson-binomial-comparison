@@ -1,0 +1,9 @@
+R up to 2.9223
+R up to 6.1830
+R up to 37.1563
+R up to 353.7230
+grid: 89 values of R, PASS
+all R>=1000, s<=4: PASS
+large s: PASS
+cells 1420, least relative slack 1.26e-05
+ALL PASS
