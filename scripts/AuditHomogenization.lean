@@ -1,0 +1,19 @@
+import PoissonBinomialComparison.Homogenization
+import PoissonBinomialComparison.HomogenizationOrder
+import PoissonBinomialComparison.HomogenizationKernel
+import PoissonBinomialComparison.HomogenizationExtremal
+
+-- Run `lake env lean scripts/AuditHomogenization.lean` after `lake build`.
+-- Inspect the reported axioms: the expected set is a subset of
+-- propext, Classical.choice, and Quot.sound.
+#print axioms PoissonBinomialComparison.eightNinthsHomogenizationBound_zero
+#print axioms PoissonBinomialComparison.eightNinthsHomogenizationBound_one
+#print axioms PoissonBinomialComparison.strictEightNinthsHomogenizationBound_one
+#print axioms PoissonBinomialComparison.strict_eightNinths_homogenization_homogeneous
+#print axioms PoissonBinomialComparison.eightNinthsHomogenizationBound_of_meanGap_eq_zero
+#print axioms PoissonBinomialComparison.exists_mean_preserving_scaled_positive_gaps
+#print axioms PoissonBinomialComparison.finiteKernel_totalVariation_contraction
+#print axioms PoissonBinomialComparison.booleanProductTV_resampling_le
+#print axioms PoissonBinomialComparison.twoCoordinateExtremeRatio_eq_original
+#print axioms PoissonBinomialComparison.eight_ninths_le_twoCoordinateExtremeRatio
+#print axioms PoissonBinomialComparison.twoCoordinateExtremeRatio_half
