@@ -36,6 +36,18 @@ has not yet been replayed in the scratch audit. In particular, these theorems
 random-deletion mixture polynomial is real-rooted, including repeated-root and
 boundary cases.
 
+[RealRooted](https://github.com/PerAlexandersson/RealRooted/tree/a145860f9961af13764d8e9d4ecf38aa23d39c3a)
+also targets Lean 4.36. Its `strictInterl_self_X_sub_C_mul` says a nonzero
+real-splitting polynomial interlaces the product with a real linear factor;
+it does not assume simple roots. Its `StrictInterl.weightedSum_right_of_nonneg`
+proves real-rootedness of an appropriate nonnegative weighted family with a
+common interleaver, positive leading coefficients and a positive weight. The
+full Bernoulli product is a candidate common interleaver for its one-factor-
+deleted products; a constant factor needs the reflexive interlacing case.
+Applying these results still requires a Lean bridge for the deletion family
+and verification of all hypotheses. These external statements were inspected,
+but have not yet been replayed or axiom-audited here.
+
 ## Remaining gaps and versions
 
 The external fixed-mean results apply to a single lower-tail CDF. They do not
