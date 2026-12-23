@@ -12,7 +12,9 @@ The [revised proof](two/poisson-two-revised.pdf) gives the sharp two-source cons
 
 ### Mixed triples with unequal slopes
 
-[Unequal likelihood slopes](unequal-slopes/unequal-slopes.pdf) proves $D\ge .908H_{\rm lab}$ for a triple with one arbitrary experiment. For the other two pairs set $x_i=(\lambda_i+\mu_i)/2$. Require both $x_i\in[5,32]$ and $\sum_i(\lambda_i-\mu_i)^2/x_i\le .01$. The upper bound on this **squared** quantity rises to $.04$ for a one-sided third source, or if the third distance $d$ satisfies $d\le s/10$ or $d\ge 5s/2$, with $s$ the square root of that sum. The [certificate and replay](unequal-slopes/) cover all signs and ratios of the two directions. Larger changes and rates outside the window remain open when the other tests here do not apply.
+[Finite changes with unequal Poisson likelihood slopes](finite-changes/finite-changes.pdf) proves $D\ge .908H_{\rm lab}$ for any triple with two Poisson midpoints $x_i=(\lambda_i+\mu_i)/2$ in $[5,32]$ and an arbitrary third binary experiment. There is **no cutoff on the changes** and no relation required between the two slopes. A counterexample to two-source extremality among triples can therefore have at most one midpoint in this interval.
+
+The proof combines the [small-change theorem](unequal-slopes/unequal-slopes.pdf), a [finite comparison at all testing thresholds](finite-changes/) and the Poisson affinity bound. Both computer-assisted steps include replay instructions. The stronger labelled bound implies the comparison with labels shown only at positive counts.
 
 [Intermediate rates](intermediate/poisson-intermediate.pdf) proves $D\ge .909H_{\rm lab}$ for triples when each changing pair has geometric mean at least 2.4. It also gives $D\ge .909H_+$ for $(0,t),(a,b),(a,b)$ with $\min(a,b)\le1681$, where $H_+$ reveals labels only at positive counts. The [verification files](intermediate/) cover the finite changes and the Fourier estimates. The one-exception result below covers the repeated-pair family above 1681 at coefficient .908.
 
