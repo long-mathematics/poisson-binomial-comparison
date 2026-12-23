@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{11566A}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{ink}\small POISSON HOMOGENIZATION \quad / \quad RESEARCH NOTE}
+\rhead{\small 23 December 2026}\cfoot{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\E}{\mathbb E}
+\newcommand{\lab}{H_{\rm lab}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\head}[1]{\par\noindent{\Large\bfseries\color{ink}#1}\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{ink}\huge\bfseries Unequal likelihood slopes in\\[2pt] three-source Poisson homogenization\par}
+{\large Two intermediate rates and an unrestricted experiment\par}
+\medskip
+Take three independent binary experiments. Write $D$ for the total variation distance of their product laws. For $\lab$ choose three labels independently and uniformly with replacement, reveal them, and make fresh independent observations. Thus $\lab$ is the average of 27 word distances. For Poisson experiments, $H_+$ hides all labels at zero, and $H$ hides every label, so $H\le H_+\le\lab$.
+
+\begin{thm}[Computer-assisted]\label{main}
+Leave one experiment arbitrary. For the other two take Poisson pairs with means
+\[
+ (\lambda_1,\mu_1)=(x+xb/2,x-xb/2),\qquad
+ (\lambda_2,\mu_2)=(y+yc/2,y-yc/2).
+\]
+Suppose $5\le x,y\le32$. Put
+\[
+ s^2=xb^2+yc^2=\frac{(\lambda_1-\mu_1)^2}{x}+
+                         \frac{(\lambda_2-\mu_2)^2}{y}.
+\]
+Then $D\ge .908\lab$ whenever $s\le .10$. If the remaining pair is $(0,t)$ in either order, the conclusion holds for $s\le .20$, with no restriction on $t\ge0$. The same $.20$ cutoff holds for an arbitrary special pair of distance $d$ if $d\le s/10$ or $d\ge 5s/2$.
+\end{thm}
+The signs of $b,c$ are free. The log likelihood slopes are $2\operatorname{arctanh}(b/2)$ and $2\operatorname{arctanh}(c/2)$. The theorem imposes no bound on their ratio. For example the ordinary pairs $(6.08,5.92)$ and $(19.90,20.10)$ have $s^2=.16^2/6+.20^2/20<.01$. Any third pair is allowed, including $(.01,.03)$.
+
+The comparison excludes this region from a search below the two-source value $.9076782041\ldots$ in [1]. For an emerging source and an arbitrary direction at $(0,x,y)$ with $5<x,y<32$ it also proves the right-derivative comparison, by division by the perturbation parameter. The tangent certificate itself includes both endpoints. We leave arbitrary finite triples and the unrestricted two-source extremality question open.
+
+\textbf{Method.} The fully labelled inequality is useful on this particular rate window. A two-score reduction handles repeated draws of the unrestricted experiment. We certify inequalities homogeneous in the two ordinary directions and a likelihood offset, interpolating the two rates at a fixed count threshold. The last step uses a symmetric finite expansion and keeps the overlap gain in a word with three special labels.
+\newpage
+\head{1 \quad The two response functions}
+Write $C=.908$, $q=C/27$, $\alpha=1-6q$, $a=(1-13q)/2$, $b_* =7q/2$, $u=(1-C)/4=.023$. Thus $a/2-u=b_*$. For $i+j\le3$ let
+\[
+ Z_{ij}=b(ix-K)+c(jy-L),\quad
+ f_{ij}(w)=\tfrac12\E |Z_{ij}-w|,\quad R_{ij}(w)=\E(Z_{ij}-w)_+ ,
+\]
+where $K,L$ are independent Poisson counts of means $ix,jy$. Thus $f_{ij}=R_{ij}+w/2$. Define
+\begin{align*}
+ S&=f_{30}(0)+f_{03}(0)+3 f_{21}(0)+3 f_{12}(0),\\
+ A(w)&=\alpha f_{11}(w)-q[S+3 f_{20}(w)+3 f_{02}(w)+|w|/2],\\
+ B(w)&=q[3 f_{10}(w)+3 f_{01}(w)+|w|/2],\\
+ F(w)&=A(w)-B(2w)+2u|w|.
+\end{align*}
+These coefficients account for the six permutations, the eight words without a special label, the other six one-special words, the six two-special words and the all-special word. The latter will be split into a pair and a singleton. At $w\ge0$,
+\[
+ F(w)=(1-C)w+\alpha R_{11}(w)
+ -q[S+3R_{20}(w)+3R_{02}(w)+3R_{10}(2w)+3R_{01}(2w)] .
+\]
+
+\begin{lem}[Directional bounds]\label{dir}
+Throughout the rate square, for every $b,c,w\in\mathbb R$ and $s>0$,
+\[
+ F(w)\ge(.025s-.045|w|)_+,\qquad A(w)\ge s\,P(|w|/s),
+\]
+where $P(z)$ is the maximum of the seven lines $mz+d$ below.
+\[
+\begin{array}{c|rrrrrrr}
+ m&0&.08&.14&.18&.22&.25&a\\
+ d&.097&.073&.040&.005&-.040&-.082&-.141
+\end{array}
+\]
+Also $B(w)\le s\,Q(|w|/s)$ where $Q$ joins the following points linearly and continues with slope $b_*$.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ z&0&.2&.4&.6&.8&1&1.2&1.4&1.6&2&2.5&3\\
+ 1000 Q&58&65&76&91&109&130&151&172&194&239&297&355
+\end{array}
+\]
+\end{lem}
+Sections 4--5 give the proof of this lemma, including error bounds for the finite computations. No fit to a sample of directions is used in the comparison.
+\newpage
+\head{2 \quad Conditioning on two special scores}
+Let $X$ be the score of the arbitrary pair relative to its midpoint measure, so the first and second densities are $1+X/2,1-X/2$. Then $\E X=0$, $|X|\le2$, and its distance is $d=\E|X|/2$. Let $Y$ be an independent copy. No absolute continuity between the two hypotheses is required.
+
+Write $L(z)=\max(-1,\min(1,z/(.35s)))$ and define
+\[
+ G(v,w)=\frac{A(v)+A(w)}2-B(v+w)
+                +u[vL(w)+wL(v)] .
+\]
+The correction has expectation zero at $(X,Y)$. For $v,w$ of the same sign with both magnitudes at least $.35s$, convexity of $B$ gives
+\[
+ G(v,w)\ge \tfrac12[F(v)+F(w)].
+\]
+In all other cases
+\[
+ G(v,w)\ge .0055s. \tag{1}
+\]
+Indeed divide by $s$, put $h=|v|/s$, $k=|w|/s$, $\ell(h)=\min(h/.35,1)$, and $\sigma=\pm1$ for equal or opposite signs. The lower bound to check is
+\[
+ [P(h)+P(k)]/2+\sigma u[h\ell(k)+k\ell(h)]-Q(|h+\sigma k|).
+\]
+On rectangles cut out by $.35$ and the intersections of the lines defining $P$, this function is separately concave since $Q$ is convex nondecreasing. The minima occur at corners. Beyond 5 in either variable, keeping the other fixed, the slope is at least $a/2-u-b_*=0$. The rational calculation in \texttt{scalar.py} gives lower bounds $200163/29680000$ for opposite signs and $221/40000$ for equal signs with at least one small score. Thus the opposite-sign case has at least $.0067$, an extra $.0012$.
+
+Let $p\ge p'$ be the probabilities of the two events $X\ge.35s$, $X\le-.35s$, in descending order. Let $r=d/s$. Using only the larger same-sign block for the second summand below, independence and $\E X_+=\E X_-=d$ give
+\[
+ \frac{\E G(X,Y)}s\ge .0055(1-p^2-p'^2)+p(.025p-.045r)_+ . \tag{2}
+\]
+Also $1-p^2-p'^2\ge2p(1-p)\ge pd$ since the opposite sign has probability at least $d/2$.
+
+The distance $d_2$ of two special copies equals $\E|X+Y|/2$ by expansion. It is at least $d$ by projection and at least $2pd$ since cancellation costs at most $2d(1-p)$, by bounding the smaller magnitude on opposite signs by the magnitude in the more probable strong sign's direction and using independence. For three special copies, tensorizing common submeasures gives $d_3\le d_2+d-d_2d$.
+\newpage
+\head{3 \quad From scores to finite changes}
+Against the midpoint-rate Poisson product let $P,Q$ denote ordinary word densities under the first and second hypotheses. With $v^2=ixb^2+jyc^2$ put $U=Q-P$, $V=(P+Q)/2$. Then
+\[
+ \tfrac12\|U-Z_{ij}\|_1\le .052v^3,\qquad
+ \tfrac12\|V-1\|_1\le .089v^2\qquad(v\le\sqrt3/5). \tag{3}
+\]
+To verify this, let $p(t)$ be the density with displacement $t$ times the second hypothesis displacement, so $p(\pm1)=Q,P$. Direct summation gives $\E p(t)p(z)=\exp(tzv^2/4)$. The Taylor coefficients are orthogonal with squared norms $(v^2/4)^k/k!$ and $p'(0)=Z_{ij}/2$. The resulting $L^2$ bounds for the two left sides are $\sqrt{\sinh h-h}$ and $\sqrt{\cosh h-1}/2$, with $h=v^2/4\le.03$. Summing the tails geometrically gives (3).
+
+In a resampled word write $J=3-i-j$. We have
+\[
+ \E v^2=s^2,\quad \E v^4\le(5/3)s^4,\quad
+ \E v^3\le\sqrt{5/3}s^3,\quad \E Jv^2=2s^2/3.
+\]
+These follow by expanding the sums of three independent draws from $0,xb^2,yc^2$ and applying Cauchy--Schwarz. Also $\E[v\mid J=2]\le s/\sqrt2$.
+
+\textbf{Unrestricted special experiment.} In the original word the signed density is $U-XV$, so $D$ differs from $\E f_{11}(X)$ by at most $.052s^3+.178ds^2$. In a resampled word with $J=0,1,2$ the signed densities are
+\[
+ U,\qquad U-XV,\qquad (1+XY/4)U-(X+Y)V.
+\]
+The leading responses are $f_{ij}$ at $0,X,X+Y$ respectively. The odd and even errors cost at most $.052v^3+.178Jdv^2$ in expectation, since $1+XY/4\ge0$ has mean one. With $J=2$ the further term $XY Z_{ij}/4$ costs at most $d^2v/2$. For $J=3$ use $d_3\le d+d_2-d_2d$. Substituting all multiplicities, the two terms $d+d_2$ give the absolute-score terms in $A,B$. Keeping the six permutations exact, with the refinements below, gives
+\[
+ D-C\lab\ \ge\ \E G(X,Y)+q d^2\max(1,2p)
+       -s^3(.0905+.2126r+.059r^2) . \tag{4}
+\]
+\newpage
+\textbf{Error accounting for (4).} The series in (3) give the sharper constants $.0511,.08842$ for $h\le.03$. Indeed for $\sinh h-h$ majorize the series by $(h^3/6)/(1-h^2/20)$ and for $\cosh h-1$ by $(h^2/2)/(1-h^2/12)$. In a word with one ordinary draw, $\E|Z_{ij}|\le.82v$: for a Poisson mean $x\ge5$, the standardized absolute deviation is $2\sqrt x\,p_x(\lfloor x\rfloor)$ by summation. On each $[m,m+1]$ its maximum occurs at $m+1/2$. The lower Stirling bound on $m!$ and $(1+t)\log(1+t)-t\le t^2/2$ give $\sqrt{2/\pi}\exp(1/(8m))<.82$.
+
+Subtract the six permutations from both sides before bounding errors. This removes $2C/9$ from each of the original and sampled error weights for the odd and even terms. In order, the coefficients in (4) are bounded by
+\[
+ .0511[1+C(\sqrt{5/3}-4/9)]<.0905,\quad
+ 2(.08842)(1+2C/9)<.2126,\quad .82C/(9\sqrt2)<.059 .
+\]
+In particular $\E |X|=2d$ is used in the even term.
+
+On the event of one score in the strong sign of probability $p$ and the other strictly opposite, the extra $.0012s$ in (1) applies. Its probability is at least $pd$, since the opposite sign has probability at least $d/2$. Combining (2) and (4) and dividing by $s^3$, the positive terms are bounded below by
+\[
+ \frac{.0055\max(1-p^2-p'^2,prs)+.0012prs+
+ p(.025p-.045r)_+}{s^2}+\frac{q r^2\max(1,2p)}s .
+\]
+This is nonincreasing in $s$ for fixed $r,p,p'$. At $s=.1$ substitute $p'\le\min(p,1-p)$. On $0\le r\le1.5$ the integer loop in \texttt{scalar.py} uses intervals of length $1/400$ in $p,r$, taking lower endpoints in positive factors and upper endpoints in costs. It checks the difference after multiplication by $s^2$ and then $27\cdot10^6\cdot400^3$. The least lower numerator is $27196648000$. For $r\ge1.5$ the last term alone suffices by division by $r^2$ and evaluation at $1.5$. This proves the unrestricted-special comparison. The derivation of (4) remains valid through $s=.20$, since every $v\le\sqrt3/5$. If $r\ge5/2$, then
+\[
+ q r^2>.20(.0905+.2126r+.059r^2)
+\]
+by division by $r^2$. If $r\le1/10$, each of $p,p'$ is at most $r/.35\le2/7$. Now $.0055(1-8/49)>.20^2(.0905+.2126/10+.059/100)$, so (2) suffices.
+
+When $s=0$ the product triangle inequality and expected special multiplicity one give the conclusion directly.
+\newpage
+\head{The larger range for a one-sided source}
+Orient the special pair as $(0,t)$. Put $w=2\tanh(t/2)$, $a_0=1+w/2$, so $1-e^{-t}=w/a_0$. For a word with $J$ special labels the distance is
+\[
+ 1-e^{-Jt}+\int(e^{-Jt}Q-P)_+ .
+\]
+Multiply by $a_0$. At $J=1$ the residual signed density is $U-wV$; at $J=0$ it is $a_0U$; at $J=2$ it is $[(1+w^2/4)U-2wV]/a_0$. At $J=3$ the residual is zero. The signed remainders in (3) have integral zero, hence taking a positive part costs at most half their $\ell^1$ norm. Relative to the leading responses $R_{ij}(Jw)$, the extra costs, beyond the Taylor errors, in the sampled upper bound are as follows.
+\begin{itemize}
+\item At $J=0$ the additional $w/2$ costs at most $wv/4$.
+\item At $J=2$ drop the denominator $a_0\ge1$ for the leading positive part. The extra $w^2 Z_{ij}/4$ costs at most $w^2v/8$ by centering. For the odd error keep $(1+w^2/4)/a_0\le1$.
+\end{itemize}
+The singular terms give exactly $(1-C)w+K(w)w^2$ after subtraction, by the binomial generating function of $J$, with
+\[
+ K(w)=\frac C{a_0}\left(\frac13-\frac{w}{27a_0}\right).
+\]
+Averaging, applying (3), and using $\Pr(J=0)=8/27$, $\E[v\mid J=0]\le\sqrt{3/2}\,s$, $\Pr(J=2)=6/27$ gives
+\[
+ a_0(D-C\lab)\ge F(w)+K(w)w^2-.083ws
+       -(.114+.031w)s^3-.144ws^2-.018w^2s .
+\]
+Indeed the odd and even coefficients are bounded by $.052[1+C a_0\sqrt{5/3}]$ and $.089(1+2C/3)$ respectively. Here the even error uses the deterministic $w$.
+
+Set $r=w/s$ and divide by $s^2$. Use Lemma~\ref{dir} and $s\le.20$. On $0\le r\le1$ the lower bound is smallest at $s=.20$ since $K$ decreases on $[0,2]$. The rational check uses widths $10^{-4}$ in $r$ and obtains a lower bound above $.00072$. From 1 to 2.5 use $w\le.5$, then $w\le2$ beyond 2.5. After division by $r^2$ the costs decrease at fixed upper $w$, so the left endpoints suffice. This finishes the proof of Theorem~\ref{main} subject to Lemma~\ref{dir}.
+\newpage
+\head{4 \quad Interpolating the rates at a fixed threshold}
+We prove the bounds for $F,A$. Fix $b,c$ and keep
+$\theta=bx+cy-w$ constant as $x,y$ vary. For $n=3-i-j$ the argument of the positive part in $R_{ij}(nw)$ becomes
+\[
+ n\theta+(i-n)bx+(j-n)cy-bK-cL .
+\]
+In particular, the original decision for $R_{11}(w)$ does not move. If $m(z)$ denotes the largest Poisson atom at mean $z$, then $m(z)<.18$ for $z\ge5$. This follows from monotonicity under convolution and $p_5(5)<.18$.
+
+Here are the needed pure second derivative bounds, also valid in the distributional sense. For $R_{11}$ the second $x$ derivative is an expected second forward difference of the positive part. As a function of the integer $K$, these differences are nonnegative and sum to at most $|b|$ by telescoping. Thus the derivative is at most $.18|b|$. For a subtracted response $R_{ij}(nw)$ the second $x$ derivative is bounded below by
+\[
+ -2i(i-n)_+\,|b|\cdot .18 .
+\]
+Indeed differentiating the Poisson probabilities twice contributes a nonnegative second difference. Differentiating the payoff twice contributes a nonnegative measure. The cross term is $2i(i-n)b$ times the expected first forward difference of the active-set indicator. The sign of this difference is opposite to $b$, and its magnitude after averaging over $K$ is at most $m(ix)$ for $i>0$. One can smooth the positive part by averaging translates and pass to the limit.
+
+The weighted sum of $i(i-n)_+$ over the subtracted words is at most $9+12+3+6=30$. In the representation by $R$, $A$ contains a linear function of $w$ and the concave term $-q|w|/2$. In $F$ the coefficient of $|w|$ is $(1-30q)/2<0$. Thus at a crossing of $w=0$ neither function acquires a positive derivative jump from the absolute value. Their second $x$ derivatives are bounded above by
+\[
+ .18(\alpha+60q)|b|<.52|b|.
+\]
+The same holds with $y,c$ in place of $x,b$. Consequently either function is bounded below by its bilinear interpolant on a rate cell of side $\delta$ less
+$\epsilon_0=.52\delta^2(|b|+|c|)/8$. This follows by subtracting a quadratic in each coordinate to obtain separate concavity. The moving offset is essential for the bound on $R_{11}$.
+
+By symmetry take $x\le y$. Where the smaller rate is in $[5,5.5]$, $[5.5,8]$, $[8,32]$, respectively, use $\delta=1/16,1/8,1/4$. Cover both rates up to 32. Reflect the rate cells intersecting the diagonal as needed, interchanging the two slopes.
+\newpage
+\head{Verification at a rate node}
+At a node $(x,y)$ set $s_\pm^2=(x\pm\delta)b^2+(y\pm\delta)c^2$, and $M=|b|+|c|$. Reversing all three signs allows $w\ge0$. By homogeneity use the faces of
+$\max(|b|,|c|,w/4)=1$. For either contrast sign, split each square into triangles and bisect adaptively. For one triangle let $g$ be a supporting linear functional of $s_-$ at the sum of the vertex directions, taking zero if that norm vanishes. For each vertex require, with the same event for $R_{11}$ throughout the triangle,
+\begin{align*}
+ F(w)&\ge \epsilon_0+(.025s_+-.045w+.045\delta M)_+,\\
+ A(w)&\ge \epsilon_0+\max_{(m,d)}\{mw+d\,T_d\},\quad
+ T_d=\begin{cases}s_+&d\ge0,\\g&d<0.\end{cases}
+\end{align*}
+At a vertex on the $w$ axis these hold by equality for $A$ and nonnegativity for $F$, using the empty event. In all triangles containing that axis use the empty event for $R_{11}$. Elsewhere the event is proposed by the sum of the vertex directions. Replacing $R_{11}$ by the value of a fixed test makes both left sides concave on $w\ge0$, while the right sides are convex. This proves the node bounds for all directions. The choices of event and supporting functional need not be optimal.
+
+Throughout an adjacent cell the actual $s$ lies between the node's $s_-$ and $s_+$, and the absolute offset changes by at most $\delta M$. For $F$ the allowance $.045\delta M$ covers this change. For $A$ each slope $m$ is nonnegative, and the weighted absolute node offsets average to at least the interior absolute offset. Applying the preceding interpolation lower bound proves the first two assertions of Lemma~\ref{dir}.
+
+\textbf{Checking $B$.} Normalize $s=1$. At a knot $z\ge0$ for $Q$,
+\[
+ B(z)=b_*z+3q\left[R_{10}(z)+R_{01}(z)\right].
+\]
+For a single score its standard deviation $\sigma$ lies in $[0,1]$. Its positive-part response is nondecreasing in $\sigma$ by convexity and centering. Round each deviation upwards on a grid of $1/512$ using $\sigma_1^2+\sigma_2^2=1$. For the first grid index $i=1,\ldots,512$ the second index is at most $\lceil\sqrt{512^2-(i-1)^2}\rceil$.
+For either sign the normalized score $(x-K)/\sqrt x$ changes in mean absolute distance by at most $|x-x'|$ under independent-increment coupling. Indeed $2/\sqrt5+1/10<1$, where the last term covers rescaling using Cauchy--Schwarz. Thus a rate grid of $1/4096$ costs at most $1/4096$ per response. The program checks both signs at each grid point. Convexity of $B$ interpolates the knots and the Lipschitz constant $b_*$ covers the final ray. This proves the remaining assertion up to the arithmetic checks.
+\newpage
+\head{5 \quad Arithmetic and proof audit}
+\textbf{Primary computation.} Use IEEE binary64 round-to-nearest, gradual underflow and no fast math. The cone calculation uses counts through 240, normalized from the mode. For $\lambda\le96$ the Chernoff bound for $K\ge241$ is below $5\cdot10^{-34}$, and the first tail moment is bounded by $\lambda\Pr(K\ge240)$. For the $B$ calculation counts through 159 suffice at $\lambda\le32$ by the same argument. Omitting and renormalizing the tails costs less than $10^{-25}$ in any tested value.
+
+The rate nodes and direction vertices are exactly representable dyadics. The primary laws use fewer than 500 products and quotients per recurrence path and at most 241 terms in a positive sum. The relative error after normalization is below $2\cdot10^{-13}$ from $n\varepsilon/(1-n\varepsilon)$, $\varepsilon=2^{-53}$, ignoring underflow terms of total absolute size below $10^{-290}$. In \texttt{boundB.cpp} unnormalized weights start at 1 and are bounded by $e^{32}$. In \texttt{cones.cpp} all outward ratios from the mode are at most one.
+
+Both programs form prefix probabilities and first centered moments, and suffixes by subtraction. On the cone grid $|b|,|c|\le1$, $w\le4$, $|\lambda-k|\le240$. A prefix thus costs at most $3\cdot10^{-13}$ in mass and $7\cdot10^{-11}$ in moment, a suffix twice that. Conditioning on one count for a mixed word, the remaining dot products use at most 241 terms with nonnegative outer weights of sum at most one. The conditional score has absolute bound $492$. The errors from the two prefix statistics, the outer weights, and accumulation together are less than $10^{-9}$ per response: for example the inner errors cost at most $252(6\cdot10^{-13})+1.4\cdot10^{-10}$, and the outer errors at most $492(3\cdot10^{-13})$. 
+
+Threshold selection at a proposed lower test can use any cutoff. For an upper test the cutoff compares $l$ with $t/c$, where $t$ is a signed sum of terms of total absolute size at most 492. Rounding can change inclusion only where the undiscretized payoff has magnitude below $10^{-11}$, by multiplying the comparison back by $|c|$; zero coefficients have a separate branch. At zero or negative cutoffs in the single-score $B$ test, taking a maximum with zero handles an empty prefix. Remaining operations, including the supporting norm, cost below $10^{-9}$ per vertex: the support uses a sum of same-sign products in each orthant and its value is bounded by $s_-$. Total response coefficients in an acceptance comparison sum to less than three. The programs deduct $2\cdot10^{-8}$ for the cone tests and $10^{-7}$ for $B$.
+\newpage
+\head{Audit record and scope}
+The programs covered 12,877 rate nodes counting shared boundaries in the three meshes. Each accepted triangle represents its entire cone. The following counts include internal nodes.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Smaller rate & Primary triangles & Replay triangles\\\midrule
+$[5,5.5]$ & 3,057,824 &3,083,690\\
+$[5.5,8]$ &3,821,010 &3,829,962\\
+$[8,32]$ &6,066,294 &6,084,312\\\midrule
+Total &12,945,128 &12,997,964\\\bottomrule
+\end{tabular}
+\end{center}
+The alternate replay computes probabilities forward from an extended-precision exponential and uses the Poisson shift identity
+$\sum_{k<l}(\lambda-k)p_\lambda(k)=\lambda p_\lambda(l-1)$.
+It reverses the outer summation, changes cutoff tie handling, changes the proposed witness direction, truncates at 220 and increases the cone allowance to $10^{-7}$. The separate $B$ replay uses rate spacing $1/3072$ and 768 deviation intervals. Both passed. The rational script verifies the score comparison, the finite singular bound and the arbitrary-experiment margin. The replays share the mathematical decomposition and subdivision logic. They check the arithmetic independently of the mode recurrence and do not constitute external peer review.
+
+\textbf{Checks on the argument.} The audit retained the kink at zero in the fixed-threshold calculation and checked its sign. A preliminary error estimate had used $d$ in place of $\E|X|=2d$ for an arbitrary special experiment. The corrected bound (4) uses $2d$, cancels the six permutations exactly and uses the sharper one-count absolute deviation. Its scalar verification was rerun after the correction. The stronger one-sided range uses a deterministic offset and a separate scalar inequality.
+
+\textbf{Remaining problem.} These inequalities need neither equality nor proximity of the two log slopes. They require two midpoint rates in the certified window and an upper bound on their combined change. In particular a small positive pair and two intermediate pairs with larger changes need further work unless another available test applies. Very small rates can also require pooling zero labels to get the desired comparison. No unrestricted sharpness claim follows from these certificates.
+
+\textbf{Related research notes.} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/tree/main/research/homogenization/poisson}{Poisson homogenization research}, December 2026.
+[1] \emph{The two-source Poisson homogenization constant}.
+[2] \emph{Poisson homogenization with one unrestricted source} (the two-score method).
+[3] \emph{Poisson homogenization with several one-sided sources}.
+[4] \emph{Poisson homogenization at high rates}.
+The earlier boundary note treats proportional directions for a triple. The calculations here are self-contained and use the two-source value only for comparison.
+\end{document}

@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{11566A}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{ink}\small POISSON HOMOGENIZATION \quad / \quad RESEARCH NOTE}
+\rhead{\small 23 December 2026}\cfoot{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\E}{\mathbb E}
+\newcommand{\lab}{H_{\rm lab}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\head}[1]{\par\noindent{\Large\bfseries\color{ink}#1}\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.07}
+\begin{document}
+{\color{ink}\huge\bfseries Finite changes with unequal\\[2pt] Poisson likelihood slopes\par}
+{\large A comparison at every testing threshold\par}
+\medskip
+Let $D$ be total variation between the two product laws of three independent binary experiments. For $\lab$, sample three labels independently and uniformly with replacement and observe the labels and fresh samples. Thus $\lab$ averages 27 word distances. For Poisson sources the observation for $H_+$ retains a label exactly when the corresponding count is positive. Every zero gives the same outcome. Forgetting the remaining labels gives $H$.
+
+\begin{thm}[Computer-assisted]\label{main}
+Allow any third binary experiment. For the first two take Poisson pairs with nonnegative rates $(\lambda_i,\mu_i)$ and assume just
+\[
+             5\le x_i=(\lambda_i+\mu_i)/2\le32,\qquad i=1,2 .
+\]
+Then $D\ge .908\lab$. In particular, for three Poisson pairs,
+\[
+        \boxed{D\ge .908\lab\ge .908H_+\ge .908H.}
+\]
+\end{thm}
+
+Put $t_i=|\lambda_i-\mu_i|/\sqrt{x_i}$ and $s^2=t_1^2+t_2^2$. The previous result [1, Theorem 1] assumes $s\le .10$ for an unrestricted third experiment. Here the two changes have arbitrary sizes and signs. For instance $(4,8),(22,18),(.01,.03)$ falls in the theorem with $s^2=16/6+16/20$. The third pair can even have mutually singular laws.
+
+For $s\le .10$ we invoke [1]. For $s\ge4.4$ project onto the first two coordinates and use $\min(p,q)\le\sqrt{pq}$. Poisson affinity and $(\sqrt{\lambda_i}+\sqrt{\mu_i})^2\le4x_i$ give
+\[
+ D\ge1-\exp\Big(-\tfrac12\sum_{i=1}^2(\sqrt{\lambda_i}-\sqrt{\mu_i})^2\Big)
+ \ge1-e^{-s^2/8}>.908 .
+\]
+This also handles any zero endpoint among the first two. We prove the intervening range directly, without expanding in the change.
+
+\textbf{Scope.} The coefficient exceeds the two-source value $.9076782041\ldots$ from [2]. Thus a violating triple can have at most one midpoint in this interval. Two-source extremality for arbitrary lists, including all triples, remains open. The coefficient here is a comparison bound, with no claim of optimality in this square.
+
+\newpage
+\head{1 \quad Profiles of binary experiments}
+For laws $P,Q$ put $M=(P+Q)/2$ and $Z=d(P-Q)/dM$. Then $|Z|\le2$, $\E_M Z=0$. For $|w|\le2$ use the profile
+\begin{align}
+ f(w)&=\tfrac12\E_M|Z-w| \notag\\
+     &=w/2+\sup_T\{P(T)-Q(T)-wM(T)\}. \label{profile}
+\end{align}
+Tests $T$ may be randomized. In particular $f(0)=\TV(P,Q)$. The optimal test accepts where $(1-w/2)dP>(1+w/2)dQ$, with ties free. Interchanging the two laws reflects the argument. A channel can only decrease $f$, since a test can be pulled back.
+
+\begin{lem}[Product comparison]\label{product}
+Suppose $f_E(w)\le f_{E'}(w)+\epsilon$ throughout $[-2,2]$. Then the same bound holds for $E\otimes F$ and $E'\otimes F$ for any $F$. Errors for the two factors add.
+\end{lem}
+\begin{proof}
+Under the product of midpoint laws the two product densities are $(1\pm Z_E/2)(1\pm Z_F/2)$. Hence
+\[
+ f_{E\otimes F}(w)=\E_{M_F}
+ \left[(1-wZ_F/4)f_E\left(\frac{w-Z_F}{1-wZ_F/4}\right)\right].
+\]
+The multiplier is nonnegative with mean one. Its zero gives a zero integrand and otherwise the argument belongs to $[-2,2]$. Apply the assumed inequality and then repeat for the other factor.
+\end{proof}
+
+Two facts let us construct comparison experiments on finite sets.
+
+\textbf{Upper profiles.} A convex polygonal function agreeing with $|w|/2$ off $[-2,2]$ is an exact profile. Its slope jumps are nonnegative masses of total one and mean zero, by the two exterior lines. Use those masses for $M$ at their respective knots $Z$, and densities $1\pm Z/2$. The resulting profile has precisely the given slopes and endpoint values.
+
+\textbf{Lower profiles.} Write $R(m)$ for the largest $P(T)-Q(T)$ at $M(T)=m$. It is concave and $2$-Lipschitz by sorting on $Z$ and randomizing ties. A concave polygon from $(0,0)$ to $(1,0)$ with slopes in $[-2,2]$ is realized by using its horizontal increments as masses and slopes as scores. If the polygon lies below $R+\epsilon$, (1) gives a lower comparison up to $\epsilon$.
+
+\newpage
+\head{2 \quad Two observations from the arbitrary source}
+Use $f_{ij}$ for the profile of $i$ copies of the first and $j$ of the second source. Let $q=.908/27=227/6750$, $\alpha=1-6q$. Form
+\begin{align*}
+ S&= f_{30}(0)+f_{03}(0)+3f_{21}(0)+3f_{12}(0),\\
+ A(v)&=\alpha f_{11}(v)-q[S+3f_{20}(v)+3f_{02}(v)+|v|/2],\\
+ B(v)&=q[3f_{10}(v)+3f_{01}(v)+|v|/2].
+\end{align*}
+For the third experiment use the \emph{negative} score $X$, so its two densities are $1-X/2,1+X/2$. Let $Y$ be an independent copy under the midpoint law. Set
+\[
+ a(v,w)=1+vw/4,\qquad
+ \mathcal B(v,w)=a(v,w)B((v+w)/a(v,w)),
+\]
+with value zero at zero multiplier. This extension is continuous because $|v+w|\le2a(v,w)$.
+
+\begin{lem}\label{score}
+For any bounded measurable $\phi$ on $[-2,2]$ define
+\[
+ G(v,w)=\tfrac12(A(v)+A(w))-\mathcal B(v,w)
+      +q|vw|/4+v\phi(w)+w\phi(v).
+\]
+Then $D-.908\lab\ge\E G(X,Y)$.
+\end{lem}
+\begin{proof}
+The distance of $k$ copies of the third experiment will be denoted by $d_k$. We have $d_1=\E|X|/2$ and $d_2=\E|X+Y|/2\ge d_1$. The pointwise product of two minima is bounded by the minimum of the products. Thus
+\[
+  1-d_3\ge(1-d_1)(1-d_2),\qquad
+  d_3\le d_1+d_2-d_1^2 .
+\]
+There are eight words without the third label. Six permutations of all three labels have distance $D=\E f_{11}(X)$. The other six words with one third label contribute $3\E(f_{20}(X)+f_{02}(X))$. With two third labels the midpoint density relative to the independent midpoint laws is $a(X,Y)$ and the negative score is $(X+Y)/a$. The six such words therefore contribute the two profile terms of $\E\mathcal B/q$. The absolute values in $A,B$ charge $d_1,d_2$ for the last word, with $d_1^2=\E|XY|/4$ restored. Both correction terms have mean zero by independence.
+\end{proof}
+\newpage
+\head{3 \quad Uniform comparisons for a single source}
+At fixed $x$ write the ordered rates as $\lambda=x-t\sqrt x/2$, $\mu=x+t\sqrt x/2$. We only need $0\le t\le4.401$, so both rates are strictly positive. Smaller $t$ is a channel of larger $t$ at fixed $x$. Thin by the ratio of the changes and add independent Poisson noise with mean $x$ times one minus this ratio. Equal zeros require no thinning. For $j$ repetitions it suffices to use a single count of means $j\lambda,j\mu$, since conditional allocation given the sum is independent of the hypothesis.
+
+At each grid signal $t$ build a lower experiment $L$ for $j=1$, upper experiments $U_j$ for $j=1,2$, and an upper scalar for $j=3$ at zero. They are uniform over $x\in[5,32]$. We describe first the allowances for passing from the $x$ mesh of width $h=1/128$ to its intervals.
+
+\begin{lem}\label{rates}
+Use the first applicable row in the following table.
+\[
+\begin{array}{c|rrrr}
+  t\ \text{at most}&1&2&4&4.401\\ \hline
+  C_U&2&4&16&45\\
+  C_L&2&5&30&150
+\end{array}
+\]
+An upper profile bound at both endpoints costs at most $C_U h^2/8$ extra throughout the interval, for the stated $j$ and arguments. A lower bound on the single-copy $R(m)$ at both endpoints costs at most $C_L h^2/8$ extra for each fixed $m$.
+\end{lem}
+\begin{proof}
+For a fixed test under a Poisson law of mean $z$ the first two mean derivatives are bounded in absolute value by $1$ and $\min(2,.708/z)$. Indeed shifting a count gives first and second differences of the test. Also the second derivative of its probability is the expectation against
+$((K-z)^2-K)/z^2$, of mean zero and second moment $2/z^2$ by factorial moments. Center the test at $1/2$ and apply Cauchy--Schwarz.
+
+Write $u$ for the row endpoint, $b=1+u/(4\sqrt5)$, and $\ell=5-u\sqrt5/2$. Both rates are increasing with first derivatives bounded by $b$, second derivatives bounded by $.05$, and values at least $\ell$. Thus for either law the second $x$ derivative of a fixed test has absolute value at most
+\[
+       C(j,b,\ell)=(jb)^2\min(2,.708/(j\ell))+.05j.
+\]
+\newpage
+In (1) the two absolute coefficients sum to two. For $j=1,2$ we have $2C(j,b,\ell)\le C_U$. For $j=3$ at zero use $C(3,1,\ell)+C(3,b,5)\le C_U$ since $\lambda'\le1$ and $\mu\ge5$. Interpolate the same test at the two endpoints, then take the supremum.
+
+\textbf{The moving threshold.} For $0<m<1$ an optimal test is a lower prefix with a fraction $\theta$ included at $k$, by the Poisson likelihood ratio. Write $D_0$ for the difference of the two prefix probabilities and $M_0$ for their average, as functions of $x,\theta$. Subscripts $x$ below hold $\theta$ fixed. Put
+\[
+ r_k=2\,\frac{p_\lambda(k)-p_\mu(k)}{p_\lambda(k)+p_\mu(k)},\qquad
+ p_z(k)=e^{-z}z^k/k!.
+\]
+Along $M_0=m$ we have $D_{0,\theta}=r_k M_{0,\theta}$, so on a fixed threshold piece
+\[
+ R'=D_{0,x}-r_k M_{0,x},\qquad
+ R''=D_{0,xx}-r_k M_{0,xx}-2r'_k M_{0,x}.
+\]
+Since $\log(p_\lambda(k)/p_\mu(k))=t\sqrt x+
+ k\log((\sqrt x-t/2)/(\sqrt x+t/2))$, differentiation gives
+\[
+ r'_k=(1-r_k^2/4)\,\frac{t}{2\sqrt x}
+             \left(1+\frac{k}{x-t^2/4}\right).
+\]
+The prefix derivative for a rate $z$ is $-z'[(1-\theta)p_z(k-1)+\theta p_z(k)]$, with $p_z(-1)=0$. Hence $-1\le M_{0,x}\le0$ since $(\lambda'+\mu')/2=1$. Moreover $-kM_{0,x}\le b(x+1)$ by $kp_z(k)=zp_z(k-1)$ and $kp_z(k-1)\le z+1$. Consequently
+\[
+ R''\le2C(1,b,\ell)+\frac{u}{\sqrt5}
+             \left(1+\frac{6b}{5-u^2/4}\right)\le C_L.
+\]
+Here $(x+1)/(x-u^2/4)$ decreases. At a switch from $k$ to $k+1$ the fixed test is the same and the derivative jumps by $(r_k-r_{k+1})M_{0,x}\le0$. Only finitely many switches occur since the prefix probabilities decrease in $x$ and tend uniformly to one as $k$ increases. Thus $R-C_L x^2/2$ is concave, proving the lower interpolation claim. At $m=0,1$ it is immediate.
+\end{proof}
+
+\newpage
+\head{4 \quad Constructing the finite experiments}
+Use $R_0=2^{31}$ for the CDF denominator and $V=2^{34}$ for the means. At each $x=i/128$ and $t=\mathrm{id}/65536$ replace $\sqrt x$ by $\lfloor V\sqrt x\rfloor/V$ and truncate $t\sqrt x/2$ to units of $1/V$. For the replay take the next root unit and round the shift to nearest. For $j\le3$ the mean error is less than $10/V$. All computed means are positive and at most 135. Coupling by adding Poisson noise charges at most the mean error to any CDF.
+
+\textbf{Probability error.} Truncate at $K=320$ (330 in the replay). For mean $z\le135$ the lost probability is at most $e^{135}/2^{321}<10^{-36}$ by Markov’s inequality applied to $2^J$ for $J\sim\Poi(z)$. Set weight $2^{52}$ at the floor of the mean and recur outwards with the ratios $k/z$ and $z/(k+1)$, truncating to integers. The replay rounds to nearest. The multipliers are at most one. After rescaling to unit modal weight the sum of absolute errors is bounded by $331^2/2^{52}$. Normalization costs at most twice this since the unrounded total is at least one. Form prefix CDFs by flooring in units $1/R_0$ (rounded complementary tails in the replay). Thus every CDF error is bounded by
+\[
+ \eta=1.2\cdot10^{-9}>
+ 10^{-36}+10/V+2\cdot331^2/2^{52}+1/R_0.
+\]
+
+\textbf{Upper construction.} In (1) maximize over rounded prefixes and all mesh midpoints $x$ at each argument knot. A true optimum is a prefix, including the empty or full set. Prefixes above the truncation are covered by the same tail allowance by extending the rounded CDF as one. The primary code takes the upper concave hull in the plane $(P+Q,P-Q)$ and walks along its supporting vertices. The replay independently sums all positive weighted bin differences. This dominates every rounded prefix. For three copies both runs just maximize the prefix difference at zero.
+
+For $j=1,2$ the maximum is convex before interpolation, with slopes in $[-1/2,1/2]$ and values one at both ends. Join adjacent knot values by chords. This gives $U_j$ by Section 1. In particular, interpolating the \emph{upper} profiles costs nothing. We allow the conservative error $2\cdot10^{-6}$, exceeding even $4\cdot331\eta$, before the rate allowance.
+\newpage
+\textbf{Lower construction.} At each of $N+1$ midpoint masses use the smallest interpolated prefix difference over the rate mesh, capped by $2\min(m,1-m)$. The primary code interpolates on the upper hull, the replay between successive nonempty prefixes. Every point so used comes from a randomized prefix mixture. The same test on the true laws changes its midpoint mass by at most $\eta$ and its difference by at most $2\eta$. The $2$-Lipschitz property of $R$ and integer division therefore charge at most $4\eta+1/R_0<10^{-8}$ to the lower bound. A chord between retained points is valid by concavity of the true $R$, even when intermediate points are deleted. The resulting upper concave hull has nonnegative increments in both probabilities, checked explicitly. Its successive increments give the atoms of $L$.
+
+The mass grid uses $N=96$ (100 in the replay). For $0\le i\le N/2$ take $2R_0 m_i=\lfloor4R_0 i^2/N^2\rfloor$ and reflect about $1/2$. For the upper profiles choose the largest power of two $d\le\min(64,64t)$, with minimum one. In units of $1/1024$ take multiples of $d$ through $64d$ and then powers of two, clipping at 2048 and reflecting. Only the interval $[-2,2]$ is used.
+
+\textbf{Total allowances.} Uniformly in $x$ and the profile argument, at each signal node we now have
+\begin{align*}
+ f_L&\le f_1+\epsilon_L,&
+ \epsilon_L&=10^{-8}+C_L/(8\cdot128^2),\\
+ f_j&\le f_{U_j}+\epsilon_U,&
+ \epsilon_U&=2\cdot10^{-6}+C_U/(8\cdot128^2).
+\end{align*}
+Here $f_j$ denotes the true single-source profile for $j$ copies, with the second line interpreted at zero only for $j=3$. Use the smaller signal node for lower bounds, the larger for upper bounds, by thinning. Reversing either pair just reflects its profiles.
+
+\textbf{Products.} For the $f_{11}$ term, take the product of the two lower experiments. For $f_{12}(0)$ and $f_{21}(0)$ take the appropriate upper products using the slope jumps and Lemma~\ref{product} at zero. The total error subtracted in $A$ is $\alpha\sum_i\epsilon_{L,i}+10q\sum_i\epsilon_{U,i}$, since each source occurs in one pure term of $S$, six mixed terms and three double terms. Add $3q\sum_i\epsilon_{U,i}$ in $B$.
+\newpage
+\head{5 \quad From signal cells to score rectangles}
+Order $t_1\le t_2$ and use units $1/T$ with $T=65536$. The two covers have parameters
+\[
+\begin{array}{rrrrr}
+\text{start}&\text{stop}&r&p&n\\\hline
+6553&9000&480&400&240\\
+9000&288359&200&160&120
+\end{array}
+\]
+Starting at $i$, end the slab at $j=\min(\text{stop},i+\lfloor i/p\rfloor)$ and advance to $j$. Split $[0,.70711]$ into $n$ equal intervals for $t_1/s$. For an interval $[u,v]$ set $a=\lfloor iu\rfloor$, $b=\lceil jv\rceil$. Enclose $Tt_1$ in $[a,b]$ and $Tt_2$ in
+\[
+ [\lfloor\sqrt{i^2-b^2}\rfloor,\ \lfloor\sqrt{j^2-a^2}\rfloor+1].
+\]
+Round outwards again to the axis starting at zero and advancing from $l$ by $\max(1,\lfloor(l+3000)/r\rfloor)$, ending at 288360. This covers the range since $.70711>1/\sqrt2$. Choose the first pair ordered by a simultaneous swap and try both orders for the second.
+
+For the whole slab use the nonnegative score knots
+\[
+ z_k=\min(2,3i/T)k/64\quad(0\le k<64),\qquad z_{64}=2
+\]
+and their negatives. We seek an even polygon $\underline A\le A$ and an even polygon $\overline B\ge B$. For $B$ maximize the charged upper bounds over cells, orders and both signs of the argument at the knots. Chords work by convexity of the true $B$.
+
+For $A$ we need a \emph{lower} bound on $f_{11}$. On each signed knot interval choose a single test of the lower product by comparing the weighted masses at the interval midpoint. For each first atom this selects a prefix or suffix of the second atoms. Any such test is valid. Evaluate its affine line from (1) at both ends of the interval. At each knot keep the smaller value from the incident lines, including both sides of zero. Subtract upper bounds for the remaining terms and charge the errors of Section 4. Minimize over both argument signs, orders and cells. On every interval the chosen line minus the true subtracted convex terms, with the lower profile allowance, is concave and dominates these endpoint bounds. This proves validity of $\underline A$ on the whole interval.
+
+\newpage
+\head{6 \quad Exact verification of the score inequality}
+Use an odd function $\phi$, linear between signed knots. Replace $A$ by $\underline A$ in $G$ of Lemma~\ref{score}, retaining the true $B$. The result is concave separately in either variable on each score rectangle. Indeed $aB((v+w)/a)$ is a convex perspective of $B$ along each line with the other variable fixed. This follows by weighting the two endpoint arguments in proportion to their multipliers, and extends to zero by continuity. The other terms are affine in each variable there. Thus it suffices to check the vertices. At those points one may use $\overline B$ instead. This argument requires no convexity of the computed polygon $\overline B$.
+
+\textbf{Arithmetic.} Set $Z_0=2^{22}$, $U=2^{36}$ and $D_0=6750U$. The C++ program uses exact integer comparisons for hulls and square roots, with floating square root only proposing an integer checked by squaring. The upper values on the argument grid have denominator $2R_0\cdot1024$. Slope jumps have denominator $4R_0\cdot1024$ since consecutive knot gaps in grid units divide 2048. Lower atom probabilities have denominator $2R_0$. Upper evaluations and allowances round upwards in units of $1/U$. Lower test lines truncate towards zero and lose one more unit, valid for either sign. The two output polygons and the proposed $\phi$ use denominator $D_0$.
+
+Write $v,w$ for nonnegative integer knots in units $1/Z_0$ and $\sigma=\pm1$ for relative sign. Set $F=4Z_0^2$, $t=F+\sigma vw$, $b=F|v+\sigma w|$. With integer knot values $A_i,B_i,\phi_i$ the exact check is
+\begin{align*}
+ &2Z_0^2(A_i+A_j)+227Uvw+4Z_0\sigma(v\phi_j+w\phi_i)\\
+ &\hspace{15mm}>\frac{B_k(t v_{k+1}-b)+B_{k+1}(b-tv_k)}{v_{k+1}-v_k},
+\end{align*}
+where $v=v_i,w=v_j$ and $v_k\le b/t\le v_{k+1}$. The right side is zero when $t=0$. This is exactly the vertex bound multiplied by $FD_0$. Exchange symmetry and simultaneous reflection suffice for the other vertices.
+
+\textbf{Finding the correction.} For positive knots divide the two inequalities by the score product. They constrain the sum of two unknowns $\phi(z_i)/z_i+\phi(z_j)/z_j$ from both sides. Diagonal constraints give starting intervals, then each upper endpoint bounds the other lower endpoint and conversely. We try the centers and round. The search has no role in accepting the certificate.
+
+\newpage
+\head{7 \quad Results and proof audit}
+The following counts are for each run. The last column is a lower bound on the minimum checked vertex gap after allowances, in millionths of distance.
+\[
+\begin{array}{lrrrr}
+\text{Range in units of }1/T&\text{Slabs}&\text{Axis nodes used}&\text{Checks}&10^6\,\text{gap}\\\hline
+[6553,9000]&131&696&561990&295\\
+{[9000,288359]}&558&923&2393820&380
+\end{array}
+\]
+Each slab has $2\cdot65\cdot66/2$ checks. Both runs used signed integer arithmetic with undefined-behavior checks enabled in C++ and arbitrary precision in the final Python verification. The accepted inequalities, Lemma~\ref{score} and the two outer ranges prove Theorem~\ref{main}. The listed gaps concern only the indicated ranges.
+
+\textbf{Audit of the rate step.} Recomputing the derivative from the ratio of Poisson masses gave a positive count term in $r'_k$. Dropping this term would understate the interpolation cost. Section 3 bounds it using the count-weighted prefix derivative. The check in \texttt{constants.py} uses rational bounds for both rate derivatives, the switch-free curvature estimates, the tail and the affinity cutoff. The downward jumps at switches are accounted for analytically.
+
+\textbf{Independent arithmetic checks.} The replay changes the root and probability rounding, normalization direction, truncation and lower mass grid. Its upper calculation adds positive contributions count by count without using the primary prefix hull. Its lower interpolation uses the actual rounded prefix path. The two runs share the signal covering and product routines. A separate C++ audit checks every extended chord of $\overline B$ at every signed vertex up to simultaneous reflection. This stronger test avoids choosing an interpolation interval. It passed $369{,}744{,}960$ inequalities per run. These are independent checks of steps in one proof. The small-change result of [1] has its own tangent and remainder estimates and separate replays.
+
+\textbf{Evidence and limitations.} Floating point is used to search for corrections. No inferred sign or minimum from that search enters the proof. The result is computer-assisted and has not been formally verified. The comparison permits an unrestricted third experiment because only two sources must have uniform profile bounds. Extending the method below this window can require a different treatment of the information revealed at zero [3].
+
+\medskip
+\textbf{Related notes.} C. D. Long, \href{https://github.com/long-mathematics/poisson-binomial-comparison/tree/main/research/homogenization/poisson}{Poisson homogenization research}, December 2026.\\
+{[1]} \emph{Unequal likelihood slopes in three-source Poisson homogenization}.\\
+{[2]} \emph{The two-source Poisson homogenization constant}.\\
+{[3]} \emph{Poisson homogenization with several one-sided sources}.
+\end{document}

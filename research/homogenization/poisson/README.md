@@ -10,6 +10,16 @@ The [revised proof](two/poisson-two-revised.pdf) gives the sharp two-source cons
 
 ## Three or more sources
 
+### Mixed triples with unequal slopes
+
+[Finite changes with unequal Poisson likelihood slopes](finite-changes/finite-changes.pdf) proves $D\ge .908H_{\rm lab}$ for any triple with two Poisson midpoints $x_i=(\lambda_i+\mu_i)/2$ in $[5,32]$ and an arbitrary third binary experiment. There is **no cutoff on the changes** and no relation required between the two slopes. A counterexample to two-source extremality among triples can therefore have at most one midpoint in this interval.
+
+The proof combines the [small-change theorem](unequal-slopes/unequal-slopes.pdf), a [finite comparison at all testing thresholds](finite-changes/) and the Poisson affinity bound. Both computer-assisted steps include replay instructions. The stronger labelled bound implies the comparison with labels shown only at positive counts.
+
+[Intermediate rates](intermediate/poisson-intermediate.pdf) proves $D\ge .909H_{\rm lab}$ for triples when each changing pair has geometric mean at least 2.4. It also gives $D\ge .909H_+$ for $(0,t),(a,b),(a,b)$ with $\min(a,b)\le1681$, where $H_+$ reveals labels only at positive counts. The [verification files](intermediate/) cover the finite changes and the Fourier estimates. The one-exception result below covers the repeated-pair family above 1681 at coefficient .908.
+
+### One unrestricted experiment
+
 [Poisson homogenization with one unrestricted source](one-exception/poisson-one-exception.pdf) proves $D>0.908H_{\rm lab}$ for $D>0$ under either of two sufficient conditions. Choose any one source to exempt and index it first. Ignore unchanged pairs in both tests.
 
 1. **Log gaps.** Put $s^2=\sum_{i=2}^n(\sqrt{\lambda_i}-\sqrt{\mu_i})^2$. Each remaining pair has positive endpoints and its absolute log ratio is at most $s/30$. The test is vacuous if no changing pair remains.

@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.89in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{11566A}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{ink}\small POISSON HOMOGENIZATION \quad / \quad RESEARCH NOTE}
+\rhead{\small 23 December 2026}\cfoot{\thepage}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\E}{\mathbb E}
+\newcommand{\lab}{H_{\rm lab}}\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\head}[1]{\par\noindent{\Large\bfseries\color{ink}#1}\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\color{ink}\huge\bfseries Intermediate rates in Poisson\\[3pt] homogenization\par}
+{\large Finite changes, pooled zeros and the real part of the likelihood transform\par}
+\smallskip
+Write $p_x$ for the Poisson law of mean $x$. For $n$ pairs $(\lambda_i,\mu_i)$ put
+\[
+ D=\TV\Big(\bigotimes p_{\lambda_i},\bigotimes p_{\mu_i}\Big),\quad
+ H=\TV\Big((n^{-1}\sum p_{\lambda_i})^{\otimes n},
+             (n^{-1}\sum p_{\mu_i})^{\otimes n}\Big).
+\]
+Use half the $\ell^1$ distance. In each resampled observation let $H_+$ disclose the label only at a positive count, and $\lab$ always disclose it. Thus $H\le H_+\le\lab$. The reference value from the two-source manuscript [1] is $c_2=0.907678204167848\ldots$.
+
+\begin{thm}[Heterogeneous positive pairs]\label{main}
+For every finite length, $D\ge .910\lab$ if every changing pair satisfies $\sqrt{\lambda_i\mu_i}\ge3$. For three sources, $D\ge .909\lab$ if every changing pair satisfies $\sqrt{\lambda_i\mu_i}\ge 2.4$.
+\end{thm}
+The tests use the geometric mean within each pair. There is no bound on the largest mean or the spread of the log ratios. Unchanged sources are unrestricted.
+
+\begin{thm}[One special source and two equal pairs]\label{tr}
+Take $(0,t),(a,b),(a,b)$ with $a,b,t\ge0$. Put $x=\min(a,b)$. For $0\le x\le1681$,
+\[
+ \boxed{D\ge .909 H_+.}
+\]
+For $6.25\le x\le1681$ one may replace $H_+$ by $\lab$.
+\end{thm}
+This treats finite changes of either sign and arbitrary size. In conjunction with the earlier one-exception result [2] for $x\ge1681$, this gives $.908$ at every rate. Theorem~\ref{tr} itself does not use the earlier certificate. Section~5 gives explicit extensions with all three pairs positive and distinct.
+
+\textbf{Scope.} Both theorems are computer-assisted. The first uses small rational upper sums. The second uses interpolation with a uniform floating-point allowance. The audit and reproduction record are in Section~6. The results do not establish the unrestricted conjecture. No claim of optimality is made for the thresholds or the constants above.
+\newpage
+\head{1 \quad What is lost at a pooled zero?}
+For a single sampled observation put $p_0=n^{-1}\sum e^{-\lambda_i}$ and $q_0=n^{-1}\sum e^{-\mu_i}$. The log likelihood of a word with $j$ zeros and positive observations $(i,k)$ is exactly
+\[
+ j\log(p_0/q_0)+\sum_{(i,k)}\big[k\log(\lambda_i/\mu_i)-(\lambda_i-\mu_i)\big].
+\]
+Use the formula on common support. Outside it the overlap is zero. In particular the zero contribution uses a ratio of sums, even when every rate is positive.
+
+Fix the zero positions and the observed positive labels and counts. Let $P,Q$ be the products of the positive probabilities including their label weights. For each assignment $I$ of the $j$ hidden labels define
+\[
+ z_I=n^{-j}\big[P\exp(-\textstyle\sum_{i\in I}\lambda_i)
+                 -Q\exp(-\textstyle\sum_{i\in I}\mu_i)\big]
+\]
+with multiplicities. On this fiber the overlap is $\min(Pp_0^j,Qq_0^j)$ and the gain in overlap over full disclosure is exactly
+\[
+ \min\{\textstyle\sum_I(z_I)_+,\sum_I(-z_I)_+\}.
+\]
+Indeed the gain is $\sum_I(z_I)_+-(\sum_I z_I)_+$. Summation is over disjoint fibers, so any subset gives a lower bound on the loss. This includes cancellations in the presence of arbitrary other changing observations.
+
+\textbf{Repeated ordinary pair.} In Theorem~\ref{tr} put $u=e^{-t}$ and
+$A=1+2e^{-a}, B=u+2e^{-b}$. A positive special count has zero probability under the first hypothesis and can be omitted from the positive part of first minus second. For $j$ positive ordinary counts with sum $k$, put
+\[
+ c_{jk}=\binom3j2^j\sum_{i=0}^j(-1)^i\binom ji(1-i/j)^k\quad(j\ge1),\qquad c_{00}=1.
+\]
+Use only $k=0$ at $j=0$. Then
+\begin{align}
+ H_+&=\frac1{27}\sum_{j=0}^3\sum_{k\ge j}c_{jk}
+ [A^{3-j}p_{ja}(k)-B^{3-j}p_{jb}(k)]_+,\label{pool}\\
+ R_j&=\sum_k[p_{ja}(k)-u^{3-j}p_{jb}(k)]_+,\qquad D=R_2,\nonumber\\
+ 27\lab&=8R_3+12R_2+6R_1+R_0.\label{lab}
+\end{align}
+Given total $k$, the $j$ equal-rate counts are multinomial with uniform allocation. Inclusion-exclusion gives the probability all $j$ are positive. The remaining factors in (\ref{pool}) choose positions and labels. Formula (\ref{lab}) instead conditions on the number of ordinary labels. In $D$ their sum is sufficient. These formulas remain valid by continuity at zero rates.
+\newpage
+\head{2 \quad A quadratic comparison with Gaussian shifts}
+Omit unchanged pairs. Put $m_i=\sqrt{\lambda_i\mu_i}$, $h_i=\frac12\log(\lambda_i/\mu_i)$,
+\[
+ v^2=\sum m_i h_i^2,\quad L^2=2\sum m_i(\cosh h_i-1),\quad G(L)=2\Phi(L)-1 .
+\]
+Thus $L^2=\sum(\sqrt{\lambda_i}-\sqrt{\mu_i})^2$. Let $M$ be $3$ or $2.4$.
+\begin{lem}\label{four}
+Suppose $0<L\le2.2$ and $\max |h_i|\le v/\sqrt M$. Then
+$(1-d_M)G(L)\le D\le(1+u_M)G(L)$, where
+\[
+ (d_3,u_3)=(.048,.044),\qquad(d_{2.4},u_{2.4})=(.062,.058).
+\]
+The upper bound holds also for $L>2.2$.
+\end{lem}
+\begin{proof}
+The normalized geometric mean of the product densities has independent counts of means $m_i$. The half log likelihood there is $\sum(h_i K_i-m_i\sinh h_i)$. Integrating $e^{-|z|}$ by its Fourier transform as in [2] gives
+\[
+ D-G(L)=\frac{2e^{-L^2/2}}\pi\int_0^\infty
+ \frac{e^{-L^2t^2/2}-e^{-U}\cos V}{1+t^2}\,dt,
+\quad
+\begin{aligned}
+ U&=\sum m_i(1-\cos(th_i)),\\
+ V&=\sum m_i(\sin(th_i)-t\sinh h_i).
+\end{aligned}
+\]
+This follows from $\min(p,q)=\sqrt{pq}\exp(-|\log(p/q)|/2)$ on common support. For the Gaussian experiment the tilted variable is $N(0,L^2)$. The integrals are absolutely convergent. Keeping the cosine is important here. An arbitrary auxiliary experiment could introduce a first-order sine term.
+
+Set $y=vt$, $w=v^2$, $z=y^2+w$ and $r=\sqrt M$. Since
+$G(L)\ge\sqrt{2/\pi}\,e^{-L^2/2}v(1+w/3)$ by integration and $L\ge v$, the relative errors are bounded by integrating the respective upper bounds for the signed numerator against $\sqrt{2/\pi}\,dy/[z(1+w/3)]$.
+On $0\le y\le\pi r$ let $A=L^2t^2/2-U$. Then
+\begin{align*}
+ U&\ge M(1-\cos(y/r)),&
+ 0\le A&\le B:=y^2(y^2+1.08w)/(24M),\\
+ V^2&\le z A,&
+ |V|&\le y(y^2+1.13w)/(6r).
+\end{align*}
+The first inequality follows by monotonicity of $\sin x/x$ on $[0,\pi/2]$. For $|h|\le2.2/r<1.43$, bounding the power series tails geometrically gives
+$|\sinh h-h|\le1.13|h|^3/6$ and $\cosh h-1-h^2/2\le1.08 h^4/24$. The quartic cosine bound and $|s-\sin s|\le |s|^3/6$ give the other direct estimates.
+\newpage
+For the joint estimate, on $|s|\le\pi$,
+\[
+ (s-\sin s)^2\le s^6/36\le s^2(s^2/2-1+\cos s)
+\]
+by the degree-six lower cosine bound and $\pi^2<10$. Likewise
+$(\sinh h-h)^2\le h^2(\cosh h-1-h^2/2)$ since $1.13^2/36<1/24$.
+Apply Cauchy--Schwarz to the two terms per index with first factors
+$\sqrt{m_i}|th_i|,\sqrt{m_i}|h_i|$ and second factors bounded by the square roots of the corresponding summands of $A$.
+
+After factoring out $e^{-U}$, the bounds for a deficit and an excess, respectively, already divided by $z$, are
+\begin{align*}
+ f_-&=\frac{B}{z(1+B/2)},\\
+ f_+&=\min\left\{\frac2z,\frac{y^2(y^2+1.28w)}{72M}
+ \left(1-\frac{2}{z(1+B)}\right)_+\right\}.
+\end{align*}
+Indeed $1-e^{-A}\le A/(1+A/2)$ by the elementary hyperbolic tangent inequality (or by differentiation), and $1-e^{-A}\ge A/(1+A)$. Subtract the latter from $V^2/2$ and use $V^2\le z A$ and $(y^2+1.13w)^2\le z(y^2+1.28w)$.
+
+\textbf{Outside the central interval.} Use $z\ge y^2$. For the Poisson term Jensen bounds $e^{-U}$ by a mixture with weights $m_i h_i^2/v^2$ of
+$e^{-R^2(1-\cos(y/R))}$, $R=v/|h_i|\ge r$. Integrate each from $\pi r$ to $\pi R$ using $e^{-2M}$, by the sine chord. From $\pi R$ onwards fold the half-periods onto $[0,\pi]$. This gives a total at most
+\[
+ \frac{e^{-2M}}\pi(1/r-1/R)+
+ \frac1R\int_0^\pi e^{-R^2(1-\cos x)}K(x)\,dx
+ \le\frac1r\int_0^\pi e^{-M(1-\cos x)}K(x)\,dx ,
+\]
+where $K(x)=\sum_{j\ne0}(2\pi j+x)^{-2}=1/(4\sin^2(x/2))-x^{-2}$.
+The identity follows from the partial fraction expansion of the cotangent, or by subtracting the two periodic meromorphic sums including $j=0$ and applying Liouville's theorem. The integral of $K$ is $1/\pi$ by telescoping. Pairing terms shows convexity in $x^2$, so the endpoint chord gives $K\le1/12+.0067x^2$.
+The Gaussian tail costs less than $10^{-6}$ in relative error by
+$\int_T^\infty e^{-y^2/2}dy/y^2\le e^{-T^2/2}/T^3$ at $T=\pi r$.
+\newpage
+\textbf{Rational verification.} Set $x=y/r$ and add $K(x)/M$ to each $f_\pm$. Use the measure
+\[\sqrt{2/\pi}\,r e^{-M(1-\cos x)}\,dx/(1+w/3)\quad (0\le x\le\pi).\]
+The script \texttt{check\_fourier.py} divides $x$ into widths $1/512$ and $w$ into widths $1/32$. In the last $x$ cell extend the width only. Use the left attenuation, upper bounding cosine by its degree-16 Taylor sum and $e^{-s}$ by the reciprocal of the degree-20 exponential sum at $s\ge0$. For $f_-$ write
+$B/z=y^2(1+.08w/z)/(24M)$, upper bound $w/z$ at the right $w$ and left $y$, and use $B\ge y^4/(24M)$ in the denominator. The second entry of the minimum in $f_+$ is increasing in both variables. The first is decreasing. All rounding is outward. Including the Gaussian tail for the excess gives
+\[
+\begin{array}{c|rr}
+ M &10^6\text{ times deficit, upper bound}&10^6\text{ times excess, upper bound}\\ \hline
+ 3 &46458&42610\\
+ 2.4&60109&56021
+\end{array}
+\]
+For $L>2.2$ the Gaussian tail inequality $1-\Phi(L)\le\phi(L)/L$ gives $1/G(L)<1.04$.
+\end{proof}
+
+\head{3 \quad Conditioning on the resampling word}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $L=0$ there is nothing to prove. For $L>2.2$ the affinity bound gives $D\ge1-e^{-L^2/2}>.910$. Otherwise every word $W$ meets the log-gap hypothesis of Lemma~\ref{four} with its own $v_W$, because each changing $m_i\ge M$. A word with zero signal contributes zero. Since $\E L_W^2=L^2$ and $G(\sqrt{\cdot})$ is concave,
+\[
+ \lab\le(1+u_M)G(L),\qquad D\ge(1-d_M)G(L).
+\]
+For $M=3$ the ratio $.952/1.044$ exceeds $.910$.
+
+For a triple, the six permutations have probability $2/9$ and distance exactly $D$. On the complement the conditional expectation of $L_W^2$ is still $L^2$. Thus
+\[
+ \lab\le\tfrac29 D+\tfrac79(1+u_M)G(L),\quad
+ \frac{D}{\lab}\ge\frac{.938}{(2/9).938+(7/9)1.058}>.909
+\]
+at $M=2.4$.
+\end{proof}
+The permutation argument also works with weight $n!/n^n$ at general length. The proof also gives a weaker hypothesis on the input. Put $q=\min_i m_i h_i^2$, using zero for unchanged positions. It suffices that every changing pair be positive and
+\[
+ m_i h_i^2+(n-1)q\ge M h_i^2 .
+\]
+Indeed a word containing $i$ has at least this much squared log-likelihood variance. For example if all positions change with a common absolute log ratio, $m_i\ge3/n$ suffices for $.910$, and $m_i\ge .8$ suffices for $.909$ in a triple. The orientations may be chosen independently.
+\newpage
+\head{4 \quad Finite changes with one special source}
+\textbf{Proof of Theorem~\ref{tr}.} Put $d=|a-b|$, $c=.909$ and $\gamma=c/(27-12c)<.057$. For $d=0$, the expected multiplicity of the only changing pair is one and the product triangle inequality suffices. For $d>0$ use the following two charts, in both orders of $a,b$:
+\[
+\begin{array}{c|ccc|l}
+ &\text{base}&\text{gap variable }s&r=(1-u)/s&\text{comparison}\\ \hline
+ \text{small}&x\in[0,6.25]&s=d\le11&r\le12&D/s-cH_+/s\\
+ \text{large}&y=\sqrt x\in[2.5,41]&s=d/y\le4.5&r\le4&
+ R_2/s-\gamma(8R_3+6R_1+R_0)/s
+\end{array}
+\]
+For larger gaps in either chart $2(\sqrt{x+d}-\sqrt x)^2>2.2^2$ (in the second chart the root gap increases with $y$). Affinity suffices. For larger $r$ use $D/s\ge r$ and
+$R_j/s\le (3-j)r+B_j$ where $B_j=j$ in the small chart and $B_j=\sqrt j/2$ in the large chart. These follow by integrating $\|p'_z\|_1\le\min(2,1/\sqrt z)$, with the second estimate from variance. In the respective ranges
+$(1/\gamma-15)r>8B_3+6B_1$. This proves the fully labelled inequality there.
+
+\textbf{Interpolation principle.} In a rectangular box choose one threshold event for $R_2$ and keep it for all eight corners. The Poisson mass ratio is monotone in the count, so a prefix (or its complement for $a>b$) suffices at any given parameter. Choosing the event at one corner of the base and gap and the midpoint of $r$ only proposes a witness. At every corner maximize the subtracted terms separately. For any fixed subtracted event the resulting signed difference is smooth or piecewise $C^2$ with continuous first derivatives. The tensor linear interpolant incurs error at most $\sum_i M_i\Delta_i^2/8$, where $M_i$ bounds each pure second derivative. This follows by applying the one-variable remainder successively since interpolation has norm one. At an interior point take its maximizing subtracted event and apply the fixed-event bound at all corners. This avoids differentiating a moving threshold or using the chord of a convex function as a lower bound.
+
+Write $h$ for the box's upper $r$ endpoint, $s_*$ for its upper $s$ endpoint. The following charges are in addition to $2\cdot10^{-6}$ for arithmetic:
+\begin{align*}
+ \text{small}\quad &(20+5h)\Delta x^2+
+ [8+4h+((4+h)/3)^3]\Delta s^2+.09s_*\Delta r^2,\\
+ \text{large}\quad &(12+5h)\Delta y^2+
+ (1+2h+2h^2+2h^3)\Delta s^2+.14s_*\Delta r^2 .
+\end{align*}
+\newpage
+\head{Checking the derivative charges}
+\textbf{Small chart.} Work on the alphabet consisting of the pooled zero and the ordinary positive outcomes with labels. The first one-draw measure $P$ has ordinary weight $2/3$ and a further $1/3$ at zero. The second $Q$ has ordinary weight $2/3$ and further $(1-sr)/3$ at zero. Continue to $sr\le2$, permitting a signed measure of norm at most one. Formula (\ref{pool}) still computes the supremum of the signed difference on this restricted alphabet. The lower test likewise uses the signed vector $p_{2a}-(1-sr)p_{2b}$. At $s=0$ all divided differences mean right derivatives.
+
+Use $\|p_z^{(k)}\|_1\le2^k$ from the shift operator. For a numerator $T(s)$ vanishing at zero, $T(s)/s=\int_0^1 T'(ts)\,dt$. Hence its $xx$ derivative costs $\sup\|T_{xxs}\|_1$ and its $ss$ derivative costs $\sup\|T_{sss}\|_1/3$. For the lower vector the respective numerator bounds are $64+16h$ and $64+48h$. To see the second bound, only one of $a,b$ varies in $s$, and differentiating the linear weight costs at most $3h\cdot16$.
+
+For $P^{\otimes3}-Q^{\otimes3}$ write $A=(4+h)/3$. A factor has $x,xx$ norms at most $4/3,8/3$. Summing the bounds across the two hypotheses for a factor differentiated in $s$ gives at most $A$ for $s$, $8/3$ for $ss$ or $xs$, and $16/3$ for $sss$ or $xxs$. The product rule bounds $xxs$ by
+\[
+ 16+6\big[(8/3)A+2(4/3)(8/3)\big]+6(4/3)^2 A
+\]
+and $sss$ by $16+48A+6A^3$. The divided $rr$ derivative costs at most $6s/9$ from the two differentiated zero weights. Combining with the lower vector gives the stated charges.
+
+\textbf{Large chart.} For an event $E$ use
+\[
+ F_j(E)=(p_{ja}(E)-p_{jb}(E))/s,\quad Q_j(E)=p_{jb}(E).
+\]
+The lower test is $F_2+rQ_2$. The other tests are $F_3$, $F_1+w_2 Q_1$, $w_3$, with
+$w_\ell=(1-(1-sr)_+^\ell)/s$. Clipping keeps the upper tests regular even when the box crosses $sr=1$. For $\ell=2,3$ the bounds for $w_\ell,|\partial_s w_\ell|,|\partial_{ss}w_\ell|,|\partial_{rr}w_\ell|$ are respectively $\ell h,3h^2,2h^3,\ell(\ell-1)s$. They follow by expanding the polynomials on one side and using $1/s$ on the other.
+\newpage
+For $z>0$, $\|p_z^{(k)}\|_1\le\sqrt{k!/z^k}$ by comparing coefficients in
+$\sum_i p_{z+v}(i)p_{z+w}(i)/p_z(i)=e^{vw/z}$ and using Cauchy--Schwarz.
+Set $z=jy(y+ts)$, $0\le t\le1$. Then
+$z_y/\sqrt z\le2.3\sqrt j$, $jy/\sqrt z\le\sqrt j$, $z_{yy}/z\le.32$.
+The integral for $F_j$ has integrand $\pm jy p'_z$, so
+\begin{align*}
+ |F_{j,yy}|&\le 2(.4)\sqrt2(2.3)j+
+ \sqrt j\big(\sqrt6(2.3)^2j+.32\sqrt2\big),&
+ |F_{j,ss}|&\le\sqrt6 j^{3/2}/3,\\
+ |Q_{j,yy}|&\le 7.5j+.8,&
+ |Q_{j,ss}|&\le\sqrt2 j,\qquad |Q_{j,s}|\le\sqrt j .
+\end{align*}
+The bounds use full norms and so hold for any event. Substituting these and the $w_\ell$ bounds gives the large-chart charges. For example the $rr$ charge is $\gamma(6\cdot2+6)s_*/8<.14s_*$.
+
+\textbf{Cover.} The small chart starts with squares of side $1/4$ in $(x,s)$, the large chart with rectangles of sides $1/8,1/4$ in $(y,s)$. For each rectangle bisect the full $r$ interval until every tested interval passes, or split the base rectangle and repeat. Discard intervals whose lower endpoints already have product $sr\ge1$ by continuity from $sr<1$. The small chart additionally requires $sr\le2$ throughout any accepted box. At $s=0$ use the analytic derivative including the change in the pooled zero mass. The scripts exit with failure on reaching their subdivision limits without verification.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Chart & Base rectangles visited & Inner tests & Replay tests\\\midrule
+Small, \texttt{pool.cpp} &810,454&11,567,876&11,567,876\\
+Large, \texttt{triple.cpp}&236,468&3,727,559&3,727,571\\\bottomrule
+\end{tabular}
+\end{center}
+All boxes passed, using the arithmetic allowances in Section~6. This proves Theorem~\ref{tr} under the stated floating-point model. \hfill$\square$
+
+\textbf{Numerical illustrations only.} For the right derivative from $(0,x,x)$ in direction $(1,-b,-b)$ the truncated sums in \texttt{examples.py} give
+\[
+\begin{array}{rr|cc}
+ x&b&\dot D/\dot H_{\rm lab}&\dot D/\dot H_+\\\hline
+ 2&1&.903829&.996403\\
+ 9.18&2.106&.910911&.911098
+\end{array}
+\]
+These values illustrate how much zero pooling can matter. The second column of ratios concerns $H_+$, which still discloses the special positive label. Neither row certifies an extremum for $H$.
+\newpage
+\head{5 \quad Three distinct positive pairs}
+For the list
+\[
+ (\beta,\beta+t),\quad (a+u,b+v),\quad (a-u,b-v)
+\]
+assume nonnegative rates, $\beta,t\ge0$ and $x=\min(a,b)\le1681$. Write $D_0$ for the distance at $\beta=u=v=0$ with $t,a,b$ kept fixed. Put $d=|a-b|$,
+\[
+ C_\beta=e^\beta\left[\frac1{.909}
+       +\mathbf1_{\{x<6.25\}}(1-e^{-3\beta})(3-1/.909)\right].
+\]
+\begin{thm}\label{unequal}
+For either row in the table one has
+\[
+ J\le (C_\beta+8m)D+2e+4dm,\qquad D\ge e^{-\beta}D_0 .
+\]
+\[
+\begin{array}{c|cc}
+ J&m&e\\\hline
+ H_+ &\min(|u|,|v|)&|u-v|\\
+ H &\min(u^2,v^2)&|u^2-v^2|
+\end{array}
+\]
+In particular, $(C_\beta+8m)+(2e+4dm)e^\beta/D_0\le1/.908$ suffices for $D\ge.908J$ when $D_0>0$. For $u=v=0$ this holds for every $\beta\le10^{-4}$.
+\end{thm}
+\begin{proof}
+Sum the two ordinary counts and restrict the special count to zero, testing the positive part there. This gives $e^{-\beta}D_0$. For the equal ordinary pairs first add independent noise of mean $\beta$ to the special source. Before each sampled draw choose that noise independently of the label. If all three noise variables vanish, $H_+$ for the baseline experiment suffices. Otherwise full disclosure suffices for simulation. The fully disclosed distance is at most $3D_0$ by projection and the triangle inequality. For $x\ge6.25$ use the fully disclosed bound throughout. Thus the equal-pair observed distance at $\beta$ is at most $C_\beta D$.
+
+Let $U,V$ be changes in the two one-draw observed laws on introducing the contrasts. Interpolate linearly between the old and new observation laws, calling the intermediate laws $P_s,Q_s$. Both endpoint one-draw distances are at most $D$ by marginal projection and averaging, hence $\TV(P_s,Q_s)\le D$. Differentiating the two tensor cubes, subtracting, and telescoping the two remaining factors costs at most
+\[
+ \tfrac32\|U-V\|_1+6D\min(\|U\|_1,\|V\|_1).
+\]
+For $H_+$, keep both ordinary labels temporarily. Each contrast uses first differences of $p_z$ divided by three. The derivative bounds $2,4$ give $\min(\|U\|_1,\|V\|_1)\le4m/3$ and $\|U-V\|_1\le(4e+8dm)/3$: first reduce the larger contrast to the signed smaller one at its own base, then move that smaller contrast between bases.
+\newpage
+For $H$ use $(p_{a+u}+p_{a-u}-2p_a)/3$. As a function of $u^2$ its norm derivative is bounded by $4/3$, since the derivative numerator before division by three is $(p'_{a+u}-p'_{a-u})/(2u)$, extended at zero. Differentiating once in the base instead costs at most $8u^2/3$ by the third derivative bound. This gives the same inequalities with the second row. All intermediate means are nonnegative since the smaller contrast fits at both bases.
+\end{proof}
+For example, at $(a,b)=(9,8)$, $t=.2$, $\beta=.0001$ and $u=v=.005$, the $H$ test passes already with $D_0\ge1-e^{-.2}$. The contrasts need not vanish with the size of a common change when $D_0$ is comparable to $d$. Outside the displayed test, the two ordinary sufficient statistics can have different log slopes. Replacing both by their sum in the resampled experiment would bound its distance in the wrong direction.
+
+\head{6 \quad Proof audit and reproduction}
+The audit checked the signs in (\ref{pool}) by the common-support overlap, the fixed-event interpolation in both orientations, analytic zero-gap limits, all boundary cutoffs and the following error budget. This is an internal second derivation and arithmetic replay. It is not external peer review or a formal proof.
+
+\textbf{Arithmetic assumptions.} Use IEEE binary64 rounded to nearest, gradual underflow, no reassociation or fast math, and assertions enabled. Integer products in the rate arguments fit exactly in binary64. Base and gap endpoints are dyadic with nonzero gap at least $2^{-14}$. In the small chart, the degree-22 Taylor sum at $-z/128$ for $0\le z\le54$ has truncation below $10^{-29}$. Its absolute rounding error is below $68\epsilon e^{54/128}$, $\epsilon=2^{-53}$, by bounding every path by 68 rounded operations. Seven squarings and at most 360 recurrence operations give relative error below $3\cdot10^{-12}$ in each mass except for negligible underflow. The tail beyond 180 is below $10^{-38}$ by the Poisson Chernoff bound $(e z/k)^k e^{-z}$ at $k=181$; the shifted derivative tail is below $10^{-37}$.
+
+In the large chart normalize at the mode in a common window for the two laws. Its ends extend at least $R=11\sqrt{z_{\max}}+72$ beyond both means for the first omitted integers, or reach zero. The bound $2\exp[-R^2/(2(z_{\max}+R/3))]$ for the two tails follows by the exponential moment method. It is below $2\cdot10^{-26}$ and remains below $10^{-24}$ with $R-1$ for shifts. Each outward recurrence ratio is at most one. At most 2,500 entries are normalized with at most 5,000 operations per path before summation. Relative mass error is below $3\cdot10^{-12}$ by the usual bound $k\epsilon/(1-k\epsilon)$ for $k$ operations, applied to weights and their positive sum. Underflow in either chart contributes less than $10^{-290}$ in absolute norm since after the mode the outward ratios are at most one.
+\newpage
+\head{Corner error and independent checks}
+In the small chart the summands of (\ref{pool}) before subtraction are products of a mass and at most three zero factors of modulus $\le3$. Perturbing the mass by $3\cdot10^{-12}$ in norm and each zero factor by $6.1\cdot10^{-12}$ costs at most
+\[
+ \frac{1}{27}\sum_{j=0}^3 \binom3j2^j3^{3-j}
+ [3\cdot10^{-12}+(3-j)\,2.1\cdot10^{-12}]<3.2\cdot10^{-11}
+\]
+per hypothesis, using absolute errors even if a zero factor vanishes. In fact the weighted average of $3-j$ here is $9/5$. For the occupancy factors the powers of $2/3$ and $1/3$ cost at most $400\epsilon$ each, so the remaining coefficient and product errors cost below $10^{-11}$ per hypothesis. Division by $s$ amplifies errors by at most $2^{14}$. Positive parts are 1-Lipschitz, and summing at most 541 terms costs below $10^{-7}$ even using the absolute pre-cancellation sum $2(5/3)^3\,2^{14}$. At zero gap the derivative formula uses shifted probabilities and differentiated zero powers with $r\le12$ and no division. For the lower threshold test two mass errors divided by the gap plus prefix rounding cost below $3\cdot10^{-7}$. Thus the combined error is below $2\cdot10^{-6}$. 
+
+For the large chart the corresponding divided mass error per threshold is below $2\cdot10^{-7}$, including prefix accumulation ($2500\epsilon$ times at most $2\cdot2^{14}$ up to the usual rounding factor). At zero gap the derivative multiplies a shift difference by at most $123$. The weights have magnitude at most 12, and clipping and the explicit polynomials cost below $10^{-11}$. Maximizing over the window cannot increase a uniform error. Cutoffs outside the window are represented by the two endpoint events up to the tail error. Even after combining all terms with $\gamma<.057$, the $2\cdot10^{-6}$ allowance suffices. The charges themselves cost below $10^{-10}$ in rounding, within the slack above.
+
+\textbf{Replay.} The second small-chart program normalizes long-double weights starting at zero, expands the differentiated power directly and increases the truncation. The large-chart replay uses an exponential Taylor series with 14 squarings in extended precision, forward probabilities and wider windows. Both replays passed. Their search routines share the interpolation design. The large-chart inner test counts differ by 12, so the subdivision traces are not identical. Only the primary programs and the analytic error bounds are needed for the computer-assisted claims.
+
+\textbf{Sources.} C. D. Long, research manuscripts in
+\href{https://github.com/long-mathematics/poisson-binomial-comparison/tree/main/research/homogenization/poisson}{poisson-binomial-comparison}, December 2026.
+[1] \emph{The two-source Poisson homogenization constant}.
+[2] \emph{Poisson homogenization with one unrestricted source}.
+[3] \emph{Poisson homogenization with several one-sided sources}.
+Related December 22 notes: \emph{Hiding source labels at a common atom} and \emph{A uniform gap in the Poisson boundary family}. The numerical value in [1] and the large-rate extension from [2] are cited inputs, not re-certified here.
+\end{document}
