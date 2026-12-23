@@ -5,7 +5,8 @@ The [paper](bernoulli-homogenization.tex) states the unrestricted inequality
 this ledger is a partial formalization. In particular, neither the general
 inequality nor its general strictness has been proved in Lean here.
 An [independent two-coordinate check](TWO_DIMENSIONAL_AUDIT.md) gives a
-non-strict paper-and-pencil proof; it is not a formal proof of that case.
+non-strict paper-and-pencil proof. The same non-strict case is also proved in
+Lean by `eightNinthsHomogenizationBound_two`.
 The [external-input audit](EXTERNAL_LEAN_INPUTS.md) records an independently
 replayed Hoeffding comparison and identifies the work needed to reuse it.
 
@@ -51,8 +52,9 @@ replayed Hoeffding comparison and identifies the work needed to reuse it.
 - `HomogenizationTwoDimensional` proves the exact homogenized distance formula
   for ordered pairs, the midpoint product-deviation bound, and the original-TV
   max lower bound used by the independent two-coordinate check. It does not
-  yet prove the `8/9` bound. `HomogenizationScalarComparison` checks the final
-  scalar comparison; the remaining task is to assemble these components.
+  itself prove the `8/9` bound. `HomogenizationScalarComparison` checks the
+  final scalar comparison; `HomogenizationTwoDimensionalBound` assembles these
+  components to prove the unrestricted two-coordinate `8/9` bound.
 
 ## Audit of the order reduction
 

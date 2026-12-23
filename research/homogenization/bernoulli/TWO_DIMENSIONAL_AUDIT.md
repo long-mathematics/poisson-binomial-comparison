@@ -1,8 +1,8 @@
 # An independent two-coordinate check
 
 This checks the non-strict `8/9` comparison in dimension two. It is a
-paper-and-pencil argument, not a Lean proof of that comparison, and does not
-verify the all-dimensional result.
+paper-and-pencil argument; a separate Lean module proves the same non-strict
+case. Neither verifies the all-dimensional result.
 
 By the mean-preserving resampling reduction, it suffices to consider
 `0 ≤ qᵢ ≤ pᵢ ≤ 1`. Put `dᵢ = pᵢ − qᵢ`, `Δ = d₀+d₁` and
