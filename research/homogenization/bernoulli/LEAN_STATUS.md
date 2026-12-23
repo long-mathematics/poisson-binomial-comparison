@@ -42,6 +42,9 @@ replayed Hoeffding comparison and identifies the work needed to reuse it.
   minimizer of a weighted adjacent-atom objective whose interior parameters are
   all equal. It does not establish the paper's further reduction to two
   endpoint candidates.
+- The separate [Hoeffding replay](hoeffding-replay/) connects an external
+  same-mean CDF comparison to this project's upper-tail definition. It is not
+  part of the default build and does not prove the full `8/9` bound.
 - `HomogenizationTwoDimensional` proves the exact homogenized distance formula
   for ordered pairs, the midpoint product-deviation bound, and the original-TV
   max lower bound used by the independent two-coordinate check. It does not

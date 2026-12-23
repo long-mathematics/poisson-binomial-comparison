@@ -1,8 +1,9 @@
 # External Lean inputs for Bernoulli homogenization
 
 These are candidate dependencies, not claims that the `8/9` comparison is
-already formalized. The current project is pinned to Lean 4.36.0; no
-external theorem below is imported into its build yet.
+already formalized. The current project is pinned to Lean 4.36.0. The
+optional [Hoeffding replay](hoeffding-replay/) checks one external application
+separately from the default build.
 
 ## Hoeffding comparison
 
@@ -11,8 +12,10 @@ proves `ProbabilityTheory.binomial_real_Iic_le_poissonBinomial_real_Iic`.
 For a nonempty finite family of parameters in `[0,1]`, with mean sum `S`, it
 states that the same-mean binomial CDF at `k` is at most the heterogeneous
 Poisson-binomial CDF when `S ≤ k < n`. The manuscript uses this comparison
-and its reflected counterpart; identifying the external measure-based CDFs
-with this repository's finite subset sums remains to be proved.
+and its reflected counterpart. The optional replay identifies the external
+measure-based CDF with this repository's finite subset sums and proves the
+corresponding upper-tail comparison. The reflected comparison is not yet
+included in that replay.
 
 On 2026-12-23, the exact three upstream `PoissonBinomialExtremal` source files
 from commit `73c76b4ba5589d4214cc55baeacc7d3984d29c86` were replayed in an
@@ -56,6 +59,7 @@ the random-deletion real-rootedness step, or the threshold-specific `8/9`
 estimates. Those remain open in this development.
 
 The project now targets Lean/mathlib 4.36.0, matching the external release
-replayed above. It has not yet been connected to the external library. The
+replayed above. The connection is currently an optional package, not part of
+the main library build. The
 [current formal-papers release](https://github.com/google-deepmind/formal-papers/tree/bad099820035dac0f20e8ee86ef297a3174c1c3e)
 uses Lean 4.37.0; the 4.36.0 release remains available at the pinned commit above.

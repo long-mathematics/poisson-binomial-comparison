@@ -1,0 +1,5 @@
+/.deps/
+/.lake/
+/project
+/PaperLib
+/lake-manifest.json
