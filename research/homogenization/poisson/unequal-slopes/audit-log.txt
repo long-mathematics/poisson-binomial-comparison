@@ -1,4 +1,5 @@
 Analytic constants and word identities passed.
+Additional special-distance regimes passed.
 sign -1 minimum (Fraction(200163, 29680000), Fraction(3, 10), Fraction(1593, 848))
 sign 1 minimum (Fraction(221, 40000), Fraction(3, 10), Fraction(7, 8))
 finite gap 383485708949831/530097210000000000

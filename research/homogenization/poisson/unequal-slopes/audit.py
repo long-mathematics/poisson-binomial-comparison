@@ -40,3 +40,8 @@ for t in range(5):
     assert sum(a*a for a in v)==27*(F(2,3)+u*u+(1-u)**2)
     assert sum(w.count(0)*a for w,a in zip(words,v))==18
 print('Analytic constants and word identities passed.')
+def cost(r):
+    return F('.0905')+F('.2126')*r+F('.059')*r*r
+assert F('.0055')*F(41,49)>F('.20')**2*cost(F(1,10))
+assert q*F(25,4)>F('.20')*cost(F(5,2))
+print('Additional special-distance regimes passed.')

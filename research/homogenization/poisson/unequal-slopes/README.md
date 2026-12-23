@@ -2,7 +2,7 @@
 
 [Research note](unequal-slopes.pdf) · [LaTeX](unequal-slopes.tex)
 
-Leave one of the three experiments unrestricted. For each other pair write $x_i=(\lambda_i+\mu_i)/2$ and put $s^2=\sum_i(\lambda_i-\mu_i)^2/x_i$. The computer-assisted result is $D\ge .908H_{\rm lab}$ if both midpoints lie in $[5,32]$ and $s\le .10$. When the third pair is one-sided the cutoff is $.20$. Both ordinary directions are free. This does not cover arbitrary triples.
+Leave one of the three experiments unrestricted. For each other pair write $x_i=(\lambda_i+\mu_i)/2$ and put $s^2=\sum_i(\lambda_i-\mu_i)^2/x_i$. The computer-assisted result is $D\ge .908H_{\rm lab}$ if both midpoints lie in $[5,32]$ and $s\le .10$. The cutoff is $.20$ when the third pair is one-sided or its distance $d$ satisfies $d\le s/10$ or $d\ge 5s/2$. Both ordinary directions are free. This does not cover arbitrary triples.
 
 ## Reproduction
 

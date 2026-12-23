@@ -27,7 +27,7 @@ Suppose $5\le x,y\le32$. Put
  s^2=xb^2+yc^2=\frac{(\lambda_1-\mu_1)^2}{x}+
                          \frac{(\lambda_2-\mu_2)^2}{y}.
 \]
-Then $D\ge .908\lab$ whenever $s\le .10$. If the remaining pair is $(0,t)$ in either order, the conclusion holds for $s\le .20$, with no restriction on $t\ge0$.
+Then $D\ge .908\lab$ whenever $s\le .10$. If the remaining pair is $(0,t)$ in either order, the conclusion holds for $s\le .20$, with no restriction on $t\ge0$. The same $.20$ cutoff holds for an arbitrary special pair of distance $d$ if $d\le s/10$ or $d\ge 5s/2$.
 \end{thm}
 The signs of $b,c$ are free. The log likelihood slopes are $2\operatorname{arctanh}(b/2)$ and $2\operatorname{arctanh}(c/2)$. The theorem imposes no bound on their ratio. For example the ordinary pairs $(6.08,5.92)$ and $(19.90,20.10)$ have $s^2=.16^2/6+.20^2/20<.01$. Any third pair is allowed, including $(.01,.03)$.
 
@@ -145,7 +145,13 @@ On the event of one score in the strong sign of probability $p$ and the other st
  \frac{.0055\max(1-p^2-p'^2,prs)+.0012prs+
  p(.025p-.045r)_+}{s^2}+\frac{q r^2\max(1,2p)}s .
 \]
-This is nonincreasing in $s$ for fixed $r,p,p'$. At $s=.1$ substitute $p'\le\min(p,1-p)$. On $0\le r\le1.5$ the integer loop in \texttt{scalar.py} uses intervals of length $1/400$ in $p,r$, taking lower endpoints in positive factors and upper endpoints in costs. It checks the difference after multiplication by $s^2$ and then $27\cdot10^6\cdot400^3$. The least lower numerator is $27196648000$. For $r\ge1.5$ the last term alone suffices by division by $r^2$ and evaluation at $1.5$. This proves the unrestricted-special comparison. When $s=0$ the product triangle inequality and expected special multiplicity one give the conclusion directly.
+This is nonincreasing in $s$ for fixed $r,p,p'$. At $s=.1$ substitute $p'\le\min(p,1-p)$. On $0\le r\le1.5$ the integer loop in \texttt{scalar.py} uses intervals of length $1/400$ in $p,r$, taking lower endpoints in positive factors and upper endpoints in costs. It checks the difference after multiplication by $s^2$ and then $27\cdot10^6\cdot400^3$. The least lower numerator is $27196648000$. For $r\ge1.5$ the last term alone suffices by division by $r^2$ and evaluation at $1.5$. This proves the unrestricted-special comparison. The derivation of (4) remains valid through $s=.20$, since every $v\le\sqrt3/5$. If $r\ge5/2$, then
+\[
+ q r^2>.20(.0905+.2126r+.059r^2)
+\]
+by division by $r^2$. If $r\le1/10$, each of $p,p'$ is at most $r/.35\le2/7$. Now $.0055(1-8/49)>.20^2(.0905+.2126/10+.059/100)$, so (2) suffices.
+
+When $s=0$ the product triangle inequality and expected special multiplicity one give the conclusion directly.
 \newpage
 \head{The larger range for a one-sided source}
 Orient the special pair as $(0,t)$. Put $w=2\tanh(t/2)$, $a_0=1+w/2$, so $1-e^{-t}=w/a_0$. For a word with $J$ special labels the distance is
