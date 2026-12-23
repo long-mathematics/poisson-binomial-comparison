@@ -20,6 +20,9 @@ inequality nor its general strictness has been proved in Lean here.
 - `HomogenizationBridge` identifies Boolean and subset product TV and proves
   the positive-gap reduction to an ordered pair with the same means and no
   larger product TV.
+- `HomogenizationReduction` proves the unrestricted `8/9` bound follows from
+  the bound for all coordinatewise ordered pairs. It does not prove that
+  ordered-pair bound.
 - `HomogenizationExtremal` proves that the paper's two-coordinate rational
   function is at least `8/9`, with equality at `1/2`, and verifies the
   simplification of the original function on its stated domain. This scalar
@@ -28,6 +31,9 @@ inequality nor its general strictness has been proved in Lean here.
   `V = 2ε/3` and `H = 3ε/4 − ε²/4`, and its ratio tends to `8/9` as
   `ε` tends to zero. It proves no uniform two-coordinate coefficient can
   exceed `8/9`; this is the sharpness direction only.
+- `HomogenizationAdjacentArithmetic` checks the displayed rational identity
+  and its nonnegativity for the first discrete-convexity step in the
+  two-adjacent-atoms argument. It does not prove that argument's lemma.
 
 ## Audit of the order reduction
 
@@ -39,15 +45,20 @@ the product with parameters `qᵢ + tᵢ(pᵢ - qᵢ)`. These are ordered above
 `q`, preserve the original upper sum, and remain in `[0,1]`; a common channel
 contracts total variation. The construction also covers `qᵢ = 0` or `1`.
 Lean checks this positive-gap reduction for the original product TV. When
-`Δ = 0`, Lean also checks that the averaged laws agree. Exchanging the laws
-handles negative gaps on paper; a formal theorem assembling all three cases
-as a conditional implication remains to be written. This is not a verification
-of the rest of the paper.
+`Δ = 0`, Lean also checks that the averaged laws agree. It handles negative
+gaps by exchanging the laws and combines all three cases into a conditional
+ordered-to-unrestricted implication. This is not a verification of the rest of
+the paper.
+
+An independent symbolic check of the displayed logarithmic derivative in the
+paper's constants calculation reproduces its numerator
+`(2z−1)k² + z(2−3z)k − 2z²(1−z)`, as well as the displayed values at `z=1/2`
+and of its first derivative at `z=1`. This checks those algebraic identities,
+not the subsequent monotonicity argument.
 
 ## Remaining work
 
-The next steps are to assemble the conditional ordered-to-unrestricted
-implication and formalize the ordered inequality and strictness. The paper's
+The next steps are to formalize the ordered inequality and strictness. The paper's
 random-deletion construction,
 two-adjacent-atoms lemma, extreme- and interior-threshold bounds, and their
 boundary cases are not covered by the declarations listed above. No complete
