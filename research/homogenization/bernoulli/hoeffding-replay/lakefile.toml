@@ -1,0 +1,24 @@
+name = "HomogenizationHoeffdingReplay"
+defaultTargets = ["Check"]
+
+[[require]]
+name = "mathlib"
+path = "project/.lake/packages/mathlib"
+
+[[require]]
+name = "TauCeti"
+path = ".deps/TauCeti"
+
+[[require]]
+name = "poisson_binomial_comparison"
+path = "project"
+
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.*"]
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Check"

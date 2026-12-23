@@ -48,10 +48,12 @@ theorem continuousSwitchHeight_eq_iff (c : ℝ) {a b : ℝ}
     simpa only [log_continuousSwitchHeight c ha0 ha1,
       log_continuousSwitchHeight c hb0 hb1] using congrArg Real.log h
   · intro h
-    apply Real.log_injOn_pos (continuousSwitchHeight_pos c ha0 ha1)
-      (continuousSwitchHeight_pos c hb0 hb1)
-    simpa only [log_continuousSwitchHeight c ha0 ha1,
-      log_continuousSwitchHeight c hb0 hb1] using h
+    have hlog : Real.log (continuousSwitchHeight c a) =
+        Real.log (continuousSwitchHeight c b) := by
+      simpa only [log_continuousSwitchHeight c ha0 ha1,
+        log_continuousSwitchHeight c hb0 hb1] using h
+    exact Real.log_injOn_pos (continuousSwitchHeight_pos c ha0 ha1)
+      (continuousSwitchHeight_pos c hb0 hb1) hlog
 
 /-- The continuous-ratio switch exists for every interior ratio and gap. -/
 theorem exists_continuousSwitch {c γ : ℝ} (hc0 : 0 < c) (hc1 : c < 1)
@@ -215,11 +217,13 @@ theorem isSwitch_iff_isContinuousSwitch {n j : ℕ} (hj : 0 < j) (hjn : j < n)
       field_simp
       nlinarith only [h]
     · intro heq
-      apply Real.log_injOn_pos hapos hbpos
-      rw [hlogA, hlogB]
-      unfold continuousSwitchLogHeight at heq
-      field_simp at heq
-      nlinarith only [heq]
+      have heqlog : Real.log (a ^ j * (1 - a) ^ (n - j)) =
+          Real.log (b ^ j * (1 - b) ^ (n - j)) := by
+        rw [hlogA, hlogB]
+        unfold continuousSwitchLogHeight at heq
+        field_simp at heq
+        nlinarith only [heq]
+      exact Real.log_injOn_pos hapos hbpos heqlog
   constructor
   · intro h
     exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1,

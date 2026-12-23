@@ -13,11 +13,11 @@ The current manuscript is dated September 13, 2026.
 
 ## Total variation after homogenization
 
-[The sharp total variation bound for Bernoulli homogenization](https://hexagonmath.org/2612.02359v1) proves the $8/9$ conjecture for Bernoulli products in every dimension. The original product distance is at least $8/9$ of the distance after averaging the parameters. Two coordinates suffice to approach equality.
+[The sharp total variation bound for Bernoulli homogenization](https://hexagonmath.org/2612.02359v1) proves the $8/9$ conjecture for Bernoulli products in every dimension. The original product distance is at least $8/9$ of the distance after averaging the parameters. Two coordinates suffice to approach equality. A [partial Lean formalization](research/homogenization/bernoulli/LEAN_STATUS.md) records the checked components and the remaining general bound.
 
 [The sharp Gaussian homogenization constant](research/homogenization/gaussian/hexagon/gaussian.pdf) gives the sharp lower bound $2e/(e+\pi)$ for the ratio of the original distance to the homogenized distance over all finite lists of univariate Gaussian pairs. Two sources approach this value. With at least three sources the ratio is at least $5000/5389$, even when the sampled source indices are revealed. This stronger bound also holds for Gaussian vectors in any finite dimension with at least five sources.
 
-The [two-source proof](research/homogenization/gaussian/gaussian-two-source.pdf) is analytic. The [three-source](research/homogenization/gaussian/three/) and [four-or-more-source](research/homogenization/gaussian/all/) proofs use computer-assisted checks. Both certificates passed [a replay with alternate arithmetic](research/homogenization/gaussian/audit/). See the [complete proof and sources](research/homogenization/gaussian/hexagon/) · [Hexagon 2612.05537](https://hexagonmath.org/2612.05537). The Lean development below covers the original Poisson–binomial comparison.
+The [two-source proof](research/homogenization/gaussian/gaussian-two-source.pdf) is analytic. The [three-source](research/homogenization/gaussian/three/) and [four-or-more-source](research/homogenization/gaussian/all/) proofs use computer-assisted checks. Both certificates passed [a replay with alternate arithmetic](research/homogenization/gaussian/audit/). See the [complete proof and sources](research/homogenization/gaussian/hexagon/) · [Hexagon 2612.05537](https://hexagonmath.org/2612.05537). The Lean development described below covers the original Poisson–binomial comparison.
 
 The [Poisson research notes](research/homogenization/poisson/) give the sharp two-source constant $0.907678204167848\ldots$. For three or more sources, [a comparison with one unrestricted source](research/homogenization/poisson/one-exception/poisson-one-exception.pdf) proves a lower bound of $0.908$ under explicit conditions on the remaining rates, and [a second note](research/homogenization/poisson/one-sided/poisson-one-sided.pdf) does the same when two or more sources have a zero rate. [A third note](research/homogenization/poisson/high-rate/poisson-high-rate.pdf) proves $D>c_2H$ for every length whenever every changing pair has $\sqrt{\lambda\mu}\ge2.56$. Whether two sources are extremal over all Poisson lists remains open.
 
@@ -46,9 +46,9 @@ appendix. The
 record of theorem coverage, manuscript correspondence, and final validation;
 the module guide below gives the principal entry points.
 
-- Lean: `leanprover/lean4:v4.34.0`, pinned in `lean-toolchain`.
-- mathlib: release `v4.34.0`, pinned to commit
-  `5ed2965256430c3649e86755f9576b54eca72435` in `lakefile.toml`.
+- Lean: `leanprover/lean4:v4.36.0`, pinned in `lean-toolchain`.
+- mathlib: release `v4.36.0`, pinned to commit
+  `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` in `lakefile.toml`.
 - `lake-manifest.json` locks all resolved dependency revisions.
 
 With [elan](https://lean-lang.org/install/) installed, run from the repository root:
@@ -66,6 +66,10 @@ module, for example:
 ```sh
 lake build PoissonBinomialComparison.GlobalHomogeneity
 ```
+
+The 4.36 build succeeds with warnings that older project files import mathlib
+modules without adopting Lean's newer module system. The warnings do not report
+unproved declarations; migrating the project files to that system is separate work.
 
 All declarations live in the `PoissonBinomialComparison` namespace. The library
 entry point is [PoissonBinomialComparison.lean](PoissonBinomialComparison.lean).

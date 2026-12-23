@@ -45,9 +45,14 @@ theorem tailObjective_eventually_eq_max {k l : ℕ} (hk : k ∈ activeThresholds
       have := hactive hm
       simp only [mem_insert, mem_singleton] at this
       exact this.elim hhk hhl
-    exact ((continuous_tailDiff h).continuousAt.eventually_lt
-      (continuous_tailDiff k).continuousAt hlt).mono
-      (fun _ ht ↦ ht.le.trans (le_max_left _ _))
+    have hcont₁ : ContinuousAt (fun x : (Fin n → ℝ) × (Fin n → ℝ) ↦
+        tailDiff x.1 x.2 h) (p,q) := (continuous_tailDiff (n := n) h).continuousAt
+    have hcont₂ : ContinuousAt (fun x : (Fin n → ℝ) × (Fin n → ℝ) ↦
+        tailDiff x.1 x.2 k) (p,q) := (continuous_tailDiff (n := n) k).continuousAt
+    have hevent : ∀ᶠ x : (Fin n → ℝ) × (Fin n → ℝ) in 𝓝 (p,q),
+        tailDiff x.1 x.2 h < tailDiff x.1 x.2 k := hcont₁.eventually_lt hcont₂ hlt
+    filter_upwards [hevent] with x hx
+    exact hx.le.trans (le_max_left _ _)
   have hall : ∀ᶠ x : (Fin n → ℝ) × (Fin n → ℝ) in 𝓝 (p,q),
       ∀ h ∈ Icc 1 n, tailDiff x.1 x.2 h ≤ max (tailDiff x.1 x.2 k) (tailDiff x.1 x.2 l) := by
     rw [eventually_all_finset]

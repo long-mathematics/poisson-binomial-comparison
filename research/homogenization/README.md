@@ -82,6 +82,6 @@ python3 gaussian/three/check.py -j 8
 python3 gaussian/all/check.py -j 8
 ```
 
-The [earlier many-source note](gaussian/many/) has its own checks. The [two-source Gaussian checks](gaussian/README.md) and [general checks](general/README.md) distinguish exact finite calculations from numerical tests. The Bernoulli proof is analytic and requires no scripts. The repository's [Lean formalization](../../FORMALIZATION_STATUS.md) concerns the original comparison theorem only.
+The [earlier many-source note](gaussian/many/) has its own checks. The [two-source Gaussian checks](gaussian/README.md) and [general checks](general/README.md) distinguish exact finite calculations from numerical tests. The Bernoulli proof is analytic and requires no scripts. The [Lean status ledger](bernoulli/LEAN_STATUS.md) describes the partial homogenization formalization and its unproved general bound; the earlier [formalization ledger](../../FORMALIZATION_STATUS.md) concerns the original comparison theorem.
 
 For earlier approaches see the [Kontorovich investigations](../kontorovich/) and [product experiments](../product-experiments/).

@@ -12,6 +12,13 @@ an edge into its row. Named results are tracked separately from their components
 
 ## Completion and validation
 
+The project was subsequently ported to Lean/mathlib 4.36.0. On 2026-12-23,
+`lake build` and the project source audit passed, and the homogenization
+declarations listed in `scripts/AuditHomogenization.lean` reported only the
+standard Lean axioms. The build emits module-system import warnings for older
+files. The 4.34 checks below are the historical audit of the original manuscript;
+the 668-declaration axiom audit described there has not been repeated here.
+
 - Baseline on main: `57d36b483eabcb0c93c241967d295515e9889099` (PR #5).
 - Final milestone: `formalization/global-minimizer` (all mathematical work complete).
 - All Bernoulli, switch, homogeneous comparison, strict dimension improvement,
@@ -46,7 +53,7 @@ an edge into its row. Named results are tracked separately from their components
   of the 668 public theorem declarations. Every dependency set is contained in
   `{propext, Classical.choice, Quot.sound}`; no additional axiom or proof
   placeholder is used. Private dependencies are included transitively.
-- Lean `4.34.0`; mathlib `v4.34.0`, revision
+- That historical validation used Lean `4.34.0` and mathlib `v4.34.0`, revision
   `5ed2965256430c3649e86755f9576b54eca72435`.
 - The final staged scope consists only of Lean sources and formalization
   documentation; generated build/cache trees remain ignored. The historical

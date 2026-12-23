@@ -165,7 +165,7 @@ theorem strictConcaveOn_benchmark {n : ℕ} (hn : 3 ≤ n) :
     ⟨div_nonneg hx.1 hn0.le, (div_le_one hn0).mpr hx.2⟩
   have hy' : y / n ∈ Icc (0 : ℝ) 1 :=
     ⟨div_nonneg hy.1 hn0.le, (div_le_one hn0).mpr hy.2⟩
-  have hxy' : x / (n : ℝ) ≠ y / n := fun he => hxy ((div_left_inj' hn0.ne').mp he)
+  have hxy' : x / (n : ℝ) ≠ y / n := fun he => hxy ((div_left_inj₀ hn0.ne').mp he)
   have h := hs.2 hx' hy' hxy' ha hb hab
   rw [benchmark_eq_switchValue_of_mem (by omega) hx,
     benchmark_eq_switchValue_of_mem (by omega) hy,

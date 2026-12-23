@@ -109,6 +109,7 @@ theorem switchValue_even_closed {m : ℕ} (hm : 0 < m) {γ : ℝ}
       (lt_of_le_of_ne hγ1 h1)
     exact congrArg₂ (fun a b : ℝ ↦ tailDiff (fun _ : Fin (2 * m) ↦ a) (fun _ ↦ b) m) ha hb
 
+set_option maxHeartbeats 1000000 in
 /-- The derivative in total-gap coordinates gives the even integrand. -/
 theorem hasDerivAt_even_tail {m : ℕ} (hm : 0 < m) (u : ℝ) :
     HasDerivAt
