@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\Bin}{\operatorname{Bin}}\newcommand{\Ber}{\operatorname{Ber}}
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\title{A Bernoulli projection bound for Poisson homogenization}
+\author{Christopher D. Long}\date{28 December 2026\\[2pt]\small Research draft}
+\begin{document}\maketitle
+\begin{abstract}
+We apply the sharp Bernoulli homogenization theorem to one yes/no outcome per observation. This bounds the original total variation distance $D$ below by a binomial distance, for arbitrary laws and every number $n$ of sources. For Poisson lists it gives $D\ge\rho_nH$ whenever ``every count is zero'' is an optimal test between the homogenized products. Here $\rho_n$ is the exact Bernoulli constant at the extreme threshold, and $\rho_n\ge\rho_3=.92495\ldots$ exceeds the two-source Poisson constant $c_2=.907678\ldots$ for all $n\ge3$. The proof is analytic. The result concerns low rates and does not reach the near-extremal lists.
+\end{abstract}
+
+\section{One event per observation}
+Let $P_i,Q_i$ be probability laws on a measurable space, $1\le i\le n$, $n\ge2$. Put
+\[ D=\TV\Bigl(\bigotimes_iP_i,\bigotimes_iQ_i\Bigr),\quad \bar P=\frac1n\sum_iP_i,\quad \bar Q=\frac1n\sum_iQ_i,\quad H=\TV(\bar P^{\otimes n},\bar Q^{\otimes n}).\]
+From \cite{B} recall
+\[ R_n(z)=\frac{(1-z/k)^k}{(1-z^2/k)(1-z/n)^k},\quad k=n-1,\qquad \rho_n=\min_{0\le z<1}R_n(z).\]
+The sequence $\rho_n$ increases strictly to one, with $\rho_2=8/9$ and $\rho_3=.92495234\ldots$.
+
+\begin{thm}\label{proj} Let $f_i$ be measurable with values in $[0,1]$ and put $a=\frac1n\sum_i\int f_i\,dP_i$, $b=\frac1n\sum_i\int f_i\,dQ_i$. Then
+\begin{align}
+ D&\ge\tfrac89\TV(\Bin(n,a),\Bin(n,b)),\label{any}\\
+ D&\ge\rho_n\max\bigl\{|a^n-b^n|,\ |(1-a)^n-(1-b)^n|\bigr\}.\label{ext}
+\end{align}
+For $n=3$ the constant $8/9$ in \eqref{any} may be replaced by $\rho_3$.
+\end{thm}
+\begin{proof} Given the observations $x_1,\dots,x_n$, draw independent bits with success probabilities $f_i(x_i)$. The bits have laws $\bigotimes\Ber(p_i)$ and $\bigotimes\Ber(q_i)$ with $p_i=\int f_i\,dP_i$, $q_i=\int f_i\,dQ_i$. Data processing bounds $D$ below by the distance between these products, whose mean parameters are $a$ and $b$. Now apply Theorems 1 and 2 of \cite{B}. The two terms in \eqref{ext} are the first and last count thresholds.
+\end{proof}
+The reduction to bits is standard; see \cite[Lemma 2]{K}. If all $f_i$ are the indicator of one event $A$, then $a=\bar P(A)$, $b=\bar Q(A)$, and the binomial distances on the right are those of the number of homogenized observations in $A$. If the $f_i$ differ, the same bound refers to the homogenized experiment with revealed labels.
+
+\section{Poisson lists for which the zero test is optimal}
+Let $P_i,Q_i$ be Poisson with means $\lambda_i,\mu_i\ge0$, and write $\bar P(k),\bar Q(k)$ for the averaged masses. Exchange the hypotheses if necessary so that $\bar P(0)\ge\bar Q(0)$.
+\begin{thm}\label{zero} The event that all $n$ counts are zero is an optimal test for $H$ if and only if
+\begin{equation}\label{cond}\bar P(0)^{n-1}\bar P(k)\le\bar Q(0)^{n-1}\bar Q(k)\qquad(k\ge1).\end{equation}
+In that case $D\ge\rho_nH$. In particular $D\ge.92495\,H>c_2H$ if $n\ge3$ and $H>0$.
+\end{thm}
+\begin{proof} The event is optimal exactly when no other outcome has larger mass under $\bar P^{\otimes n}$ than under $\bar Q^{\otimes n}$. Outcomes with one positive count give \eqref{cond}, so it is necessary. Conversely let \eqref{cond} hold and put $r=\bar P(0)/\bar Q(0)\ge1$. Then $\bar P(k)\le r^{-(n-1)}\bar Q(k)$ for $k\ge1$. An outcome with $j\ge1$ positive counts has mass under $\bar P^{\otimes n}$ at most $r^{\,n-j-(n-1)j}\le1$ times its mass under $\bar Q^{\otimes n}$, since $n-j-(n-1)j=n(1-j)\le0$. Thus $H=\bar P(0)^n-\bar Q(0)^n$, and \eqref{ext} with $f_i$ the indicator of zero proves the bound.
+\end{proof}
+\begin{cor}\label{loss} For every Poisson list, $D\ge\rho_n\theta H$ if $|\bar P(0)^n-\bar Q(0)^n|\ge\theta H$. Hence $D\ge c_2H$ whenever the zero test attains at least the fraction $c_2/\rho_n$ of $H$. This fraction is $.9813\ldots$ at $n=3$ and decreases to $c_2$.
+\end{cor}
+\paragraph{Example.} Take $\lambda=(0,.1,.2)$ and $\mu=(1.1,.8,.1)$, whose rates change in both directions. Then $\bar P(0)^2<.825$ and $\bar Q(0)^2>.316$. For $k=1$ the two sides of \eqref{cond} are below $.0700$ and above $.0859$. For $k\ge2$, $3k!\,\bar P(k)\le(.1)^k+(.2)^k\le.05$ and $3k!\,\bar Q(k)\ge(1.1)^ke^{-1.1}>.40$. So \eqref{cond} holds and $D\ge\rho_3H$.
+
+\paragraph{All rates moving the same way.} Here an elementary bound is stronger at very small totals. If $\lambda_i\le\mu_i$ for all $i$ and $T=\sum\mu_i$, then subadditivity gives $H\le n\TV(\bar P,\bar Q)\le\sum(\mu_i-\lambda_i)$. The zero test on the original data gives $D\ge e^{-\sum\lambda_i}-e^{-T}\ge e^{-T}\sum(\mu_i-\lambda_i)$. Therefore $D\ge e^{-T}H$ for every $n$.
+
+\section{Range and limitations}
+The script \texttt{check.py} estimates how often the bounds apply. It is numerical and is not part of the proofs. It draws rates uniformly from $[0,r]$, sometimes with zeros in one list, and separates lists whose rates all move the same way from mixed lists. The entries give the percentages of mixed lists for which Corollary \ref{loss}, respectively the best event of the form $\{\bar P/\bar Q\ge t\}$ in Theorem \ref{proj}, proves $D\ge c_2H$.
+\begin{center}\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{2}{c}{$n=3$} & \multicolumn{2}{c}{$n=4$} & \multicolumn{2}{c}{$n=5$}\\
+Largest rate $r$ & zero & any & zero & any & zero & any\\\midrule
+$0.5$ & 75 & 89 & 63 & 77 & 41 & 56\\
+$1.0$ & 18 & 54 & 10 & 26 & 4 & 17\\
+$2.5$ & 0 & 31 & 0 & 5 & 0 & 0\\
+\bottomrule\end{tabular}\end{center}
+The coverage disappears as $n$ or the rates grow. It also concerns lists that are far from extremal. On a grid of triples satisfying \eqref{cond}, with rates changing in both directions, the smallest value of $D/H$ found was about $1.20$. At the worst triple known, the derivative at rates $(0,x,x)$ with $x\approx9.18$, the ratio is about $.9112$ and the best bound from one event is about $.843$. A single event per observation therefore cannot prove $D\ge c_2H$ for all lists.
+
+The limit from Bernoulli to binomial to Poisson laws does not help directly. The Bernoulli theorem averages individual trials, whereas homogenization of Poisson laws selects a source for a whole block of trials.
+
+\begin{thebibliography}{9}
+\bibitem{B} C. D. Long, \emph{The sharp total variation bound for Bernoulli homogenization}, \href{https://hexagonmath.org/2612.02359v1}{Hexagon 2612.02359v1}, 2026.
+\bibitem{K} A. Kontorovich, \emph{On the tensorization of the variational distance}.
+\end{thebibliography}
+\end{document}

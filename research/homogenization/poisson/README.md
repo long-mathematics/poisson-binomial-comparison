@@ -40,6 +40,10 @@ In particular, a counterexample must have at least two changing pairs with an en
 
 [Poisson homogenization with several one-sided sources](one-sided/poisson-one-sided.pdf) proves $D>0.908H$ when at least two sources are one-sided (exactly one rate zero). Every other changing pair must have both rates at least 900, or absolute log ratio at most $s/21$. If only one-sided pairs change, then $H\le D$. The proof collapses the one-sided sources to erasure experiments, so labels at count zero stay hidden. That is necessary: the list $(0,t),(t,0),(r,r)$ has $D/H_{\rm lab}\to 9/14$. The [certificate](one-sided/) decides every test in Arb ball arithmetic.
 
+### Low rates by projection to Bernoulli outcomes
+
+[A Bernoulli projection bound](bernoulli-projection/poisson-bernoulli-projection.pdf) proves $D\ge\rho_nH$ for every $n$ whenever the event that all counts are zero is an optimal test for $H$. Here $\rho_n$ is the exact Bernoulli constant at the extreme threshold and $\rho_n\ge\rho_3=0.92495\ldots>c_2$ for $n\ge3$. The proof is analytic. It covers some low-rate lists far from the extremals and gives a weaker bound for any other event. See the [scope and numerical illustrations](bernoulli-projection/).
+
 ## Verification
 
 The [high-rate certificate](high-rate/README.md) replays in about ninety seconds and the [one-sided certificate](one-sided/README.md) in about two minutes. The [source and instructions](one-exception/) cover the interval certificate and rational Fourier estimates. The two interval runs used the same implementation with different compilation settings. The second run enabled undefined-behavior checks and reproduced the first log byte for byte. These are computer-assisted research notes. The Lean formalization elsewhere in this repository concerns a different comparison theorem.

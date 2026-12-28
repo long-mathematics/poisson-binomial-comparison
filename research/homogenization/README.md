@@ -24,6 +24,7 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | Poisson homogenization with one unrestricted source | Research note, computer-assisted | [PDF](poisson/one-exception/poisson-one-exception.pdf) · [Checks](poisson/one-exception/) |
 | Poisson homogenization with several one-sided sources | Research note, computer-assisted | [PDF](poisson/one-sided/poisson-one-sided.pdf) · [Checks](poisson/one-sided/) |
 | Poisson homogenization at high rates | Research note, computer-assisted | [PDF](poisson/high-rate/poisson-high-rate.pdf) · [Checks](poisson/high-rate/) |
+| A Bernoulli projection bound for Poisson homogenization | Research note | [PDF](poisson/bernoulli-projection/poisson-bernoulli-projection.pdf) · [Notes](poisson/bernoulli-projection/) |
 
 ## Results and open questions
 
@@ -42,6 +43,7 @@ The sharp constant $c_n$ is the infimum of $D/H$ over the stated family with $H>
 | Poisson | At least three, under [either sufficient condition](poisson/) | $D>0.908H_{\rm lab}$ for $D>0$ |
 | Poisson | At least three, two or more one-sided, [rate conditions](poisson/) | $D>0.908H$ |
 | Poisson | Any, every changing pair with $\sqrt{\lambda\mu}\ge R\ge5/2$ | $D\ge H_{\rm lab}/(1+0.26/R)$ |
+| Poisson | At least three, all counts zero an optimal test for $H$ | $D\ge\rho_nH$, $\rho_n\ge0.92495$ |
 
 Whether the two-source Poisson constant holds for all source counts is open. The [Poisson notes](poisson/) give the rate conditions, the argument with one unrestricted source and instructions for replaying both sets of checks.
 
